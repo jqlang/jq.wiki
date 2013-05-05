@@ -6,7 +6,7 @@ Still here? Right, grab a shovel.
 
 First and foremost, you should learn how the [[Docs and Tests]] work. Then, figure out how to
 
- - add a new [builtin](Built-in functions)
+ - write [[built-in functions]]
  - use [[jv]], jq's internal JSON representation
  - understand how the [[interpreter]] works, and why
  - understand the [[compiler]]
