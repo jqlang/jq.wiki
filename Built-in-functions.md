@@ -4,6 +4,8 @@ If at all possible, new builtins should be written in jq code. If this is imposs
 
 ## Builtins written in jq
 
+**[Do something like this commit](https://github.com/stedolan/jq/commit/fadeb66365cb8da2cddf3993ad139736922852ae)**
+
 Towards the end of `builtin.c`, there's an array of strings called `jq_builtins`, containing entries like:
 
     "def map(f): [.[] | f];"
@@ -13,6 +15,8 @@ Add a new one of those. That's it. If you've never seen the `def` syntax before,
 Of course, after you do this you need to write [[docs and tests]], which in practice means adding a paragraph to a YAML file.
 
 ## Builtins written in C
+
+**[Do something like this commit](https://github.com/stedolan/jq/commit/48be23233ad63bf1bd218c259efedff3e52106c5)**
 
 A builtin can be written in C by defining it as a static function in builtin.c, and adding an entry to the array `function_list` like:
 
