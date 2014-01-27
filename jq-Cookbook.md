@@ -11,3 +11,14 @@ $ echo $json | jq '[.[] | . as $obj | .genre | if contains("house") then $obj el
 ```
 
 _NB: there will be a better way to do this when regex is implemented._
+
+
+
+#### Find the most recent object in an S3 bucket ####
+
+```sh
+$ json=`aws s3api list-objects --bucket my-bucket-name`
+$ echo $json | jq '[.Contents[]] | max_by(.LastModified) | {Key}' 
+```
+
+Note the brackets around .Contents[], they make the list of objects into a array that can be sorted.
