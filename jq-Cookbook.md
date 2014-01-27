@@ -21,4 +21,4 @@ $ json=`aws s3api list-objects --bucket my-bucket-name`
 $ echo $json | jq '[.Contents[]] | max_by(.LastModified) | {Key}' 
 ```
 
-Note the brackets around .Contents[], they make the list of objects into a array that can be sorted.
+Note the brackets around `.Contents[]`, they make the list of objects into a array that can be sorted.
