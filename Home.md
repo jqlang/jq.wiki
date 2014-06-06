@@ -23,7 +23,7 @@ Here's a rough map of the source (warning: this may go out of date quite quickly
 
 The parser for jq programs. Uses Flex and Bison.
 
-#### jv_*.c, jv_*.h
+#### jv_\*.c, jv_\*.h
 
 The JSON library. The general API is in jv.h, while jv_aux.h has some higher-level operations which are implemented in terms of the ones in jv.h. For instance, jv.h contains `jv_object_get` and `jv_array_get` which look up references into objects (hashes) and array, while jv_aux.h contains `jv_get` which handles both arrays and objects, calling the appropriate function for each.
 
