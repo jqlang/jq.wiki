@@ -19,7 +19,7 @@ Plus, if you are adding a new builtin, you don't need to understand how the pars
 
 Here's a rough map of the source (warning: this may go out of date quite quickly):
 
-#### parser.h, parser.y, lexer.l
+#### parser.y, lexer.l
 
 The parser for jq programs. Uses Flex and Bison.
 
@@ -29,12 +29,12 @@ The JSON library. The general API is in jv.h, while jv_aux.h has some higher-lev
 
 jv_parse.c and jv_print.c contain the JSON parser and printer, which jq uses to parse input and render output (these are different from the parser in parser.y, which is used to parse jq filters).
 
-#### compile.h, bytecode.h, execute.h and others
+#### compile.\[ch\], bytecode.\[ch\], execute.c and others
 
-The [[compiler]] lives in compile.c/compile.h. These functions are called by the parser to build an internal representation, which gets compiled into bytecode. The bytecode is passed to the [[interpreter]], which lives in execute.h.
+The [[compiler]] lives in compile.\[ch\]. These functions are called by the parser to build an internal representation, which gets compiled into bytecode. The bytecode is passed to the [[interpreter]], which lives in execute.c.
 
 The interpreter has a supporting cast that handle various runtime aspects of jq, including forkable_stack.h (the guts of jq's stack, used to implement [[backtracking]]) and builtin.h (which defines [[built-in functions]]).
 
 #### main.c
 
-Handles command-line arguments and not much else.
+Handles command-line arguments, stdin, stdout, and not much else.
