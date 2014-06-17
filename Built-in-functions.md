@@ -2,6 +2,10 @@ Builtin functions like `map`, `sort` and so on are defined in `builtin.c`. Many 
 
 If at all possible, new builtins should be written in jq code. If this is impossible, it's better to write a minimal C builtin for the currently-impossible part and then write the real function in jq.
 
+There are three types of builtins: jq-defined, bytecoded, and C-coded.  Bytecoded builtins are outside the scope of this wiki -- they are very intimately tied to the jq VM, parser, and compiler.
+
+Builtins written in jq are just that, with all the power of jq.  Builtins written in C do not take closures as arguments, just values, therefore C-coded builtins should usually be wrapped with a jq-coded builtin.  Bytecoded builtins can have very strange semantics, but again, they are out of scope here.
+
 ## Builtins written in jq
 
 **[Do something like this commit](https://github.com/stedolan/jq/commit/fadeb66365cb8da2cddf3993ad139736922852ae)**
