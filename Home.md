@@ -38,3 +38,5 @@ The interpreter has a supporting cast that handle various runtime aspects of jq,
 #### main.c
 
 Handles command-line arguments, stdin, stdout, and not much else.
+
+Looking to contact Stephen Dolan for this bad ass project: vlad@mashape.com
