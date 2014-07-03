@@ -1,14 +1,12 @@
 
 ## The jq interpreter stack
 
-The jq interpreter's stack is about what one would expect: a stack.  It
-contains three kinds of things:
+The jq [[interpreter]]'s stack is about what one would expect: a stack.
+It contains three kinds of things:
 
  - jv values (the C API's representation of values with JSON
    representations)
-
  - jq function call activation frames (frames)
-
  - "fork points", marking non-local exit points for backtracking
 
 jv values are fixed-sized.
@@ -30,6 +28,6 @@ anything else on the stack.
 
 Look ma', no leaks!
 
-Fork points are used in the backtracking machinery: on backtrack we
+Fork points are used in the [[backtracking]] machinery: on backtrack we
 stack_restore() to the nearest fork point and resume the interpreter
 there (with a flag set to indicate that we've backtracked).
