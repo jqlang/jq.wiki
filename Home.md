@@ -33,7 +33,7 @@ jv_parse.c and jv_print.c contain the JSON parser and printer, which jq uses to 
 
 The [[compiler]] lives in compile.\[ch\]. These functions are called by the parser to build an internal representation, which gets compiled into bytecode. The bytecode is passed to the [[interpreter]], which lives in execute.c.
 
-The interpreter has a supporting cast that handle various runtime aspects of jq, including forkable_stack.h (the guts of jq's stack, used to implement [[backtracking]]) and builtin.h (which defines [[built-in functions]]).
+The interpreter has a supporting cast that handle various runtime aspects of jq, including forkable_stack.h (the guts of jq's [[stack]], used to implement [[backtracking]]) and builtin.h (which defines [[built-in functions]]).
 
 #### main.c
 
