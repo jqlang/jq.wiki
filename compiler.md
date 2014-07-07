@@ -1,0 +1,1 @@
+The compiler consists of two parts: the parser (see `parser.y`), compiled with Bison, and utilities and bytecode generator in `compile.c`.  The intermediate representation of jq programs uses the `block` C type.  The bytecode representation is as arrays of 16-bit values.
