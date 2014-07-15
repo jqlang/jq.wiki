@@ -33,3 +33,7 @@ The function must be declared to take the appropriate number of arguments of typ
 Builtin functions written in C can't call back to jq like `map` does. If this is what you want to do, you should split your builtin into a small C builtin and a wrapper jq builtin which calls it. For an example of this, look at the implementation of `sort_by`, which is written in jq but calls `_sort_by_impl`.
 
 Again, write [[docs and tests]] when you're done.
+
+## Bytecoded builtins
+
+Mostly you should never need to add bytecoded builtins.  The primitives that jq provides should be sufficient to build a wide array of jq-coded functions.  However, if you need to add a bytecoded builtin, you should do something like 5be80b8 (which also adds syntax).
