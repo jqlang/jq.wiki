@@ -1,10 +1,9 @@
-
 The jq language is a generator/backtracking-type functional language.
 Expressions produce zero, one, or more results.  Producing zero results
 is the same backtracking, and as a result the `empty` builtin triggers
 backtracking.
 
-When backtracking the VM unwinds the [[stack]], freeing garbage as it
+When backtracking, the VM unwinds the [[stack]], freeing garbage as it
 goes, up to a saved point (a "fork point"), restarting at that point.
 The resumed instruction knows that a backtrack has occurred and can do a
 variety of things as a result, such as: produce the next result in some
