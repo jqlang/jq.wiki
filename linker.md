@@ -1,0 +1,1 @@
+jq also has a linker that operates on `block`s.  It's used in the module system (`import ...`).
