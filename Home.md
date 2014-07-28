@@ -9,7 +9,7 @@ First and foremost, you should learn how the [[Docs and Tests]] work. Then, figu
  - write [[built-in functions]]
  - use [[jv]], jq's internal JSON representation
  - understand how the [[interpreter]] works, and why
- - understand the [[compiler]]
+ - understand the [[compiler]] and [[linker]]
 
 If you have a shiny new jq feature to add, it is almost certainly better to add it as a builtin function than to add it as new syntax. Builtins have names and you can search the docs for them, syntax is generally difficult to make intuitive.
 
