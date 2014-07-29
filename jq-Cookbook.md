@@ -11,7 +11,7 @@ $ echo "$json" | jq -c '.[] | select(.genre | contains("house"))'
 {"genre":"progressive house"}
 ```
 
-In jq version 1.4+ (that is, sufficiently recent versions of jq after 1.4), you can also use regular expressions, e.g. using the "$json" variable defined above:
+In jq version 1.4+ (that is, in sufficiently recent versions of jq after 1.4), you can also use regular expressions, e.g. using the "$json" variable defined above:
 
 ```sh
 $ echo "$json" | jq -c 'map( select(.genre | test("HOUSE", "i")))'
@@ -22,7 +22,5 @@ $ echo "$json" | jq -c 'map( select(.genre | test("HOUSE", "i")))'
 
 ```sh
 $ json=`aws s3api list-objects --bucket my-bucket-name`
-$ echo $json | jq '[.Contents[]] | max_by(.LastModified) | {Key}' 
+$ echo "$json" | jq '.Contents | max_by(.LastModified) | {Key}' 
 ```
-
-Note the brackets around `.Contents[]`, they make the list of objects into an array that can be sorted.
