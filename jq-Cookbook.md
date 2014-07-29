@@ -1,13 +1,13 @@
 For delicacies too choice for the manual. 
 
-#### Emit the ids of JSON objects in a riak database ####
+#### Emit the ids of JSON objects in a Riak database ####
 
 The following script illustrates how `curl` and `jq` can work nicely together, especially
-if the entities stored at each riak key are JSON entities.
+if the entities stored at each Riak key are JSON entities.
 
 The specific task we consider is as follows:
 
-**Task:** Given a riak database at $RIAK with a bucket $BUCKET,
+**Task:** Given a <a href="https://en.wikipedia.org/wiki/Riak">Riak</a> database at $RIAK with a bucket $BUCKET,
 and assuming that each value at each riak key is a JSON entity,
 then for each top-level object or array of objects,
 emit the value if any of its "id" key; the values should be emitted as a stream, it being understood that
@@ -24,7 +24,7 @@ curl -Ss "$RIAK/buckets/$BUCKET/keys?keys=stream" |\
 while read key
 do
   curl -Ss "$RIAK/buckets/$BUCKET/keys/$key?keys"
-done | jq 'if type == "array" then .[] | .id else .id end'
+done | jq 'if type == "array" then .[] | .id elif type == "object" then .id else empty end'
 ```
 
 #### Filter objects based on the contents of a key ####
