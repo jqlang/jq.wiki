@@ -40,6 +40,11 @@ In the following:
 * **"1.4+"** refers to a sufficiently recent version of jq since the release of Version 1.4.
 * **"all versions"** refers to versions 1.3, 1.4, and 1.4+
 
+Q: Is there a NEWS file that documents when a particular feature was released?
+
+A: https://github.com/stedolan/jq/blob/master/NEWS
+
+
 Q: What alternatives are there to `.["key"]` for accessing the value of a key?
 
 A: If "KEY" is an object key without special characters, then all versions of jq allow .KEY as an alternative to .["KEY"]. In addition, ."KEY" is supported in 1.4+.
@@ -48,6 +53,7 @@ A: If "KEY" is an object key without special characters, then all versions of jq
 Q: In which version are regular expressions available?
 
 A: 1.4+
+
 
 Q: How can I match a string while ignoring case? 
 
