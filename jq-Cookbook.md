@@ -1,5 +1,32 @@
 For delicacies too choice for the manual. 
 
+#### Emit the ids of JSON objects in a riak database ####
+
+The following script illustrates how `curl` and `jq` can work nicely together, especially
+if the entities stored at each riak key are JSON entities.
+
+The specific task we consider is as follows:
+
+**Task:** Given a riak database at $RIAK with a bucket $BUCKET,
+and assuming that each value at each riak key is a JSON entity,
+then for each top-level object or array of objects,
+emit the value if any of its "id" key; the values should be emitted as a stream, it being understood that
+if any of the objects does not have an "id" key, then it should be skipped.
+
+The following script has been tested as a bash script with these values for RIAK and BUCKET:
+ 
+    RIAK=http://127.0.0.1:8098
+    BUCKET=test
+
+```sh
+curl -Ss "$RIAK/buckets/$BUCKET/keys?keys=stream" |\
+  jq -r '.keys[] | @uri' |\
+while read key
+do
+  curl -Ss "$RIAK/buckets/$BUCKET/keys/$key?keys"
+done | jq 'if type == "array" then .[] | .id else .id end'
+```
+
 #### Filter objects based on the contents of a key ####
 
 E.g., I only want objects whose `genre` key contains `"house"`.
