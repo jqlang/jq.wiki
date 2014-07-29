@@ -7,19 +7,34 @@ Q: What are the pre-requisites for compiling and installing jq from github?
 
 A: To create a jq executable from source requires a C development environment with a recent version of bison. 
 
+### General Questions
+Q: What are the largest (smallest) numbers that jq can handle?  Does "overflow" cause an error?
+
+A: Currently, jq does not include "bigint" support.  Large integers will be converted to a floating point approximation; the largest floating point value is about 1.79e+308 and the smallest is about 1e-323. Arithmetic operations do not raise errors. 1/0 evaluates to 1.7976931348623157e+308
+
+
+Q: What arithmetic functions are supported?
+
+A: acos acosh asin asinh atan atanh cbrt cos cosh exp2 exp floor j0 j1 log10 log2 log sin sinh sqrt tan tanh tgamma y0 y1
+
 ### Notable Differences between Versions
 
 In the following:
 * **"1.4+"** refers to a sufficiently recent version of jq since the release of Version 1.4.
 * **"all versions"** refers to versions 1.3, 1.4, and 1.4+
 
-Q: What alternatives are there to .["key"] for accessing the value of a key?
+Q: What alternatives are there to `.["key"]` for accessing the value of a key?
 
 A: If "KEY" is an object key without special characters, then all versions of jq allow .KEY as an alternative to .["KEY"]. In addition, ."KEY" is supported in 1.4+.
+
 
 Q: In which version are regular expressions available?
 
 A: 1.4+
+
+Q: How can I match a string while ignoring case? 
+
+A: This can only be done in 1.4+ using the "i" flag with one of the regex filters.
 
 
 Q: How can I access the last element of an array?
@@ -28,6 +43,14 @@ A: If a is an array, then the most robust way of accessing the last element is: 
 To set the last element, either of the following should work in all versions:
 *  `a | .[(a|length) - 1] = value`
 *  `a | setpath([length - 1]; value)`
+
+
+Q: How can I convert a string to uppercase?  To lowercase?
+
+A: There is not (yet) a `toupper` or `tolower` function in jq.  Sorry.  In a pinch, you could easily write a conversion function using the regex filter `gsub` that's coming RSN.
+
+
+Q: 
  
 
 
