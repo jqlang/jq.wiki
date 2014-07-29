@@ -5,7 +5,7 @@
 
 **Q:** What are the pre-requisites for compiling and installing jq from github?
 
-A: To create a jq executable from source requires a C development environment with a recent version of bison. 
+A: To create a jq executable from source requires a C development environment with a recent version of bison. See http://stedolan.github.io/jq/download for details.
 
 ### General Questions
 **Q:** What are the largest (smallest) numbers that jq can handle?  Does "overflow" cause an error?
@@ -38,6 +38,15 @@ Here is a function that produces a representation of an m by n matrix with initi
 
 A: if TEST then VALUE else **empty** end
 
+**Q:** How can I strip off those pesky double-quotation marks?
+
+A: To output strings without quotation marks, consider using the "-r" (--raw-output) option of the jq command.  Within a jq program, if s is a string that has outer quotation marks (e.g. "\"abc\"") then using a sufficiently recent version of jq, `s[1:-1]` will do the job; otherwise try `s | s[1:length-1]`.  
+
+To check whether `s[1:-1]` is supported in your version of jq, try this at the command-line prompt ($):
+
+    $ jq -n '"\"abc\""[1:-1]'
+
+If neither of the above options is applicable, consider using sed.
 
 ### Notable Differences between Versions
 
@@ -72,6 +81,9 @@ To set the last element, either of the following should work in all versions:
 *  `a | .[(a|length) - 1] = value`
 *  `a | setpath([length - 1]; value)`
 
+If you're feeling at all adventurous, try this at the command-line prompt ($):
+
+    $ jq -n '[1][-1]'
 
 **Q:** How can I convert a string to uppercase?  To lowercase?
 
