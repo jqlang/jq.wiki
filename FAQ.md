@@ -15,7 +15,24 @@ A: Currently, jq does not include "bigint" support.  Large integers will be conv
 
 Q: What arithmetic functions are supported?
 
-A: acos acosh asin asinh atan atanh cbrt cos cosh exp2 exp floor j0 j1 log10 log2 log sin sinh sqrt tan tanh tgamma y0 y1
+A: acos acosh asin asinh atan atanh cbrt cos cosh exp2 exp floor j0 j1 log10 log2 log sin sinh sqrt tan tanh tgamma y0 y1 -- these are the standard arithmetic functions available in C.
+
+Q: How can I create and initialize an array of a specific size? An m by n matrix?
+
+A: To create an array of n nulls, one can write
+
+    [][n] = null
+
+In practice, one is more likely to use `reduce`, e.g. to create an array of n 0s:
+
+    reduce range(0;n) as $i ([]; . + [0])
+
+Here is a function that produces a representation of an m by n matrix with initial value specified by its input:
+
+    def matrix(m;n): . as $init
+      | ( [ range(0; n + 1) ] | map($init)) as $row
+      | ( [ range(0; m + 1) ] | map($row)) ;
+
 
 ### Notable Differences between Versions
 
@@ -47,10 +64,8 @@ To set the last element, either of the following should work in all versions:
 
 Q: How can I convert a string to uppercase?  To lowercase?
 
-A: There is not (yet) a `toupper` or `tolower` function in jq.  Sorry.  In a pinch, you could easily write a conversion function using the regex filter `gsub` that's coming RSN.
+A: There is not (yet) a `toupper` or `tolower` function in jq.  Sorry.  In a pinch, you could easily write a conversion function using the regex filter `gsub` (coming RSN).
 
-
-Q: 
  
 
 
