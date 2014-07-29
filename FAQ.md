@@ -1,6 +1,24 @@
 ## PRELIMINARY DRAFT
 ## Frequently Asked Questions 
 
+### FAQ and Wiki Authors
+
+**Q:** Who can edit the wiki, including this FAQ?
+
+A: Anyone with a github account.
+
+**Q:** Who wrote this FAQ?
+
+A: Various contributors, see the page's history.  Any user is welcomed to add their FAQ, even without an answer.
+
+**Q:** Who wrote the rest of this wiki?
+
+A: Mostly the authors/maintainers.
+
+**Q:** Can I add to the cookbook?
+
+A: Absolutely, please do!
+
 ### Installation
 
 **Q:** What are the pre-requisites for compiling and installing jq from github?
