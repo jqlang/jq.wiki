@@ -7,9 +7,10 @@ When backtracking, the VM unwinds the [[stack]], freeing garbage as it
 goes, up to a saved point (a "fork point"), restarting at that point.
 The resumed instruction knows that a backtrack has occurred and can do a
 variety of things as a result, such as: produce the next result in some
-low-level operation (e.g., `INDEX`, for `.[]`).  Many built-in
-generators work by catching backtracking and producing the next value
-until there are no more values to produce, in which case they backtrack.
+low-level operation (e.g., `EACH`, for `.[]`, `INDEX` for `.[expr]`).
+Many built-in generators work by catching backtracking and producing the
+next value until there are no more values to produce, in which case they
+backtrack.
 
 Fundamental generators in jq:
 
