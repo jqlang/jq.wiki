@@ -1,5 +1,10 @@
 For delicacies too choice for the manual. 
 
+TOC
+* [Emit the ids of JSON objects in a Riak database](#Emit the ids of JSON objects in a Riak database)
+* [Filter objects based on the contents of a key](#Filter objects based on the contents of a key)
+* [Find the most recent object in an S3 bucket](#Find the most recent object in an S3 bucket)
+
 #### Emit the ids of JSON objects in a Riak database ####
 
 The following script illustrates how `curl` and `jq` can work nicely together, especially
