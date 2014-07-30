@@ -55,6 +55,15 @@ Here is a function that produces a representation of an m by n matrix with initi
 
 A: if TEST then VALUE else **empty** end
 
+**Q:** How does one append an element to an array?
+
+A: If a is an array, then `a + [e]` will result in a copy of a with e appended to it.  This is often seen in the expressions such as '. + [e]'.
+
+There are alternatives that may be (very marginally) more efficient. Assuming that a is an array, these expressions will also produce `a + [e]`:
+
+    * a | setpath( [length] ; e )
+    * a | .[length] = e
+
 **Q:** How can I strip off those pesky double-quotation marks?
 
 A: To output strings without quotation marks, consider using the "-r" (--raw-output) option of the jq command.  Within a jq program, if s is a string that has outer quotation marks (e.g. "\"abc\"") then using a sufficiently recent version of jq, `s[1:-1]` will do the job; otherwise try `s | s[1:length-1]`.  
