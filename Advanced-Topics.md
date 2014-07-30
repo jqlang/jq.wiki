@@ -1,4 +1,8 @@
-##  PRELIMINARY DRAFT ##
+####  PRELIMINARY DRAFT ####
+**TOC**
+
+* [Inner functions](#Inner Functions)
+* [Generators](#Generators)
 
 ### Inner Functions ###
 
