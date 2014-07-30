@@ -31,4 +31,4 @@ As well as the examples section of the manual, there is a testsuite in the file 
 
 The testdata file format is particularly simple. Each testcase has the program on one line, the input on the next, and the output on the third. There may be multiple lines of output if the program produces multiple results. Testcases are separated by a blank line, and lines starting with `#` are ignored.
 
-To run the tests, do `make test` from the project root. The tests are run under Valgrind (which you'll need to have installed), and `make test` will fail if any of the tests don't give the expected output, or if Valgrind reports that they leak memory or use it invalidly.
+To run the tests, do `make check` from the project root. The tests are run under Valgrind (it's optional, but you should install it in order to develop any patches for jq), and `make check` will fail if any of the tests don't give the expected output, or if Valgrind reports that they leak memory or use it invalidly.
