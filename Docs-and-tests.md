@@ -32,3 +32,5 @@ As well as the examples section of the manual, there is a testsuite in the file 
 The testdata file format is particularly simple. Each testcase has the program on one line, the input on the next, and the output on the third. There may be multiple lines of output if the program produces multiple results. Testcases are separated by a blank line, and lines starting with `#` are ignored.
 
 To run the tests, do `make check` from the project root. The tests are run under Valgrind (it's optional, but you should install it in order to develop any patches for jq), and `make check` will fail if any of the tests don't give the expected output, or if Valgrind reports that they leak memory or use it invalidly.
+
+There are three types of tests: C-coded tests in `jq_test.c`, jq-coded tests in `tests/all.test`, and shell- and jq-coded tests in `tests/run`.  C-coded tests are primarily for testing the jv and jq APIs.  jq-coded tests are for testing the jq language implementation.  Shell-coded tests are primarily for testing the jq module system and similar.
