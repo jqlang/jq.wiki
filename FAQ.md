@@ -1,4 +1,3 @@
-## PRELIMINARY DRAFT
 ## Frequently Asked Questions 
 
 ### FAQ and Wiki Authors
