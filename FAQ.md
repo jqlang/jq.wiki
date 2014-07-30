@@ -14,7 +14,7 @@ A: Various contributors, see the page's history.  Any user is welcomed to add th
 
 A: Mostly the authors/maintainers.
 
-**Q:** Can I add to the cookbook?
+**Q:** Can I add to the [jq Cookbook](jq Cookbook)?
 
 A: Absolutely, please do!
 
