@@ -36,7 +36,7 @@ A: acos acosh asin asinh atan atanh cbrt cos cosh exp2 exp floor j0 j1 log10 log
 
 **Q:** How can I create and initialize an array of a specific size? An m by n matrix?
 
-A: To create an array of n nulls, one can write
+A: To create an array of n+1 nulls, one can write:
 
     [][n] = null
 
