@@ -38,7 +38,7 @@ There are at least three noteworthy points to be made about jq generators:
 * If f is a jq function and if g is a generator expression, then the expression f(g) is evaluated without first generating all the values of g.
 
 The following examples using the builtin `has/1` illustrate the first two points, and the third point is the topic of the following section.  For brevity, only the expression and its value (or values) are shown: 
-
+```
     range(0; 2)
     0
     1
@@ -49,7 +49,7 @@ The following examples using the builtin `has/1` illustrate the first two points
     {"a": 1} | has("a", "a")
     true
     true
-
+```
 ### Harnessing Generators ###
 In jq 1.4+ (that is, in sufficiently recent versions AFTER 1.4), generators can be "reined in" or "harnessed".  For example, `limit(n; g)` will terminate the generator, g, after n values have been generated:
 
@@ -75,7 +75,7 @@ def fact(n):
 ```
 
 This is nearly tail-recursive, but not quite.  To make it tail-recursive, one can introduce an accumulator.  To do this and to avoid the recursion-depth penalty, we will introduce a 0-arity tail-recursive inner function:
-
+```
 def fact(n):
   def _fact:
     # Input: [accumulator, counter]
@@ -84,6 +84,10 @@ def fact(n):
     end; 
   # Extract the accumulated value from the output of _fact:
   [1, n] | _fact | .[0] ;
-
+```
 In summary, the trick is to use an inner function, and to set things up so that all the information it needs at each step is available either from its inputs or from the parameters of the outer function.
 
+As a footnote, it should be emphasized that because jq has generators, an efficient way to compute factorials is to use `reduce`:
+```
+def fact: reduce range(1; .+1) as $i (1; . * $i);
+```
