@@ -3,6 +3,7 @@
 
 * [Inner functions](#Inner Functions)
 * [Generators](#Generators)
+* [Recursion and Tail Recursion Optimization](#Recursion and Tail Recursion Optimization)
 
 ### Inner Functions ###
 
@@ -60,4 +61,29 @@ limit/2 achieves this power courtesy of the special construct named `foreach`, b
 
 In jq 1.4+, other constructs useful for harnessing generators, notably `foreach` and `while`.
 
+### Recursion and Tail Recursion Optimization
+In general, the use of recursion comes with a penalty proportional to the depth of recursion, but in jq 1.4+ (that is, in sufficiently recent versions of jq), an important class of tail-recursive functions are automatically optimized to avoid such a penalty entirely.  In particular, since around July 1, 2014, **arity-0 tail-recursive functions are automatically optimized**.
+
+This optimization is often applicable because it is often possible to transform a recursive function into a tail recursive function, which can then be rendered in a form in which the only recursion occurs in a 0-arity tail-recursive function.
+
+Consider, for example, the standard recursive definition of the factorial function:
+```
+def fact(n):
+  if n <= 1 then n
+  else n * fact(n-1)
+  end;
+```
+
+This is nearly tail-recursive, but not quite.  To make it tail-recursive, one can introduce an accumulator.  To do this and to avoid the recursion-depth penalty, we will introduce a 0-arity tail-recursive inner function:
+
+def fact(n):
+  def _fact:
+    # Input: [accumulator, counter]
+    if .[1] <= 1 then .
+    else [.[0] * .[1], .[1] - 1]|  _fact
+    end; 
+  # Extract the accumulated value from the output of _fact:
+  [1, n] | _fact | .[0] ;
+
+In summary, the trick is to use an inner function, and to set things up so that all the information it needs at each step is available either from its inputs or from the parameters of the outer function.
 
