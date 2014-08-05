@@ -1,9 +1,9 @@
 ####  PRELIMINARY DRAFT ####
 **TOC**
 
-* [Inner functions](#Inner Functions)
-* [Generators](#Generators)
-* [Recursion and Tail Recursion Optimization](#Recursion%20and%20Tail%20Recursion%20Optimization)
+* [Inner functions](#inner functions)
+* [Generators](#generators)
+* [Recursion and Tail Recursion Optimization](#recursion%20and%20tail%20recursion%20optimization)
 
 ### Inner Functions ###
 
