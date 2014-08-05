@@ -3,7 +3,7 @@
 
 * [Inner functions](#Inner Functions)
 * [Generators](#Generators)
-* [Recursion and Tail Recursion Optimization](#Recursion and Tail Recursion Optimization)
+* [Recursion and Tail Recursion Optimization](#Recursion%20and%20Tail%20Recursion%20Optimization)
 
 ### Inner Functions ###
 
@@ -62,7 +62,7 @@ limit/2 achieves this power courtesy of the special construct named `foreach`, b
 In jq 1.4+, there are other constructs useful for harnessing generators, notably `foreach` and `while`.
 
 ### Recursion and Tail Recursion Optimization
-In general, the use of recursion comes with a penalty proportional to the depth of recursion, but in jq 1.4+ (that is, in sufficiently recent versions of jq), an important class of tail-recursive functions are automatically optimized to avoid such a penalty entirely.  In particular, since around July 1, 2014, **arity-0 tail-recursive functions are automatically optimized**.
+In general, the use of recursion comes with a penalty proportional to the depth of recursion, but in jq 1.4+ (that is, in sufficiently recent versions of jq), an important class of tail-recursive functions are automatically optimized to avoid such a penalty.  In particular, since around July 1, 2014, **arity-0 tail-recursive functions are automatically optimized**.
 
 This optimization is often applicable because it is often possible to transform a recursive function into a tail recursive function, which can then be rendered in a form in which the only recursion occurs in a 0-arity tail-recursive function.
 
