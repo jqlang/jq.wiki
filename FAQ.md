@@ -30,9 +30,9 @@ A: To create a jq executable from source requires a C development environment wi
 A: Currently, jq does not include "bigint" support.  Large integers will be converted to a floating point approximation; the largest floating point value is about 1.79e+308 and the smallest is about 1e-323. Arithmetic operations do not raise errors. 1/0 evaluates to 1.7976931348623157e+308
 
 
-**Q:** What arithmetic functions are supported?
+**Q:** What mathematical functions are supported?
 
-A: acos acosh asin asinh atan atanh cbrt cos cosh exp2 exp floor j0 j1 log10 log2 log sin sinh sqrt tan tanh tgamma y0 y1 -- these are the standard arithmetic functions available in C.
+A: acos acosh asin asinh atan atanh cbrt cos cosh exp2 exp floor j0 j1 log10 log2 log sin sinh sqrt tan tanh tgamma y0 y1 -- these are the standard mathematical functions available in C.  They are all 0-arity filters.
 
 **Q:** How can I create and initialize an array of a specific size? An m by n matrix?
 
@@ -53,7 +53,7 @@ Here is a function that produces a representation of an m by n matrix with initi
 
 **Q:** How do I output nothing or omit the else clause of an if-then-else-end?
 
-A: if TEST then VALUE else **empty** end
+A: `if TEST then VALUE else **empty** end`
 
 **Q:** How does one append an element to an array?
 
