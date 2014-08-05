@@ -1,8 +1,8 @@
 ####  PRELIMINARY DRAFT ####
 **TOC**
 
-* [Inner functions](#inner functions)
-* [Generators](#generators)
+* [Inner functions](#inner%20functions)
+* [Generators](https://github.com/stedolan/jq/wiki/Advanced-Topics#generators)
 * [Recursion and Tail Recursion Optimization](#recursion%20and%20tail%20recursion%20optimization)
 
 ### Inner Functions ###
