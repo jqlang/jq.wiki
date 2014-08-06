@@ -22,7 +22,11 @@ A: Absolutely, please do!
 
 **Q:** What are the pre-requisites for compiling and installing jq from github?
 
-A: To create a jq executable from source requires a C development environment with a recent version of bison. See http://stedolan.github.io/jq/download for details.
+A: To create a jq executable from source requires a C development environment with a recent version of bison.  See http://stedolan.github.io/jq/download for details.  In addition, recent versions of jq require oniguruma (see the next FAQ).
+
+**Q:** How do I install oniguruma?
+
+A: On a Mac, we recommend `brew install oniguruma`. For Linux, use your package manager to find  oniguruma-dev or oniguruma-devel. If you have a recipe to share, please add it here.  All else failing, download oniguruma from http://www.geocities.jp/kosako3/oniguruma and consult the INSTALL file.
 
 ### General Questions
 **Q:** What are the largest (smallest) numbers that jq can handle?  Does "overflow" cause an error?
