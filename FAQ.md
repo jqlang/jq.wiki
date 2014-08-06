@@ -1,5 +1,12 @@
 ## Frequently Asked Questions 
 
+TOC
+
+* [FAQ and Wiki Authors](#faq-and-wiki-authors)
+* [Installation](#installation)
+* [General Questions](#general-questions)
+* [Notable Differences between Versions](#notable-differences-between-versions)
+
 ### FAQ and Wiki Authors
 
 **Q:** Who can edit the wiki, including this FAQ?
