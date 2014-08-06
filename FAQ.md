@@ -65,7 +65,7 @@ Here is a function that produces a representation of an m by n matrix with initi
 
 **Q:** How do I output nothing or omit the else clause of an if-then-else-end?
 
-A: `if TEST then VALUE else **empty** end`
+A: `if TEST then VALUE else empty end`
 
 **Q:** How does one append an element to an array?
 
