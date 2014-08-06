@@ -5,6 +5,7 @@ TOC
 * [FAQ and Wiki Authors](#faq-and-wiki-authors)
 * [Installation](#installation)
 * [General Questions](#general-questions)
+* [Windows](#windows)
 * [Notable Differences between Versions](#notable-differences-between-versions)
 
 ### FAQ and Wiki Authors
@@ -84,6 +85,22 @@ To check whether `s[1:-1]` is supported in your version of jq, try this at the c
     $ jq -n '"\"abc\""[1:-1]'
 
 If neither of the above options is applicable, consider using sed.
+
+### Windows
+
+**Q**: Why doesn't `jq '.'` work?  Why aren't my jq commands being parsed properly?
+
+A: 
+* Writing `jq .` should be sufficient to invoke jq's `.` filter on every platform. 
+* Consider placing your jq commands in a file and then invoking jq with the `-f FILENAME` option. 
+* To quote a jq command string in a Windows environment, use double-quotation marks, e.g. `jq "."`. To quote JSON strings within the command string, use `\"`, for example:
+
+    jq -n "\"Hello world!\""
+
+Note also that on Windows, `echo` is different from on other platforms. In short:
+
+* correct on Windows:       `echo "Hello" | jq ". + \" world\""`
+* correct on other planets: `echo '"Hello"' | jq '. + " world"'`
 
 ### Notable Differences between Versions
 
