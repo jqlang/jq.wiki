@@ -22,6 +22,17 @@ Variables defined with the `--arg` and `--argfile` command-line areguments are g
 
 There are no "dynamic" variables, and there is no assignment to variables.
 
+### Closures ###
+
+All function arguments in jq are closures.  There are no closure values: closures can only be passed to functions.
+
+Closures capture the full power of jq expressions, and may generate multiple results.  For example:
+
+    def times(x; y): x as $x | y as $y | $x * $y;
+    times(.[]; .[])
+
+here `x` and `y` are closures.  As called these closures are both `.[]`, which can generate many results.  More on this below.
+
 ### Inner Functions ###
 
 jq supports local functions -- functions defined within functions and scoped to them.
@@ -51,7 +62,13 @@ Here is an example from jq's builtins:
 
 ### Generators ###
 
-Expressions such as range(0;10) generate values. These values can, for example, be passed along individually in a pipeline to the next function, or collected into an array using "[ ... ]". When a sequence of generated values is finally emitted, each value is followed by a newline.
+Expressions such as range(0;10) generate values. These values can, for example, be passed along individually in a pipeline to the next function, or collected into an array using "[ ... ]". When a sequence of generated values is finally emitted, each value is followed by a newline.  `empty` backtracks, which allows extant generators in an expression to produce potentially more results.
+
+Primitive generator expressions:
+* The comma operator: `1,2` produces two values, `1` then `1`.
+* The `.[]` operator.
+* The `range` builtin.
+* The `path` builtin.
 
 There are at least three noteworthy points to be made about jq generators:
 * Unless specifically harnessed (as discussed in the next section), generators generate all their values to completion.
