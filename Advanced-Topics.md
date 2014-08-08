@@ -44,10 +44,10 @@ Here is an example from jq's builtins:
       | select((by > 0 and . < upto) or (by < 0 and . > upto)) ;
 
 #### Notes####
-* The inner function definition(s) must be placed ahead of the body of the main function.
+* The inner function definition(s) must be placed ahead of the body of the function (otherwise they wouldn't be visible to the function's body, given jq's strict lexical scoping).
 * Inner functions may themselves contain inner functions.
 * The outer function parameters are visible to the inner functions.
-* Shadowing of variables takes place.
+* Shadowing of variables and parameters is permitted.
 
 ### Generators ###
 
