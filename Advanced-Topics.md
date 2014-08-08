@@ -1,6 +1,8 @@
 ####  PRELIMINARY DRAFT ####
 **TOC**
 
+* [Scope of Symbols](#scope-of-symbols)
+* [Closures](#closures)
 * [Inner functions](#inner-functions)
 * [Generators](/stedolan/jq/wiki/Advanced-Topics#generators)
 * [Streams](#streams)
