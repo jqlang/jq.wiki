@@ -20,7 +20,7 @@ jq is scoped strictly lexically.  Symbols are only visible to entities in their 
 
 This is true of all symbols, including `$variable`s.  It is even true of function's names within their own bodies (otherwise jq wouldn't support recursion).  E.g., `def rec: .*2 | rec;` is recursive, and it can recurse only because `rec` binds to itself with within `rec`'s body.
 
-Variables defined with the `--arg` and `--argfile` command-line areguments are global, visible to all functions and the main program as long as they are not shadowed.
+Variables defined with the `--arg` and `--argfile` command-line arguments are global, visible to all functions and the main program as long as they are not shadowed.
 
 There are no "dynamic" variables, and there is no assignment to variables.
 
@@ -67,7 +67,7 @@ Here is an example from jq's builtins:
 Expressions such as range(0;10) generate values. These values can, for example, be passed along individually in a pipeline to the next function, or collected into an array using "[ ... ]". When a sequence of generated values is finally emitted, each value is followed by a newline.  `empty` backtracks, which allows extant generators in an expression to produce potentially more results.
 
 Primitive generator expressions:
-* The comma operator: `1,2` produces two values, `1` then `1`.
+* The comma operator: `1,2` produces two values, `1` then `2`.
 * The `.[]` operator.
 * The `range` builtin.
 * The `path` builtin.
