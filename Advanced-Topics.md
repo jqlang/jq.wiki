@@ -12,7 +12,7 @@ jq supports local functions -- functions defined within functions and scoped to 
 
 Local functions are often appropriate when a function requires a specialized helper function that makes specific assumptions about its input or arguments.  
 
-Generally only functions with no arguments are amenable to tail-call optimization (TCO), which makes local functions useful for taking advantage of TCO.
+Generally only functions with no arguments are amenable to tail-call optimization (TCO), which makes local functions useful for taking advantage of TCO.  See recursion examples below.
 
 ####Example####
 Here is an example from jq's builtins:
