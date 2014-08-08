@@ -22,7 +22,7 @@ This is true of all symbols, including `$variable`s.  It is even true of functio
 
 Variables defined with the `--arg` and `--argfile` command-line arguments are global, visible to all functions and the main program as long as they are not shadowed.
 
-There are no "dynamic" variables, and there is no assignment to variables.
+There are no "dynamic" variables.  There is no assignment to variables, but variable declarations shadow preceding ones on conflict.
 
 ### Closures ###
 
