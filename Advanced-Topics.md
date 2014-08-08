@@ -6,6 +6,22 @@
 * [Streams](#streams)
 * [Recursion and Tail Recursion Optimization](/stedolan/jq/wiki/Advanced-Topics#recursion-and-tail-recursion-optimization)
 
+### Scope of symbols ###
+
+jq is scoped strictly lexically.  Symbols are only visible to entities in their implementation or following them.  In this example:
+
+    def foo(x): x * 2;
+    def bar(y): foo(y);
+    bar(.)  # main
+
+`foo` is visible to `bar` and the main program, `bar` is visible to the main program, `x` is visible only within the implementation of `foo`, and `y` is visible only in the implementation of `bar`.
+
+This is true of all symbols, including `$variable`s.  It is even true of function's names within their own bodies (otherwise jq wouldn't support recursion).  E.g., `def rec: .*2 | rec;` is recursive, and it can recurse only because `rec` binds to itself with within `rec`'s body.
+
+Variables defined with the `--arg` and `--argfile` command-line areguments are global, visible to all functions and the main program as long as they are not shadowed.
+
+There are no "dynamic" variables, and there is no assignment to variables.
+
 ### Inner Functions ###
 
 jq supports local functions -- functions defined within functions and scoped to them.
