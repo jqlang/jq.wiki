@@ -84,7 +84,7 @@ Suppose f/1 is a jq filter (i.e. a filter with arity 1), and that S is a stream.
 **Examples:**
 * `if S then T else U end` is regular at every position.
 * Short-circuit semantics: `and` is regular in the first input but irregular in the second.
-++ If S is a stream with n items, then `S | (false and .)` is a stream of n values, but (null | (false and S)) simply yields false.
+  * If S is a stream with n items, then `S | (false and .)` is a stream of n values, but (null | (false and S)) simply yields false.
 
 #####Conversion between streams and arrays
 The previous example shows how a stream can be converted to an array. Arrays can be converted into streams using the postfix `[]` operator, e.g. `[1,2][]` yields range(1;3).
