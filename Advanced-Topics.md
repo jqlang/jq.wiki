@@ -8,11 +8,11 @@
 
 ### Inner Functions ###
 
-jq supports inner functions, which are sometimes called subfunctions.  They are invisible outside the defining function.  
+jq supports local functions -- functions defined within functions and scoped to them.
 
-Subfunctions are often appropriate when a function requires a specialized helper function that makes specific assumptions about its input or arguments.  
+Local functions are often appropriate when a function requires a specialized helper function that makes specific assumptions about its input or arguments.  
 
-Subfunctions also make it possible to write recursive functions without incurring the overhead that would otherwise be required. Examples of this are provided in the section on recursion below.  
+Generally only functions with no arguments are amenable to tail-call optimization (TCO), which makes local functions useful for taking advantage of TCO.
 
 ####Example####
 Here is an example from jq's builtins:
