@@ -86,6 +86,22 @@ To check whether `s[1:-1]` is supported in your version of jq, try this at the c
 
 If neither of the above options is applicable, consider using sed.
 
+**Q**:  Can I use jq in the shebang line? Can a jq script be turned into an executable command? 
+
+A: If your operating system supports shebangs (such as #!/bin/sh), then the trick is NOT to specify an argument for the -f option.  For jq 1.4+, a suitable shebang line for a script that read from stdin would be:
+
+    #!/usr/bin/env jq -Mf
+     
+For earlier versions of jq, you may be able to use a shebang line such as:
+
+    #!/usr/local/bin/jq -n -M -f
+
+Arguments can be passed in to the script using the --arg NAME VALUE.  For example, if the script was in a file named "shebang" in the current directory, you could type:
+
+    ./shebang --arg x 123
+
+Then the value of $x in the jq program would be the string "123".
+
 ### Windows
 
 **Q**: Why doesn't `jq '.'` work?  Why aren't my jq commands being parsed properly?
