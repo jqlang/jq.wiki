@@ -7,7 +7,11 @@
 
 ### Inner Functions ###
 
-jq supports inner functions, which are sometimes called subfunctions.  Since they are invisible outside the defining function, they are useful as helper functions.  They can be helpful, for example, when for reasons of efficiency, a function is needed that makes very specific assumptions about its input or arguments.
+jq supports inner functions, which are sometimes called subfunctions.  They are invisible outside the defining function.  
+
+Subfunctions are often appropriate when a function requires a specialized helper function that makes specific assumptions about its input or arguments.  
+
+Subfunctions also make it possible to write recursive functions without incurring the overhead that would otherwise be required. Examples of this are provided in the section on recursion below.  
 
 ####Example####
 Here is an example from jq's builtins:
