@@ -18,9 +18,9 @@ and like this in jq:
 ```
 One important point about jq here is that jq is stream-oriented: the jq expression shown above can be run not just against a single object, but also against a stream of objects.  
 
-In general, given a stream of JSON entities as input, jq will produce a stream of outputs. The input entities may be any mix of any JSON type, not just objects or arrays.
+In general, given a stream of JSON entities as input, jq will produce a stream of outputs. The input entities may be any mix of any JSON types, not just objects or arrays.
 
-The JSONPath website includes a single-object "database" to illustrate JSONPath queries.  A copy of that JSON object is appended. 
+The JSONPath website includes a single-object "database" to illustrate JSONPath queries.  A copy of that JSON object is appended, with thanks to Stefan Goessner, for ease of reference. 
 
 ### Concepts
 JSONPath distinguishes between the "root object or element" ($) and "the current object or element" (.).  jq simply uses . to refer to the current JSON entity, but it is context dependent, as it can refer to the input stream of the jq process as a whole, or to the output of a filter.  To refer to the input stream of the jq process as a whole, one can bind "." to a jq variable.
