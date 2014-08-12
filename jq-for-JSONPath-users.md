@@ -23,8 +23,13 @@ In general, given a stream of JSON entities as input, jq will produce a stream o
 The JSONPath website includes a single-object "database" to illustrate JSONPath queries.  A copy of that JSON object is appended, with thanks to Stefan Goessner, for ease of reference. 
 
 ### Concepts
+##### "."
 JSONPath distinguishes between the "root object or element" ($) and "the current object or element" (.).  jq simply uses . to refer to the current JSON entity, but it is context dependent, as it can refer to the input stream of the jq process as a whole, or to the output of a filter.  To refer to the input stream of the jq process as a whole, one can bind "." to a jq variable.
+##### ".."
+In jq, the .. filter generates all entities at the ends of all paths, including the null path.
+The first item generated is in fact the input entity itself.
 
+For example, '[1,2] | ..' generates three entities, the array itself, and its two components.
 
 ### Examples
 <table>
@@ -50,10 +55,9 @@ JSONPath distinguishes between the "root object or element" ($) and "the current
 </tr><tr><td>..			</td><td> ..		</td><td> All members of the JSON structure
 </table>
 
-* These queries will locate the items, irrespective of the specific structure of the input.
+(*) These queries will locate the items, irrespective of the specific structure of the input.
 
-
-** The jq query
+(**) The jq query
 ```
 .store|keys
 ```
