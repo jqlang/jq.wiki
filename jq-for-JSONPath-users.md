@@ -27,8 +27,9 @@ JSONPath distinguishes between the "root object or element" ($) and "the current
 
 
 ### Examples
+
 |JSONPath               |jq|		Result
-|-----------------------|--|------------------------
+|-----------------------|--|---------------------------------------------
 |$.store.book[*].author	|.store.book[].author			| the authors of all books in the store
 |$..author 		|..&#124;objects.author			| all authors (whether of books or not(*) 
 |$.store.* 		|.store (**) 				| everything in the store
@@ -37,7 +38,6 @@ JSONPath distinguishes between the "root object or element" ($) and "the current
 |$..book[2] 		|..&#124;objects&#124;.book//empty&#124;.[2]   	| the third book mentioned anywhere (*)
 | 			|.store.book[2]              		| the third book in the store
 |$..book[(@.length-1(*)]	|..&#124;objects.book[-1]			| the last-mentioned book amongst all books (*)
-
 |$..book[0,1]		|..&#124;objects.book//empty[0:2]	 	| the first two books (*)
 |			|.store.book[0:2]			| the first two books in the store			
 |$..book[?(@.isbn(*)] 	|..&#124;objects&#124;.book//empty &#124; .[] &#124;select(.isbn(*) | all books with an isbn number (*)
