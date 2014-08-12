@@ -41,16 +41,16 @@ The JSONPath website includes a single-object "database" to illustrate JSONPath 
 </tr><tr><td>$..author 		</td><td>..&#124;objects.author			</td><td> all authors (whether of books or not(*) 
 </tr><tr><td>$.store.* 		</td><td>.store (**) 				</td><td> everything in the store
 </tr><tr><td>$.store..price 	</td><td>.store&#124;..&#124;objects.price 		</td><td> the price of everything in the store (*)
-</tr><tr><td>$..book[2] 		</td><td>..&#124;objects&#124;select(has("book"(*)(*).book[2]	</td><td> the third book mentioned anywhere (*)
+</tr><tr><td>$..book[2] 		</td><td>..&#124;objects&#124;select(has("book")).book[2]	</td><td> the third book mentioned anywhere (*)
 </tr><tr><td>$..book[2] 		</td><td>..&#124;objects&#124;.book//empty&#124;.[2]   	</td><td> the third book mentioned anywhere (*)
 </tr><tr><td> 			</td><td>.store.book[2]              		</td><td> the third book in the store
-</tr><tr><td>$..book[(@.length-1(*)]	</td><td>..&#124;objects.book[-1]			</td><td> the last-mentioned book amongst all books (*)
+</tr><tr><td>$..book[(@.length-1)]	</td><td>..&#124;objects.book[-1]			</td><td> the last-mentioned book amongst all books (*)
 
 </tr><tr><td>$..book[0,1]		</td><td>..&#124;objects.book//empty[0:2]	 	</td><td> the first two books (*)
 </tr><tr><td>			</td><td>.store.book[0:2]			</td><td> the first two books in the store			
-</tr><tr><td>$..book[?(@.isbn(*)] 	</td><td>..&#124;objects&#124;.book//empty &#124; .[] &#124;select(.isbn(*) </td><td> all books with an isbn number (*)
-</tr><tr><td>			</td><td>.store.book[] &#124; select(.isbn(*)          </td><td> all books in the store with an isbn number
-</tr><tr><td>$..book[?(@.price&lt;10(*)] </td><td>..&#124;objects&#124;.book//empty &#124; .[] &#124;select(.price < 10(*) </td><td> all books cheaper than 10 (*)
+</tr><tr><td>$..book[?(@.isbn)] 	</td><td>..&#124;objects&#124;.book//empty &#124; .[] &#124;select(.isbn) </td><td> all books with an isbn number (*)
+</tr><tr><td>			</td><td>.store.book[] &#124; select(.isbn)          </td><td> all books in the store with an isbn number
+</tr><tr><td>$..book[?(@.price&lt;10)] </td><td>..&#124;objects&#124;.book//empty &#124; .[] &#124;select(.price &lt; 10) </td><td> all books cheaper than 10 (*)
 </tr><tr><td>			</td><td> .store.book[] &#124; select(.price &lt; 10(*)	      </td><td>all books in the store cheaper than 10
 </tr><tr><td>..			</td><td> ..		</td><td> All members of the JSON structure
 </table>
