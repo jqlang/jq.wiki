@@ -20,11 +20,9 @@ One important point about jq here is that jq is stream-oriented: the jq expressi
 
 In general, given a stream of JSON entities as input, jq will produce a stream of outputs. The input entities may be any mix of any JSON types, not just objects or arrays.
 
-The JSONPath website includes a single-object "database" to illustrate JSONPath queries.  A copy of that JSON object is appended, with thanks to Stefan Goessner, for ease of reference. 
-
 ### Concepts
 ##### "."
-JSONPath distinguishes between the "root object or element" ($) and "the current object or element" (.).  jq simply uses . to refer to the current JSON entity, but it is context dependent, as it can refer to the input stream of the jq process as a whole, or to the output of a filter.  To refer to the input stream of the jq process as a whole, one can bind "." to a jq variable.
+JSONPath distinguishes between the "root object or element" ($) and "the current object or element" (.).  jq simply uses . to refer to the current JSON entity and so it is context-dependent: it can refer to the input stream of the jq process as a whole, or to the output of a filter.  To refer to the input stream of the jq process as a whole, one can bind "." to a jq variable initially, e.g. ". as $in".
 ##### ".."
 In jq, the .. filter generates all entities at the ends of all paths, including the null path.
 The first item generated is in fact the input entity itself.
@@ -32,6 +30,8 @@ The first item generated is in fact the input entity itself.
 For example, '[1,2] | ..' generates three entities, the array itself, and its two components.
 
 ### Examples
+The JSONPath website includes a single-object "database" to illustrate JSONPath queries.  A copy of that JSON object is appended, with thanks to Stefan Goessner, for ease of reference. The examples in this section can be run against that database.
+
 <table>
 <header>
 <td>JSONPath               </td><td>jq</td><td>		Result
