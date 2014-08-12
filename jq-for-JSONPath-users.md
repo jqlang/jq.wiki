@@ -27,8 +27,44 @@ JSONPath distinguishes between the "root object or element" ($) and "the current
 
 
 ### Examples
+|JSONPath               |jq|		Result
+|-----------------------|--|------------------------
+|$.store.book[*].author	|.store.book[].author			| the authors of all books in the store
+|$..author 		|..&#124;objects.author			| all authors (whether of books or not(*) 
+|$.store.* 		|.store (**) 				| everything in the store
+|$.store..price 	|.store&#124;..&#124;objects.price 		| the price of everything in the store (*)
+|$..book[2] 		|..&#124;objects&#124;select(has("book"(*)(*).book[2]	| the third book mentioned anywhere (*)
+|$..book[2] 		|..&#124;objects&#124;.book//empty&#124;.[2]   	| the third book mentioned anywhere (*)
+| 			|.store.book[2]              		| the third book in the store
+|$..book[(@.length-1(*)]	|..&#124;objects.book[-1]			| the last-mentioned book amongst all books (*)
 
-COMING SOON
+|$..book[0,1]		|..&#124;objects.book//empty[0:2]	 	| the first two books (*)
+|			|.store.book[0:2]			| the first two books in the store			
+|$..book[?(@.isbn(*)] 	|..&#124;objects&#124;.book//empty &#124; .[] &#124;select(.isbn(*) | all books with an isbn number (*)
+|			|.store.book[] &#124; select(.isbn(*)          | all books in the store with an isbn number
+|$..book[?(@.price<10(*)] |..&#124;objects&#124;.book//empty &#124; .[] &#124;select(.price < 10(*) | all books cheaper than 10 (*)
+|			| .store.book[] &#124; select(.price < 10(*)	      |all books in the store cheaper than 10
+|..			| ..		| All members of the JSON structure
+
+
+
+* These queries will locate the items, irrespective of the specific structure of the input.
+
+
+** The jq query
+```
+.store|keys
+```
+yields ["bicycle", "book"] and thus everything in the store (whether bicycyles, books, or anything else)
+can be retrieved using:
+```
+   .store[ .store|keys[] ]
+```
+
+or even more succinctly:
+```
+.store | .[ keys[] ]
+```
 
 ### Illustrative Object
 
