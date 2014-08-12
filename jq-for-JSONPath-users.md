@@ -51,7 +51,7 @@ The JSONPath website includes a single-object "database" to illustrate JSONPath 
 </tr><tr><td>$..book[?(@.isbn)] 	</td><td>..&#124;objects&#124;.book//empty &#124; .[] &#124;select(.isbn) </td><td> all books with an isbn number (*)
 </tr><tr><td>			</td><td>.store.book[] &#124; select(.isbn)          </td><td> all books in the store with an isbn number
 </tr><tr><td>$..book[?(@.price&lt;10)] </td><td>..&#124;objects&#124;.book//empty &#124; .[] &#124;select(.price &lt; 10) </td><td> all books cheaper than 10 (*)
-</tr><tr><td>			</td><td> .store.book[] &#124; select(.price &lt; 10(*)	      </td><td>all books in the store cheaper than 10
+</tr><tr><td>			</td><td> .store.book[] &#124; select(.price &lt; 10)	      </td><td>all books in the store cheaper than 10
 </tr><tr><td>..			</td><td> ..		</td><td> All members of the JSON structure
 </table>
 
