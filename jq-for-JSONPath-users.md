@@ -38,7 +38,7 @@ The JSONPath website includes a single-object "database" to illustrate JSONPath 
 </header>
 
 <tr><td>$.store.book[*].author	</td><td>.store.book[].author			</td><td> the authors of all books in the store
-</tr><tr><td>$..author 		</td><td>..&#124;objects.author			</td><td> all authors (whether of books or not(*) 
+</tr><tr><td>$..author 		</td><td>..&#124;objects.author			</td><td> all authors (whether of books or not(*)) 
 </tr><tr><td>$.store.* 		</td><td>.store # see (**) 				</td><td> everything in the store
 </tr><tr><td>$.store..price 	</td><td>.store&#124;..&#124;objects.price 		</td><td> the price of everything in the store (*)
 </tr><tr><td>$..book[2] 		</td><td>..&#124;objects&#124;select(has("book")).book[2]	</td><td> the third book mentioned anywhere (*)
