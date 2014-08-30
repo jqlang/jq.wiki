@@ -37,6 +37,10 @@ A: To create a jq executable from source requires a C development environment wi
 A: On a Mac, we recommend `brew install oniguruma`. For Linux, use your package manager to find  oniguruma-dev or oniguruma-devel. If you have a recipe to share, please add it here.  All else failing, download oniguruma from http://www.geocities.jp/kosako3/oniguruma and consult the INSTALL file.
 
 ### General Questions
+**Q:** Why is there no filter like to_values for accessing all the values of an object?
+
+A: The expression `.[]` emits a stream of the input object's values; if necessary they can be wrapped into an array by writing `[ .[] ]`.
+
 **Q:** What are the largest (smallest) numbers that jq can handle?  Does "overflow" cause an error?
 
 A: Currently, jq does not include "bigint" support.  Large integers will be converted to a floating point approximation; the largest floating point value is about 1.79e+308 and the smallest is about 1e-323. Arithmetic operations do not raise errors. 1/0 evaluates to 1.7976931348623157e+308
