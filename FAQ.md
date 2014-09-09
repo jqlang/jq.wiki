@@ -81,8 +81,9 @@ A: If a is an array, then `a + [e]` will result in a copy of a with e appended t
 
 There are alternatives that may be (very marginally) more efficient. Assuming that a is an array, these expressions will also produce `a + [e]`:
 
-    * a | setpath( [length] ; e )
-    * a | .[length] = e
+     a | setpath( [length] ; e )
+    
+     a | .[length] = e
 
 **Q:** How can I strip off those pesky double-quotation marks?
 
