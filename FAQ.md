@@ -89,9 +89,11 @@ There are alternatives that may be (very marginally) more efficient. Assuming th
 
 A: To output strings without quotation marks, consider using the "-r" (--raw-output) option of the jq command.  Within a jq program, if s is a string that has outer quotation marks (e.g. "\"abc\"") then using a sufficiently recent version of jq, `s[1:-1]` will do the job; otherwise try `s | s[1:length-1]`.  
 
-To check whether `s[1:-1]` is supported in your version of jq, try this at the command-line prompt ($):
+To check whether `s[1:-1]` is supported in your version of jq, try this at the command-line prompt ($ for Mac/Linux, > for Windows):
 
     $ jq -n '"\"abc\""[1:-1]'
+
+    > jq -n "\"\\\"abc\\\"\"[1:-1]"
 
 If neither of the above options is applicable, consider using sed.
 
