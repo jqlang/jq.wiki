@@ -171,7 +171,7 @@ If you're feeling at all adventurous, try this at the command-line prompt ($):
 
 A: There is not (yet) a `toupper` or `tolower` function in jq.  Sorry.  In a pinch, you could easily write a conversion function using the regex filter `gsub` (available in 1.4+).
 
-* [Support for Regular Expressions]
+### Support for Regular Expressions
 Regex support was added soon after the release of jq 1.4.
 
 **Q:** Where is the regex (regular expression) documentation?
