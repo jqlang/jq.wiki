@@ -7,6 +7,7 @@ TOC
 * [General Questions](#general-questions)
 * [Windows](#windows)
 * [Notable Differences between Versions](#notable-differences-between-versions)
+* [Support for Regular Expressions](#support-for-regular-expressions)
 
 ### FAQ and Wiki Authors
 
@@ -147,7 +148,7 @@ A: If "KEY" is an object key without special characters, then all versions of jq
 
 **Q:** In which version are regular expressions available?
 
-A: 1.4+
+A: 1.4+.  See the next section for further details.
 
 
 **Q:** How can I match a string while ignoring case? 
@@ -168,8 +169,13 @@ If you're feeling at all adventurous, try this at the command-line prompt ($):
 
 **Q:** How can I convert a string to uppercase?  To lowercase?
 
-A: There is not (yet) a `toupper` or `tolower` function in jq.  Sorry.  In a pinch, you could easily write a conversion function using the regex filter `gsub` (coming RSN).
+A: There is not (yet) a `toupper` or `tolower` function in jq.  Sorry.  In a pinch, you could easily write a conversion function using the regex filter `gsub` (available in 1.4+).
 
- 
+* [Support for Regular Expressions]
+Regex support was added soon after the release of jq 1.4.
+
+**Q:** Where is the regex (regular expression) documentation?
+
+A: jq uses the PCRE mode of the Oniguruma regex engine.  The authoritative documentation is at [RE.txt](http://www.geocities.jp/kosako3/oniguruma/doc/RE.txt).
 
 
