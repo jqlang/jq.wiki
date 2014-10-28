@@ -186,4 +186,11 @@ Regex support was added soon after the release of jq 1.4.
 
 A: jq uses the PCRE mode of the Oniguruma regex engine.  The authoritative documentation is at [RE.txt](http://www.geocities.jp/kosako3/oniguruma/doc/RE.txt).
 
+**Q:** How are named capture variables used?
 
+A: Here's an example.  Note the use of the form `\(.NAME)' in the "to-string":
+```
+# This example assumes a shell that allows single quotation marks to be used for quoting a string:
+$ jq -n '"abc" | sub( "(?<head>^.)(?<tail>.*)"; "\(.head)-\(.tail)")'
+"a-bc"
+```
