@@ -98,6 +98,18 @@ To check whether `s[1:-1]` is supported in your version of jq, try this at the c
 
 If neither of the above options is applicable, consider using sed.
 
+**Q:** How can I convert a string to uppercase?  To lowercase?
+
+A: There is not (yet) a `toupper` or `tolower` function in jq.  Sorry.  Here are two functions that will do the job for a-z and A-Z:
+```
+  # like ruby's downcase - only characters A to Z are affected
+  def ascii_downcase:
+    explode | map( if 65 <= . and . <= 90 then . + 32  else . end) | implode;
+
+  # like ruby's upcase - only characters a to z are affected
+  def ascii_upcase:
+    explode | map( if 97 <= . and . <= 122 then . - 32  else . end) | implode;
+```
 **Q**:  Can I use jq in the shebang line? Can a jq script be turned into an executable command? 
 
 A: If your operating system supports shebangs (such as #!/bin/sh), then the trick is NOT to specify an argument for the -f option.  For jq 1.4+, a suitable shebang line for a script that read from stdin would be:
@@ -166,10 +178,6 @@ To set the last element, either of the following should work in all versions:
 If you're feeling at all adventurous, try this at the command-line prompt ($):
 
     $ jq -n '[1][-1]'
-
-**Q:** How can I convert a string to uppercase?  To lowercase?
-
-A: There is not (yet) a `toupper` or `tolower` function in jq.  Sorry.  In a pinch, you could easily write a conversion function using the regex filter `gsub` (available in 1.4+).
 
 ### Support for Regular Expressions
 Regex support was added soon after the release of jq 1.4.
