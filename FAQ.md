@@ -188,7 +188,7 @@ A: jq uses the PCRE mode of the Oniguruma regex engine.  The authoritative docum
 
 **Q:** How are named capture variables used?
 
-A: Here's an example.  Note the use of the form `\(.NAME)' in the "to-string":
+A: Here's an example.  Note the use of the form `\(.NAME)` in the "to-string":
 ```
 # This example assumes a shell that allows single quotation marks to be used for quoting a string:
 $ jq -n '"abc" | sub( "(?<head>^.)(?<tail>.*)"; "\(.head)-\(.tail)")'
