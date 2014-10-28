@@ -1,10 +1,29 @@
 For delicacies too choice for the manual. 
 
 TOC
+* [Find the maximal elements in an array](#Find the maximal elements in an array)
 * [Emit the ids of JSON objects in a Riak database](#Emit the ids of JSON objects in a Riak database)
 * [Filter objects based on the contents of a key](#Filter objects based on the contents of a key)
 * [Find the most recent object in an S3 bucket](#Find the most recent object in an S3 bucket)
 
+#### Find the maximal elements of an array ####
+```
+# Given an array of values as input, generate a stream of values of the maximal
+# elements as determined by f.
+# Notes:
+# 1. If the input is [] then the output stream is empty.
+# 2. If f evaluates to null for all the input elements,
+#    then the output stream will be the stream of all the input items.
+
+def maximal_by(f):
+  (map(f) | max) as $mx
+  | .[] | select(f == $mx);
+```
+Example:
+```
+[ {"a":1, "id":1},  {"a":2, "id":2}, {"a":2, "id":3}, {"a":1, "id":4} ] | maximal_by(.a)
+```
+emits the objects with "id" equal to 2 and 4.
 #### Emit the ids of JSON objects in a Riak database ####
 
 The following script illustrates how `curl` and `jq` can work nicely together, especially
