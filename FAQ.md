@@ -44,8 +44,9 @@ A: The expression `.[]` emits a stream of the input object's values; if necessar
 
 **Q:** What are the largest (smallest) numbers that jq can handle?  Does "overflow" cause an error?
 
-A: Currently, jq does not include "bigint" support.  Large integers will be converted to a floating point approximation; the largest floating point value is about 1.79e+308 and the smallest is about 1e-323. Arithmetic operations do not raise errors. 1/0 evaluates to 1.7976931348623157e+308
+A: Currently, jq does not include "bigint" support.  Large integers will be converted to a floating point approximation; the largest floating point value is about 1.79e+308 and the smallest is about 1e-323. Arithmetic operations do not raise errors. 1/0 evaluates to 1.7976931348623157e+308.  
 
+A basic "bigint" library is available at [Bigint.jq](https://gist.github.com/pkoppstein/d06a123f30c033195841) 
 
 **Q:** What mathematical functions are supported?
 
