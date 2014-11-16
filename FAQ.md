@@ -62,15 +62,19 @@ A: To create an array of n+1 nulls, one can write:
 
     [][n] = null
 
-In practice, one is more likely to use `reduce`, e.g. to create an array of n 0s:
+In practice, one is more likely to use `range` and/or `reduce`, e.g. to create an array of n 0s:
+
+    [range(0;n) | 0]
+
+or:
 
     reduce range(0;n) as $i ([]; . + [0])
 
 Here is a function that produces a representation of an m by n matrix with initial value specified by its input:
 
     def matrix(m;n): . as $init
-      | ( [ range(0; n + 1) ] | map($init)) as $row
-      | ( [ range(0; m + 1) ] | map($row)) ;
+      | ( [ range(0; n) ] | map($init)) as $row
+      | ( [ range(0; m) ] | map($row)) ;
 
 
 **Q:** How do I output nothing or omit the else clause of an if-then-else-end?
