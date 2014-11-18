@@ -5,6 +5,7 @@ TOC
 * [Emit the ids of JSON objects in a Riak database](#Emit the ids of JSON objects in a Riak database)
 * [Filter objects based on the contents of a key](#Filter objects based on the contents of a key)
 * [Find the most recent object in an S3 bucket](#Find the most recent object in an S3 bucket)
+* [Add an element to an object array](#Add on element to an object array)
 
 #### Find the maximal elements of an array ####
 ```
@@ -75,3 +76,15 @@ $ echo "$json" | jq -c 'map( select(.genre | test("HOUSE", "i")))'
 $ json=`aws s3api list-objects --bucket my-bucket-name`
 $ echo "$json" | jq '.Contents | max_by(.LastModified) | {Key}' 
 ```
+#### Add an element to an object array  ####
+
+Given an array of objects, I want to add another key to all elements in each of those objects based on existing keys:
+
+```sh
+  $ json='[{"a":1,"b":2},{"a":1,"b":1}]'
+  $ echo "$json" | jq 'map(. + {color:(if (.a/.b) == 1 then "red" else "green" end)})'
+
+>> [{"color":"green","b":2,"a":1},{"color":"red","b":1,"a":1}]
+```
+**Explanation**
+This example uses the `map()` operator. The filter for `map`  copies all the keys of the input object using `.` and then merges this new object with the `color` object using the `+` operator. The `color` object itself is formed using the `if` conditional operator.
