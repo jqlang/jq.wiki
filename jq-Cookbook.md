@@ -6,6 +6,7 @@ TOC
 * [Filter objects based on the contents of a key](#Filter objects based on the contents of a key)
 * [Find the most recent object in an S3 bucket](#Find the most recent object in an S3 bucket)
 * [Add an element to an object array](#Add on element to an object array)
+* [Zip column headers with their rows](#Zip column headers with their rows)
 
 #### Find the maximal elements of an array ####
 ```
@@ -88,3 +89,58 @@ Given an array of objects, I want to add another key to all elements in each of 
 ```
 **Explanation**
 This example uses the `map()` operator. The filter for `map`  copies all the keys of the input object using `.` and then merges this new object with the `color` object using the `+` operator. The `color` object itself is formed using the `if` conditional operator.
+
+#### Zip column headers with their rows ####
+Given the following JSON:
+```
+{
+    "columnHeaders": [
+        {
+            "name": "ga:pagePath",
+            "columnType": "DIMENSION",
+            "dataType": "STRING"
+        },
+        {
+            "name": "ga:pageviews",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+        }
+    ],
+    "rows": [
+        [ "/" , 8 ],
+        [ "/a", 4 ],
+        [ "/b", 3 ],
+        [ "/c", 2 ],
+        [ "/d", 1 ]
+    ]
+}
+```
+How can I convert this into a form like:
+```
+[
+    { "ga:pagePath": "/", "ga:pageviews": 8 },
+    { "ga:pagePath": "/a", "ga:pageviews": 4 },
+    { "ga:pagePath": "/b", "ga:pageviews": 3 },
+    { "ga:pagePath": "/c", "ga:pageviews": 2 },
+    { "ga:pagePath": "/d", "ga:pageviews": 1 }
+]
+```
+**Explanation**
+Okay, so first we want to get the columnHeaders as an array of names:
+```
+(.columnHeaders | map(.name)) as $headers
+```
+Then, for each row, we take the $headers as entries (if this doesn't mean anything to you, refer to the with_entries section of the manual) and we use those to create a new object, in which the keys are the values from the entries and the values are the corresponding values on the row for each of said entries. Tricky, I know.
+```
+.rows | map(
+    . as $row |
+    $headers | with_entries({
+        "key": .value,
+        "value": $row[.key]
+    })
+)
+```
+Then we put it all together: wrapping it on a filter is left as an exercise for the reader.
+```
+jq '(.columnHeaders | map(.name)) as $headers | .rows | map(. as $row | $headers | with_entries({"key": .value, "value": $row[.key]}))' lol.json
+```
