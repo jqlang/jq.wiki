@@ -132,15 +132,19 @@ Okay, so first we want to get the columnHeaders as an array of names:
 ```
 Then, for each row, we take the $headers as entries (if this doesn't mean anything to you, refer to the with_entries section of the manual) and we use those to create a new object, in which the keys are the values from the entries and the values are the corresponding values on the row for each of said entries. Tricky, I know.
 ```
-.rows | map(
-    . as $row |
-    $headers | with_entries({
-        "key": .value,
-        "value": $row[.key]
-    })
-)
+.rows
+  | map(. as $row
+        | $headers
+        | with_entries({ "key": .value,
+                         "value": $row[.key]}) )
 ```
 Then we put it all together: wrapping it on a filter is left as an exercise for the reader.
 ```
-jq '(.columnHeaders | map(.name)) as $headers | .rows | map(. as $row | $headers | with_entries({"key": .value, "value": $row[.key]}))' lol.json
+(.columnHeaders | map(.name)) as $headers
+| .rows
+| map(. as $row
+      | $headers
+      | with_entries({"key": .value,
+                      "value": $row[.key]}) )
 ```
+(This recipe is from [#623](https://github.com/stedolan/jq/issues/623).)
