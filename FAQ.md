@@ -99,11 +99,11 @@ or:
     reduce range(0;n) as $i ([]; . + [0])
 
 Here is a function that produces a representation of an m by n matrix with initial value specified by its input:
-
-    def matrix(m;n): . as $init
-      | ( [ range(0; n) ] | map($init)) as $row
-      | ( [ range(0; m) ] | map($row)) ;
-
+```
+def matrix(m;n): . as $init
+  | [ range(0; n) | $init ] as $row
+  | [ range(0; m) | $row ];
+```
 
 **Q:** How do I output nothing or omit the else clause of an if-then-else-end?
 
