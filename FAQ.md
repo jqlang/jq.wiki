@@ -38,6 +38,34 @@ A: To create a jq executable from source requires a C development environment wi
 A: On a Mac, we recommend `brew install oniguruma`. For Linux, use your package manager to find  oniguruma-dev or oniguruma-devel. If you have a recipe to share, please add it here.  All else failing, download oniguruma from http://www.geocities.jp/kosako3/oniguruma and consult the INSTALL file.
 
 ### General Questions
+**Q:** How can environment variables be passed to a jq program?  How can a jq program be parameterized?
+
+A: (1) In jq version 1.4, the primary mechanisms for passing in parameters and/or environment variables are the --arg and --argfile command-line options, e.g. at a Mac or Linux prompt:
+```
+$ jq -n -r --arg x abc '$x, ("def" as $x | $x), $x' 
+```
+will emit:
+```
+abc
+def
+abc
+```
+Note that values passed in in this manner are always strings. See the [jq manual](http://stedolan.github.io/jq/manual/) for further details.  
+
+(2) Careful use of quotation marks can also be helpful, e.g.
+```
+$ hello="Goodbye"; jq -n '"He said '"$hello"'!"'
+```
+(See the Windows section below regarding quotation marks at a Windows command-line prompt.)
+
+(3) In a shell script, `cat << EOF` and/or `cat << 'EOF'` can be helpful.
+
+(4) In sufficiently recent versions of jq (jq>1.4), exported environment variables can be read as illustrated by this snippet:
+```
+$ export hello="Goodbye"; jq -n 'env.hello'
+"Goodbye"
+```
+
 **Q:** Why is there no filter like to_values for accessing all the values of an object?
 
 A: The expression `.[]` emits a stream of the input object's values; if necessary they can be wrapped into an array by writing `[ .[] ]`.
