@@ -148,3 +148,45 @@ Then we put it all together: wrapping it on a filter is left as an exercise for 
                       "value": $row[.key]}) )
 ```
 (This recipe is from [#623](https://github.com/stedolan/jq/issues/623).)
+
+#### Delete elements from objects recursively ####
+
+Let's take the [`recurse` example](http://stedolan.github.io/jq/manual/#recurse) from the manual, and add a bunch of useless `{"foo": "bar"}` to it:
+
+```json
+{"name": "/", "foo": "bar", "children": [
+  {"name": "/bin", "foo": "bar", "children": [
+    {"name": "/bin/ls", "foo": "bar", "children": []},
+    {"name": "/bin/sh", "foo": "bar", "children": []}]},
+  {"name": "/home", "foo": "bar", "children": [
+    {"name": "/home/stephen", "foo": "bar", "children": [
+      {"name": "/home/stephen/jq", "foo": "bar", "children": []}]}]}]}
+```
+
+`recurse(.children[]) | .name` will give me all the `name`s, but destroy the structure of the JSON in the process.
+
+Is there a way to get that information, but preserve the structure?
+
+With the JSON above, this would be the output:
+
+```json
+{"name": "/", "children": [
+  {"name": "/bin", "children": [
+    {"name": "/bin/ls", "children": []},
+    {"name": "/bin/sh", "children": []}]},
+  {"name": "/home", "children": [
+    {"name": "/home/stephen", "children": [
+      {"name": "/home/stephen/jq", "children": []}]}]}]}
+```
+
+** Explanation **
+
+In order to remove the "foo" attribute from each element of the structure, you want to recurse through the structure and set each element to the result of deleting the `foo` attribute from itself. This translates to jq as:
+
+`recurse(.children[]) |= del(.foo)`
+
+If, instead of blacklisting `foo`, you'd rather whitelist `name` and `children`, you could do something like:
+
+`recurse(.children[]) |= {name, children}`
+
+(This recipe is from #263.)
