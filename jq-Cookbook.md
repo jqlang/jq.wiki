@@ -1,13 +1,13 @@
 For delicacies too choice for the manual. 
 
 TOC
-* [Find the maximal elements in an array](#Find the maximal elements in an array)
-* [Emit the ids of JSON objects in a Riak database](#Emit the ids of JSON objects in a Riak database)
-* [Filter objects based on the contents of a key](#Filter objects based on the contents of a key)
-* [Find the most recent object in an S3 bucket](#Find the most recent object in an S3 bucket)
-* [Add an element to an object array](#Add on element to an object array)
-* [Zip column headers with their rows](#Zip column headers with their rows)
-* [Delete elements from objects recursively](#Delete elements from objects recursively)
+* [Find the maximal elements in an array](#find-the-maximal-elements-in-an-array)
+* [Emit the ids of JSON objects in a Riak database](#emit-the-ids-of-json-objects-in-a-riak-database)
+* [Filter objects based on the contents of a key](#filter- objects-based-on-the-contents-of-a-key)
+* [Find the most recent object in an S3 bucket](#find-the-most-recent-object-in-an-s3-bucket)
+* [Add an element to an object array](#add-an-element-to-an-object-array)
+* [Zip column headers with their rows](#zip-column-headers-with-their-rows)
+* [Delete elements from objects recursively](#delete-elements-from-objects-recursively)
 
 #### Find the maximal elements of an array ####
 ```
