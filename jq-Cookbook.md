@@ -190,4 +190,4 @@ If, instead of blacklisting `foo`, you'd rather whitelist `name` and `children`,
 
 `recurse(.children[]) |= {name, children}`
 
-(This recipe is from #263.)
+(This recipe is from [#263](https://github.com/stedolan/jq/issues/263).)
