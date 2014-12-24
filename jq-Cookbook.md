@@ -7,6 +7,7 @@ TOC
 * [Find the most recent object in an S3 bucket](#Find the most recent object in an S3 bucket)
 * [Add an element to an object array](#Add on element to an object array)
 * [Zip column headers with their rows](#Zip column headers with their rows)
+* [Delete elements from objects recursively](#Delete elements from objects recursively)
 
 #### Find the maximal elements of an array ####
 ```
@@ -179,7 +180,7 @@ With the JSON above, this would be the output:
       {"name": "/home/stephen/jq", "children": []}]}]}]}
 ```
 
-** Explanation **
+**Explanation**
 
 In order to remove the "foo" attribute from each element of the structure, you want to recurse through the structure and set each element to the result of deleting the `foo` attribute from itself. This translates to jq as:
 
