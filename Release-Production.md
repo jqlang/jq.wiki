@@ -34,3 +34,5 @@
  - Rename each executable something like `jq-<OS>-<arch>` or `jq-<OS>-<arch>.exe` as appropriate.
 
  - When a release is ready, tag it, create the release in github, add the source tarball made by `make dist`, add the executables to the release, save, review, publish.
+
+ - Last step: update the gh-pages branch and push it to update https://stedolan.github.io/jq
