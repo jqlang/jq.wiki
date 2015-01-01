@@ -2,7 +2,9 @@
 
  - Keep a distinct, clean workspace just for release building.
 
-    $ cd ~/workspaces # or whatever
+
+`$ cd ~/workspaces # or whatever`
+
     $ git clone <your-dev-repo> jq-rel
     $ cd jq-rel
     $ git checkout -f master
@@ -18,13 +20,15 @@
 
  - Install mingw and/or other cross-compilation toolkits and then use scripts/crosscompile to build for other platforms.  E.g.:
 
-    $ make distclean
+`$ make distclean`
+
     $ PATH=<path-to-mingw>/mingw-w64-x86_64/bin:$PATH scripts/crosscompile win64 --target=win64-x86_64 --host=x86_64-w64-mingw32 --with-oniguruma=<path-to-cross-compiled-oniguruma>
     $ find build/win64
 
    Building a cross-compiled Oniguruma is very similar:
 
-    $ PATH=<path-to-cross-compilation-tools>/bin:$PATH ./configure --target=... --host=...
+`$ PATH=<path-to-cross-compilation-tools>/bin:$PATH ./configure --target=... --host=...`
+
     $ PATH=<path-to-cross-compilation-tools>/bin:$PATH make -j16 LDFLAGS=-all-static clean all install DESTDIR=...
 
  - Rename each executable something like `jq-<OS>-<arch>` or `jq-<OS>-<arch>.exe` as appropriate.
