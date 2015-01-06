@@ -1,5 +1,3 @@
-### PRELIMINARY DRAFT ###
-
 [JSONPath](http://goessner.net/articles/JsonPath) is a JSON query language that was influenced by Xpath and bears some similarity to jq.  
 
 jq, while being more powerful than JSONPath, nevertheless enables one to write queries that are usually as simple as, and sometimes even simpler than, the corresponding JSONPath queries.  
