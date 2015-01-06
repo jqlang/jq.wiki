@@ -69,6 +69,18 @@ $ hello="Goodbye"; jq -n '"He said '"$hello"'!"'
 $ export hello="Goodbye"; jq -n 'env.hello'
 "Goodbye"
 ```
+**Q:** How can I sort an array of strings by length? How can I sort an array using multiple criteria?
+
+A: The key to both questions is sort_by/1.  For example, to sort an array of strings by their lengths, one could simply use `sort_by(length)`. 
+ 
+To sort by multiple criteria, we use the fact that jq's `sort` sorts arrays lexicographically.  This means we can simply provide the set of sorting criteria as an array. For example, suppose a triangle is represented by a triple `[a, b, c]` where each component is the length of one side, and that we wish to sort the triangles first by perimeter, and then by the length of the maximum side.  The filter to use is: `sort_by( [add, max] )`.
+
+For example:
+```
+$ jq -c -n '[ [3,4,5], [3,4,6], [3.5, 3.5, 5]] | sort_by( [add, max] )'
+[[3,4,5],[3.5,3.5,5],[3,4,6]]
+```
+**Note:** The jq 1.4 reference manual deprecates sort_by/1 in favor of sort/1, but the deprecation has been retracted.
 
 **Q:** Why is there no filter like to_values for accessing all the values of an object?
 
