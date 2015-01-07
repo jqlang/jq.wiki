@@ -195,11 +195,11 @@ If, instead of blacklisting `foo`, you'd rather whitelist `name` and `children`,
 
 #### Extract Specific Data for While Loop in Shell Script  ####
 
-Thanks to @pkoppstein and @wtlangford in Issue [#663](https://github.com/stedolan/jq/issues/663), I was able to finalize a shell script to pull descriptive metadata from a database of ours, which has a REST interface. 
+Thanks to @pkoppstein and @wtlangford in Issue [#663](https://github.com/stedolan/jq/issues/663), I (@RickCogley) was able to finalize a shell script to pull descriptive metadata from a database of ours, which has a REST interface. 
 
-This cookbook entry makes use of ``curl``, ``while read`` loops, and of course ``jq`` in a bash shell script. Once the json metadata files are output, they can be ``git push``ed to a git repo, and diffed to see how the database settings change over time. 
+This cookbook entry makes use of ``curl``, ``while read`` loops, and of course ``jq`` in a bash shell script. Once the JSON metadata files are output, they can be ``git push``ed to a git repo, and diffed to see how the database settings change over time. 
 
-We assume a json stream like the following, with unique values for table id's, aliases and names: 
+We assume a JSON stream like the following, with unique values for table id's, aliases and names: 
 
 ```json
 {
@@ -239,7 +239,7 @@ We assume a json stream like the following, with unique values for table id's, a
 
 ... the goal is to extract to a file only the table aliases using ``curl`` against a db's REST interface, then use the file's aliases as input to a ``while`` loop, in which ``curl`` again can be used to grab the details about tables. 
 
-First we set variables, then run ``curl`` against the REST API. The resulting json stream has no newlines, so piping it through ``jq '.'`` fixes this (bonus, if you also have XML, you can pipe it through xmllint to get a similar effect: ``xmllint --format -``). The result is output to a file which contains json like the above. 
+First we set variables, then run ``curl`` against the REST API. The resulting JSON stream has no newlines, so piping it through ``jq '.'`` fixes this (bonus, if you also have XML, you can pipe it through xmllint to get a similar effect: ``xmllint --format -``). The result is output to a file which contains JSON like the above. 
 
 ```shell
 #!/bin/bash
@@ -247,11 +247,13 @@ db_id="98765"
 db_rest_token="ABCDEFGHIJK123456789"
 compcode="ACME"
 
-curl -k "https://mydb.tld/api/$db_id/$db_rest_token/getinfo.json" | jq '.' > $compcode-$db_id-Database-describe.json 
-jq -r '.tables[] | "\(.alias) \(.recordName)"' $compcode-$db_id-Database-describe.json > $compcode-tables.txt
+curl -k "https://mydb.tld/api/$db_id/$db_rest_token/getinfo.json" |\
+  jq '.' > $compcode-$db_id-Database-describe.json 
+jq -r '.tables[] | "\(.alias) \(.recordName)"' \
+  $compcode-$db_id-Database-describe.json > $compcode-tables.txt
 ```
 
-The filter ``'.tables[] | "\(.alias) \(.recordName)"'`` selects the tables array, then from that, uses the ``"\(.foo) \(.bar)"`` to create a string with _just_ those elements. A first try was ``jq -r '{tablealias: .tables[].alias} | .tablealias'`` but that just gets the aliases only. Note, the ``-r`` here gives you just raw output in the file, which is what you need for the ``while read`` loop. 
+The filter ``'.tables[] | "\(.alias) \(.recordName)"'`` selects the "tables" array, then from that, uses the filter ``"\(.foo) \(.bar)"`` to create a string with _just_ those elements.  Note, the ``-r`` here gives you just raw output in the file, which is what you need for the ``while read`` loop. 
 
 The output file looks like: 
 
@@ -261,16 +263,17 @@ t_12342 Order
 t_12343 Order Item
 ```
 
-Next, the shell script uses a ``while read`` loop to parse that output file ``$compcode-tables.txt``, then ``curl`` again to get table-specific info using the table alias ``talias`` as input. It passes the raw json output from the REST i/f through ``jq '.'`` to add newlines, then outputs that to a file using the two loop variables in the filename (as well as variables from the top of the script). 
+Next, the shell script uses a ``while read`` loop to parse that output file ``$compcode-tables.txt``, then ``curl`` again to get table-specific info using the table alias ``talias`` as input. It passes the raw JSON output from the REST i/f through ``jq '.'`` to add newlines, then outputs that to a file using the two loop variables in the filename (as well as variables from the top of the script). 
 
 ```shell
-while read talias tname;
+while read talias tname
 do
-  curl -k "https://mydb.tld/api/$db_id/$db_rest_token/$talias/getinfo.json" | jq '.' >"$compcode-$db_id-Table-$talias-$tname-getinfo.json";
+  curl -k "https://mydb.tld/api/$db_id/$db_rest_token/$talias/getinfo.json" |\
+    jq '.' >"$compcode-$db_id-Table-$talias-$tname-getinfo.json"
 done < $compcode-tables.txt
 ```
 
-The result is files like these: 
+The result is a collection of files like these: 
 
 ```shell
 ACME-98765-Table-t_12341-Company-getinfo.json
