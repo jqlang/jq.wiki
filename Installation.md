@@ -4,6 +4,9 @@ The above-mentioned resources should be regarded as the primary points of refere
 
 The remainder of this wiki page consists of specific installation "recipes" that are not, at the time of writing, included in the above resources.  They are intended to be useful as guides, but should not be followed blindly.
 
+* [Mac OSX](#mac-osx)
+* [Windows with choco](#windows-with-choco)
+
 ## Mac OSX
 
 ### Without Homebrew
@@ -48,3 +51,10 @@ autoreconf -i
 make -j8
 sudo make install
 ```
+
+## Windows with choco
+If you have "choco" (https://chocolatey.org), the following should install a pre-compiled binary:
+```
+choco install jq
+```
+On one machine, the above command installed jq at /cygdrive/c/ProgramData/chocolatey/bin/jq
