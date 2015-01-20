@@ -1,0 +1,50 @@
+The "Download" page for jq at http://stedolan.github.io/jq/download/ also includes instructions for installing jq from source.  The [FAQ](https://github.com/stedolan/jq/wiki/FAQ) includes supplementary information about installing jq.  
+
+The above-mentioned resources should be regarded as the primary points of reference regarding installation of jq.  
+
+The remainder of this wiki page consists of specific installation "recipes" that are not, at the time of writing, included in the above resources.  They are intended to be useful as guides, but should not be followed blindly.
+
+## Mac OSX
+
+### Without Homebrew
+The following, which is courtesy of @textarcana, should be regarded as illustrative.  jq can be installed without using `sudo`, and the installation of RVM dependencies can be skipped if there is no need to create the documentation locally.
+
+**Install Bison 3:**
+```
+cd /tmp
+wget http://ftp.gnu.org/gnu/bison/bison-3.0.3.tar.gz
+tar -xvzf bison-3.0.3.tar.gz
+cd bison-3.0.3
+sudo port install m4
+./configure --prefix=/usr/local/bison
+sudo make install
+sudo ln -s /usr/local/bison/bin/bison /usr/bin/bison
+```
+
+**Install RVM dependencies:**
+```
+cd ~/jq/docs
+curl -L https://get.rvm.io | bash -s stable --ruby=1.9.3
+cd docs
+bundle install
+```
+
+**Install C headers**
+```
+wget http://www.geocities.jp/kosako3/oniguruma/archive/onig-5.9.6.tar.gz
+tar -xf onig-5.9.6.tar.gz
+cd onig-5.9.6
+./configure
+make
+sudo make install
+```
+
+**Build jq**
+
+```
+cd ~/jq
+autoreconf -i
+./configure
+make -j8
+sudo make install
+```
