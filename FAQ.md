@@ -35,11 +35,15 @@ A: To create a jq executable from source requires a C development environment wi
 
 **Q:** How do I install oniguruma?
 
-A: On a Mac, we recommend `brew install oniguruma`. For Linux, use your package manager to find  oniguruma-dev or oniguruma-devel.  (See also the next FAQ regarding the location of the libonig library.)  If you have a recipe to share, please add it here.  All else failing, download oniguruma from http://www.geocities.jp/kosako3/oniguruma and consult the INSTALL file.
+A: On a Mac, we recommend `brew install oniguruma`. For Linux, use your package manager to find  oniguruma-dev or oniguruma-devel.  (See also the next FAQ regarding the location of the libonig library.)  If you have a recipe to share, please add it to the [https://github.com/stedolan/jq/wiki/Installation](Installation) page on this wiki.  All else failing, download oniguruma from http://www.geocities.jp/kosako3/oniguruma and consult the INSTALL file.
 
 **Q:** When I run `make`, I get error messages such as "undefined reference to OnigSyntaxPerl_NG".
 
 A: The Oniguruma library may have been installed in a directory that the standard jq installation process does not know about.  For example, jq may be expecting the libonig library to be /usr/local/lib64/libonig.so.2 but it might instead be located in /usr/local/lib/.  If this is the case, a simple workaround is to create symbolic links for all the libonig* files and then run ./configure again. 
+
+**Q:** Are there any complete recipes for installing jq from source?
+
+A: See https://github.com/stedolan/jq/wiki/Installation
 
 ### General Questions
 **Q:** How can environment variables be passed to a jq program?  How can a jq program be parameterized?
@@ -54,7 +58,7 @@ abc
 def
 abc
 ```
-Note that values passed in in this manner are always strings. See the [jq manual](http://stedolan.github.io/jq/manual/) for further details.  
+Note that values passed in in this manner are always strings. Recent versions of jq also have the `--argjson` option. See the [jq manual](http://stedolan.github.io/jq/manual/) for further options and details.  
 
 (2) Careful use of quotation marks can also be helpful, e.g.
 ```
