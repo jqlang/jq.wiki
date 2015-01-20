@@ -153,7 +153,7 @@ If neither of the above options is applicable, consider using sed.
 
 **Q:** How can I convert a string to uppercase?  To lowercase?
 
-A: There is not (yet) a `toupper` or `tolower` function in jq.  Sorry.  Here are two functions that will do the job for a-z and A-Z:
+A: If your version of jq does not have `ascii_downcase` and `ascii_upcase`, then you might want to use their definitions:
 ```
   # like ruby's downcase - only characters A to Z are affected
   def ascii_downcase:
