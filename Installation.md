@@ -9,6 +9,22 @@ The remainder of this wiki page consists of specific installation "recipes" that
 
 ## Mac OSX
 
+### With Homebrew
+These instructions assume you want to install jq from the "master" branch.
+
+First, check that homebrew is available, e.g. by typing: `which brew`
+For details about installing homebrew, see http://brew.sh
+```
+$ brew install bison
+# Ensure that this bison has priority, e.g. by running:
+# ln -s /usr/local/bin/bison ~/bin/bison
+$ brew install oniguruma
+$ mkdir github
+$ cd github
+$ git clone https://github.com/stedolan/jq.git
+$ cd jq; autoreconf -i ; ./configure ; make 
+```
+
 ### Without Homebrew
 The following, which is courtesy of @textarcana, should be regarded as illustrative.  jq can be installed without using `sudo`, and the installation of RVM dependencies can be skipped if there is no need to create the documentation locally.
 
