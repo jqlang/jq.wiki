@@ -46,6 +46,16 @@ A: The Oniguruma library may have been installed in a directory that the standar
 A: See https://github.com/stedolan/jq/wiki/Installation
 
 ### General Questions
+**Q:** How can a stream of JSON entities be collected together in an array?
+
+A: For streams generated within a jq program, one approach is simply to wrap the generator within square brackets, e.g. `[range(0,10)]`.   Another option is to use `reduce`, e.g. `reduce range(0;10) as $i ([]; . + [$i])`.
+
+For an external stream of JSON entities (e.g. in a file or from an invocation of `curl`), use the -s (--slurp) command-line option.  For example, the following jq command will emit an array consisting of the input entities:
+```
+jq -s .
+```
+
+
 **Q:** How can environment variables be passed to a jq program?  How can a jq program be parameterized?
 
 A: (1) In jq version 1.4, the primary mechanisms for passing in parameters and/or environment variables are the --arg and --argfile command-line options, e.g. at a Mac or Linux prompt:
