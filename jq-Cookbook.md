@@ -92,6 +92,12 @@ Given an array of objects, I want to add another key to all elements in each of 
 **Explanation**
 This example uses the `map()` operator. The filter for `map`  copies all the keys of the input object using `.` and then merges this new object with the `color` object using the `+` operator. The `color` object itself is formed using the `if` conditional operator.
 
+Note that this could also be done in the following manner:
+
+```sh
+jq 'map(.color = if (.a/.b) == 1 then "red" else "green" end)'
+```
+
 #### Zip column headers with their rows ####
 Given the following JSON:
 ```
