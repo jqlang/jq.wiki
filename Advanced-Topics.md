@@ -1,4 +1,3 @@
-####  PRELIMINARY DRAFT ####
 **TOC**
 
 * [Scope of Symbols](#scope-of-symbols)
