@@ -1,5 +1,3 @@
-**TOC**
-
 * [Scope of Symbols](#scope-of-symbols)
 * [Closures](#closures)
 * [Inner functions](#inner-functions)
