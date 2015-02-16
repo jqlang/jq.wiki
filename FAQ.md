@@ -30,7 +30,7 @@ A: Absolutely, please do!
 
 **Q:** What are the pre-requisites for compiling and installing jq from github?
 
-A: To create a jq executable from source requires a C development environment with a recent version of bison (3.0 or newer), but if you can't get a recent-enough bison you can use the '--disable-maintainer-mode' option to ./configure.  See http://stedolan.github.io/jq/download for details.  To get regexp support you'll also need to have Oniguruma installed.
+A: To create a jq executable from source requires a C development environment with a recent version of bison (3.0 or newer), but if you can't get a recent-enough bison you can use the `--disable-maintainer-mode` option to ./configure.  See http://stedolan.github.io/jq/download for details.  To get regexp support you'll also need to have Oniguruma installed.
 
 **Q:** How do I install oniguruma?
 
@@ -42,7 +42,7 @@ A: The Oniguruma library may have been installed in a directory that the standar
 
 **Q:** Are there any complete recipes for installing jq from source?
 
-A: See https://github.com/stedolan/jq/wiki/Installation
+A: See the main README for jq, and https://github.com/stedolan/jq/wiki/Installation
 
 ### General Questions
 **Q:** How can a stream of JSON entities be collected together in an array?
@@ -194,7 +194,7 @@ Then the value of $x in the jq program would be the string "123".
 
 A:
 * Here at github, just browse the FAQ/wiki and issues, then open an issue at https://github.com/stedolan/jq/issues if you still need help.
-* Stack Overflow uses the 'jq' tag for for jq-related questions, see: http://stackoverflow.com/questions/tagged/jq and you might get help there.
+* Stack Overflow uses the `jq` tag for for jq-related questions, see: http://stackoverflow.com/questions/tagged/jq and you might get help there.
 * You can also try the #jq chatroom on freenode IRC
 
 ### Windows
