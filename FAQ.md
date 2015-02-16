@@ -3,7 +3,7 @@
 * [FAQ and Wiki Authors](#faq-and-wiki-authors)
 * [Installation](#installation)
 * [General Questions](#general-questions)
-* [Forums](#forums)
+* [Related Resources](#related-resources)
 * [Windows](#windows)
 * [Notable Differences between Versions](#notable-differences-between-versions)
 * [Support for Regular Expressions](#support-for-regular-expressions)
@@ -188,14 +188,28 @@ Arguments can be passed in to the script using the --arg NAME VALUE.  For exampl
 
 Then the value of $x in the jq program would be the string "123".
 
-### Forums
+### Related Resources
+#### Forums
 
-**Q**: Where can I get help?
+**Q**: Where can I get additional help?
 
 A:
 * Here at github, just browse the FAQ/wiki and issues, then open an issue at https://github.com/stedolan/jq/issues if you still need help.
 * Stack Overflow uses the `jq` tag for for jq-related questions, see: http://stackoverflow.com/questions/tagged/jq and you might get help there.
 * You can also try the #jq chatroom on freenode IRC
+
+#### Projects
+**Q**: How can I use jq interactively?
+
+A: 
+* https://jqplay.org - an online "playground" for interacting with a jq interpreter
+* https://github.com/bmatsuo/jqsh - "an interactive wrapper"
+
+**Q**: What other jq-related projects are there?
+
+A:
+* https://github.com/jq-shell/jqsh - "jqsh is a shell with a scripting language based on jq and sh."
+
 
 ### Windows
 
