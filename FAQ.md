@@ -1,7 +1,5 @@
 ## Frequently Asked Questions 
 
-TOC
-
 * [FAQ and Wiki Authors](#faq-and-wiki-authors)
 * [Installation](#installation)
 * [General Questions](#general-questions)
