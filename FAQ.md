@@ -3,6 +3,7 @@
 * [FAQ and Wiki Authors](#faq-and-wiki-authors)
 * [Installation](#installation)
 * [General Questions](#general-questions)
+* [Forums](#forums)
 * [Windows](#windows)
 * [Notable Differences between Versions](#notable-differences-between-versions)
 * [Support for Regular Expressions](#support-for-regular-expressions)
@@ -186,6 +187,15 @@ Arguments can be passed in to the script using the --arg NAME VALUE.  For exampl
     ./shebang --arg x 123
 
 Then the value of $x in the jq program would be the string "123".
+
+### Forums
+
+**Q**: Where can I get help?
+
+A:
+* Here at github, just browse the FAQ/wiki and issues, then open an issue at https://github.com/stedolan/jq/issues if you still need help.
+* Stack Overflow uses the 'jq' tag for for jq-related questions, see: http://stackoverflow.com/questions/tagged/jq and you might get help there.
+* You can also try the #jq chatroom on freenode IRC
 
 ### Windows
 
