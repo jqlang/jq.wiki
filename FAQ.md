@@ -176,7 +176,7 @@ A: If your version of jq does not have `ascii_downcase` and `ascii_upcase`, then
 
 A: If your operating system supports shebangs (such as #!/bin/sh), then the trick is NOT to specify an argument for the -f option.  For jq 1.4+, a suitable shebang line for a script that read from stdin would be:
 
-    #!/usr/bin/env jq -Mf
+    #!/usr/bin/env jq -f
      
 For earlier versions of jq, you may be able to use a shebang line such as:
 
