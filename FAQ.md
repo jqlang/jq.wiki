@@ -188,6 +188,39 @@ Arguments can be passed in to the script using the --arg NAME VALUE.  For exampl
 
 Then the value of $x in the jq program would be the string "123".
 
+**Q**: How can I modify some or all of the keys in a JSON entity, no matter how deeply nested?
+
+A: The following filter recursively walks the input JSON entity, replacing each encountered key, k, to (k|filter), where "filter" is the specified filter, which may be any jq expression:
+```
+# Warning: the usual clobbering rules apply.
+def translate_keys( filter ):
+  if type == "object" then . as $in
+     | reduce keys[] as $key
+         ( {};
+       . + { ($key | filter)
+             : $in[$key] | translate_keys( filter) } )
+  elif type == "array" then map( translate_keys( filter ) )
+  else .
+  end;
+```
+
+Examples:
+```
+{"a": 1, "b": [{"c":2}] } | translate_keys( "@" + . )
+```
+yields:
+```
+{"@a": 1,"@b": [ {"@c":2} ]}
+```
+
+```
+{"a": 1, "b": [{"c":2}] } | translate_keys( if . == "c" then "C" else . end )
+```
+yields:
+```
+{"a":1,"b":[{"C":2}]}
+```
+
 ### Related Resources
 #### Forums
 
