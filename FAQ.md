@@ -190,7 +190,7 @@ Then the value of $x in the jq program would be the string "123".
 
 **Q**: How can I modify some or all of the keys in a JSON entity, no matter how deeply nested?
 
-A: The following filter recursively walks the input JSON entity, replacing each encountered key, k, to (k|filter), where "filter" is the specified filter, which may be any jq expression:
+A: The following filter recursively walks the input JSON entity, changing each encountered key, k, to (k|filter), where "filter" is the specified filter, which may be any jq expression:
 ```
 # Warning: the usual clobbering rules apply.
 def translate_keys( filter ):
