@@ -220,6 +220,33 @@ yields:
 ```
 {"a":1,"b":[{"C":2}]}
 ```
+***Q:*** How can I sort an inner array of an object?  How can I sort all the arrays in a JSON entity?  How can I modify a deeply nested array?
+
+A: If the path to the inner entity is known, one can use '|=' as illustrated here:
+```
+{"array": [3,1,2] }
+| .array |= sort
+```
+
+If one wanted to sort all arrays in a JSON entity, no matter where they occur, then a recursive procedure such as the following could be used:
+```
+# sort inner arrays first
+def recursive_sort:
+  if type == "object" then . as $in
+  | reduce keys[] as $key
+      ( {}; . + { ($key):  $in[$key] | recursive_sort } )
+  elif type == "array" then map( recursive_sort ) | sort
+  else .
+  end;
+```
+For example:
+```
+{"a": [3,[30,10,20],2], "b": [3,1,2] } | recursive_sort
+```
+yields:
+```
+{"a":[2,3,[10,20,30]],"b":[1,2,3]}
+```
 
 ### Related Resources
 #### Forums
