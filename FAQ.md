@@ -134,9 +134,11 @@ def matrix(m;n): . as $init
   | [ range(0; m) | $row ];
 ```
 
-**Q:** How do I output nothing or omit the else clause of an if-then-else-end?
+**Q:** If the condition in an "if-then-else-end" statement is not satisfied, is it possible to emit nothing? Can I omit the "else" clause?
 
 A: `if TEST then VALUE else empty end`
+
+The "else" clause cannot be omitted.
 
 **Q:** How does one append an element to an array?
 
