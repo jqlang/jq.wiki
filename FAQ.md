@@ -230,18 +230,18 @@ A: If the path to the inner entity is known, one can use '|=' as illustrated her
 
 If one wanted to sort all arrays in a JSON entity, no matter where they occur, then a recursive procedure such as the following could be used:
 ```
-# sort inner arrays first
-def recursive_sort:
-  if type == "object" then . as $in
-  | reduce keys[] as $key
-      ( {}; . + { ($key):  $in[$key] | recursive_sort } )
-  elif type == "array" then map( recursive_sort ) | sort
+# Apply f to arrays no matter where they occur
+def recursively(f):
+  . as $in
+  | if type == "object" then reduce keys[] as $key
+      ( {}; . + { ($key):  ($in[$key] | recursively(f)) } )
+  elif type == "array" then map( recursively(f) ) | f
   else .
   end;
 ```
 For example:
 ```
-{"a": [3,[30,10,20],2], "b": [3,1,2] } | recursive_sort
+{"a": [3,[30,10,20],2], "b": [3,1,2] } | recursively(sort)
 ```
 yields:
 ```
