@@ -109,6 +109,29 @@ A basic "bigint" library is available at [Bigint.jq](https://gist.github.com/pko
 
 A: acos acosh asin asinh atan atanh cbrt cos cosh exp2 exp floor j0 j1 log10 log2 log sin sinh sqrt tan tanh tgamma y0 y1 -- these are the standard mathematical functions available in C.  They are all 0-arity filters.
 
+**Q:** How can I select a specific set of key-value pairs from a JSON object?  How can I use one object as a template for querying another?
+
+A: (1) If the goal is to create an object with a set of specific keys known ahead of time, consider this example:
+```
+$ jq -c -n '{"a": 1, "b": null, "c":3} | {a,b,d}'
+{"a":1,"b":null,"d":null}
+```
+
+If the goal is to create an object as above but omitting fields which are undefined in the target object, then the following filter will do the job:
+```
+def query(queryobject):
+  with_entries( select( .key as $key | queryobject | has( $key ) ));
+```
+Example:
+```
+$ jq -c -n '{"a": 1, "b": null, "c":3} | query( {a,b,d} )'
+{"a":1,"b":null}
+```
+(2) If the specific set of keys is not known ahead of time, then `query` as defined immediately above can still be used.  If the keys are known as a list of strings, then `reduce` could be used, e.g. if the target object is $o and the list of keys is $l: 
+```
+reduce $l[] as $key ({}; . + { ($key): $o[$key] })
+```
+ 
 **Q:** How can I merge two objects?
 
 A: The "+" operator can always be used to merge two objects, but "+" resolves conflicts simply by ignoring the conflicting values in the left-hand-side operand.  The "*" operator is also available (see the jq Manual for details).  To resolve conflicting values, say v1 and v2, by combining the two values into an array, see this gist: https://gist.github.com/pkoppstein/5eac78d3e9618cfabd7d.  The "combine" filter defined there achieves commutativity and associativity by using "unique".
