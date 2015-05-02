@@ -281,7 +281,7 @@ yields:
 A:
 * Here at github, just browse the FAQ/wiki and issues, then open an issue at https://github.com/stedolan/jq/issues if you still need help.
 * Stack Overflow uses the `jq` tag for for jq-related questions, see: http://stackoverflow.com/questions/tagged/jq and you might get help there.
-* You can also try the #jq chatroom on freenode IRC
+* You can also try the #jq chatroom (http://irc.lc/freenode/%23jq/ and https://webchat.freenode.net/) on freenode IRC http://freenode.net/ 
 
 #### Projects
 **Q**: How can I use jq interactively?
