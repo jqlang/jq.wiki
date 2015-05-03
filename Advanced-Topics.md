@@ -1,6 +1,6 @@
 * [Scope of Symbols](#scope-of-symbols)
 * [Closures](#closures)
-* [Inner functions](#inner-functions)
+* [Local functions](#local-functions)
 * [Generators](/stedolan/jq/wiki/Advanced-Topics#generators)
 * [Streams](#streams)
 * [Recursion and Tail Recursion Optimization](/stedolan/jq/wiki/Advanced-Topics#recursion-and-tail-recursion-optimization)
@@ -27,7 +27,7 @@ In LISP terms, jq is a LISP2 because it has separate namespaces for functions an
 
 ### Closures ###
 
-All functions in jq are closures.  Top-level functions capture their lexical namespace, which consists of prevously defined functions only.  Local (here, "inner") functions capture their lexical namespace, which consists of all "visible" bindings (e.g, `$foo`) and all "visible" function names.
+All functions in jq are closures.  Top-level functions capture their lexical namespace, which consists of prevously defined functions only.  Local functions capture their lexical namespace, which consists of all "visible" bindings (e.g, `$foo`) and all "visible" function names.
 
 All function arguments in jq are actually functions whose bodies are the actual argument expressions.  I.e., function arguments are closures; referring to a function argument calls the corresponding closure.
 
@@ -44,7 +44,7 @@ This should output 8.
 
 Here `x` is a closure, and in the one invocation of `foo(x)` the body of `x` is `$a`, which is the `$a` that was visible at the call site of `foo`.  The `$a` binding made within `foo` is not visible in the body of the argument closure `x`.
 
-### Inner Functions ###
+### Local Functions ###
 
 jq supports local functions -- functions defined within functions and scoped to them.
 
@@ -70,10 +70,10 @@ The local helper `_range` is needed to take advantage of TCO.
 
 #### Notes ####
 
-* The inner function definition(s) must be placed ahead of the body of the function (otherwise they wouldn't be visible to the function's body, given jq's strict lexical scoping).
-* Inner functions may themselves contain inner functions.
-* The outer function parameters are visible to the inner functions.
-* Shadowing of variables and parameters is permitted.
+* The local function definition(s) must be placed ahead of the body of the function (otherwise they wouldn't be visible to the function's body, given jq's strict lexical scoping).
+* Local functions may themselves contain local functions.
+* The function arguments of a function are visible to its local functions.
+* Shadowing of symbols is permitted.
 
 ### Generators ###
 
@@ -186,7 +186,7 @@ def fact(n):
   end;
 ```
 
-This is nearly tail-recursive, but not quite.  To make it tail-recursive, one can introduce an accumulator.  To do this and to avoid the recursion-depth penalty, we will introduce a 0-arity tail-recursive inner function:
+This is nearly tail-recursive, but not quite.  To make it tail-recursive, one can introduce an accumulator.  To do this and to avoid the recursion-depth penalty, we will introduce a 0-arity tail-recursive local function:
 
 ```
 def fact(n):
@@ -199,7 +199,7 @@ def fact(n):
   [1, n] | _fact | .[0] ;
 ```
 
-The trick is to use an inner function, and to set things up so that all the information it needs at each step is available either from its inputs or from lexical environment captured by the local 0-arity function.
+The trick is to use an local function, and to set things up so that all the information it needs at each step is available either from its inputs or from lexical environment captured by the local 0-arity function.
 
 As a footnote, it should be emphasized that because jq has generators, an efficient way to compute factorials is to use `reduce`:
 
