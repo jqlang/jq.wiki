@@ -101,7 +101,7 @@ A: `jq -R -r '.[1+index("("): rindex(")")]'`
 
 This would typically be used in a pipeline, along the following lines:
 ```
-curl ..... | jq -R -r '.[1+index("("): rindex(")")]' | jq .....`
+curl ..... | jq -R -r '.[1+index("("): rindex(")")]' | jq .....
 ```
 
 **Q:** Why is there no filter like to_values for accessing all the values of an object?
