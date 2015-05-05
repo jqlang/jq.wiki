@@ -104,6 +104,8 @@ This would typically be used in a pipeline, along the following lines:
 curl ..... | jq -R -r '.[1+index("("): rindex(")")]' | jq .....
 ```
 
+A one-step alternative is: `jq -R -r '.[1+index("("): rindex(")")] | fromjson`
+
 **Q:** Why is there no filter like to_values for accessing all the values of an object?
 
 A: The expression `.[]` emits a stream of the input object's values; if necessary they can be wrapped into an array by writing `[ .[] ]`.
