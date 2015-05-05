@@ -95,6 +95,15 @@ $ jq -c -n '[ [3,4,5], [3,4,6], [3.5, 3.5, 5]] | sort_by( [add, max] )'
 ```
 **Note:** The jq 1.4 reference manual deprecates sort_by/1 in favor of sort/1, but the deprecation has been retracted.
 
+**Q:** How can I convert JSON-P (JSONP) to JSON using jq?
+
+A: `jq -R -r '.[1+index("("): rindex(")")]'`
+
+This would typically be used in a pipeline, along the following lines:
+```
+curl ..... | jq -R -r '.[1+index("("): rindex(")")]' | jq .....`
+```
+
 **Q:** Why is there no filter like to_values for accessing all the values of an object?
 
 A: The expression `.[]` emits a stream of the input object's values; if necessary they can be wrapped into an array by writing `[ .[] ]`.
