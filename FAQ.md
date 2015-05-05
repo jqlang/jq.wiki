@@ -97,11 +97,15 @@ $ jq -c -n '[ [3,4,5], [3,4,6], [3.5, 3.5, 5]] | sort_by( [add, max] )'
 
 **Q:** How can I convert JSON-P (JSONP) to JSON using jq?
 
-A: `jq -R -r '.[1+index("("): rindex(")")]'`
+A: `jq -R  '.[1+index("("): rindex(")")]'`
 
+or at a Windows command-line prompt:
+```
+jq -R  ".[1+index(\"(\"): rindex(\")\")]"
+```
 This would typically be used in a pipeline, along the following lines:
 ```
-curl ..... | jq -R -r '.[1+index("("): rindex(")")]' | jq .....
+curl ..... | jq -R '.[1+index("("): rindex(")")]' | jq .....
 ```
 
 A one-step alternative is: `jq -R -r '.[1+index("("): rindex(")")] | fromjson`
