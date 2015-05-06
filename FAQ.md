@@ -97,18 +97,19 @@ $ jq -c -n '[ [3,4,5], [3,4,6], [3.5, 3.5, 5]] | sort_by( [add, max] )'
 
 **Q:** How can I convert JSON-P (JSONP) to JSON using jq?
 
-A: `jq -R  '.[1+index("("): rindex(")")]'`
-
+A: Assuming that the padding takes the form of a function call:
+```
+$ jq -s -R  '.[1+index("("): rindex(")")] | fromjson'
+```
 or at a Windows command-line prompt:
 ```
-jq -R  ".[1+index(\"(\"): rindex(\")\")]"
+C:\ jq -s -R  ".[1+index(\"(\"): rindex(\")\")] | fromjson"
 ```
-This would typically be used in a pipeline, along the following lines:
+This could be used in a pipeline, along the following lines:
 ```
-curl ..... | jq -R '.[1+index("("): rindex(")")]' | jq .....
+curl ..... | jq -s -R '.[1+index("("): rindex(")")] | fromjson' | jq .....
 ```
 
-A one-step alternative is: `jq -R -r '.[1+index("("): rindex(")")] | fromjson`
 
 **Q:** Why is there no filter like to_values for accessing all the values of an object?
 
