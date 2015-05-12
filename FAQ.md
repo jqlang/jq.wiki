@@ -113,7 +113,7 @@ curl ..... | jq -s -R '.[1+index("("): rindex(")")] | fromjson' | jq .....
 
 **Q:** Why is there no filter like to_values for accessing all the values of an object?
 
-A: The expression `.[]` emits a stream of the input object's values; if necessary they can be wrapped into an array by writing `[ .[] ]`.
+A: The expression `.[]` emits a stream of the input object's values; if necessary they can be wrapped into an array by writing `[ .[] ]`.  See also `map_values/1` in the manual.
 
 **Q:** What are the largest (smallest) numbers that jq can handle?  Does "overflow" cause an error?
 
