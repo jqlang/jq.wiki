@@ -49,11 +49,12 @@ A: See the main README for jq, and https://github.com/stedolan/jq/wiki/Installat
 
 A: For streams generated within a jq program, one approach is simply to wrap the generator within square brackets, e.g. `[range(0,10)]`.   Another option is to use `reduce`, e.g. `reduce range(0;10) as $i ([]; . + [$i])`.
 
-For an external stream of JSON entities (e.g. in a file or from an invocation of `curl`), use the -s (--slurp) command-line option.  For example, the following jq command will emit an array consisting of the input entities:
+For an external stream of JSON entities (e.g. in a file or from an invocation of `curl`), use the -s (--slurp) command-line option if you are using jq 1.4.  For example, the following jq command will emit an array consisting of the input entities:
 ```
 jq -s .
 ```
 
+jq 1.5rc1 includes the streaming filter `inputs`, so you can (for example) use the idiom: `reduce inputs as $row (.....)`.
 
 **Q:** How can environment variables be passed to a jq program?  How can a jq program be parameterized?
 
