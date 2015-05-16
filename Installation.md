@@ -25,7 +25,7 @@ $ git clone https://github.com/stedolan/jq.git
 $ cd jq; autoreconf -i ; ./configure ; make 
 ```
 
-### Without Homebrew
+### Or build from source ###
 The following, which is courtesy of @textarcana, should be regarded as illustrative.  jq can be installed without using `sudo`, and the installation of RVM dependencies can be skipped if there is no need to create the documentation locally.
 
 **Install Bison 3:**
@@ -60,7 +60,7 @@ sudo make install
 ```
 
 **Build jq**
-
+Note: to cross-compile for a different OS/platform (e.g., Windows) see [Cross-compile](https://github.com/stedolan/jq/wiki/Cross-compilation).
 ```
 cd ~/jq
 autoreconf -i
