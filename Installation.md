@@ -40,7 +40,8 @@ sudo make install
 sudo ln -s /usr/local/bison/bin/bison /usr/bin/bison
 ```
 
-**Install RVM dependencies:**
+**Install Dependencies (RVM, for docs)**
+Not that `curl | bash` is a best practice...
 ```
 cd ~/jq/docs
 curl -L https://get.rvm.io | bash -s stable --ruby=1.9.3
@@ -48,7 +49,7 @@ cd docs
 bundle install
 ```
 
-**Install C headers**
+**Install Dependencies (Oniguruma)**
 ```
 wget http://www.geocities.jp/kosako3/oniguruma/archive/onig-5.9.6.tar.gz
 tar -xf onig-5.9.6.tar.gz
