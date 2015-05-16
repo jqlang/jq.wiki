@@ -2,9 +2,10 @@ The "Download" page for jq at http://stedolan.github.io/jq/download/ also includ
 
 The above-mentioned resources should be regarded as the primary points of reference regarding installation of jq.  
 
-The remainder of this wiki page consists of specific installation "recipes" that are not, at the time of writing, included in the above resources.  They are intended to be useful as guides, but should not be followed blindly.
+Below are alternatives, such as using Homebrew, or building from source.
 
 * [Mac OSX](#mac-osx)
+* [Build from source](#or-build-from-source)
 * [Windows with choco](#windows-with-choco)
 
 ## Mac OSX
