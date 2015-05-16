@@ -1,4 +1,4 @@
-This assumes /home/build is where MinGW32 is found, as well as jq and Oniguruma workspaces.  Assume the shell's PS1 is set to `: ; `, which makes it easy to cut-n-paste.
+This assumes /home/build is where MinGW32 is found, as well as jq and Oniguruma workspaces.  Assume the shell's `$PS1` is set to `: ; `, which makes it easy to cut-n-paste (because `:` is the same as `true`).
 
 For Windows (64-bit):
 
