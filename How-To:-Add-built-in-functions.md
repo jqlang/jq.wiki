@@ -36,5 +36,5 @@ Again, write [[docs and tests]] when you're done.
 
 ## Bytecoded builtins
 
-Mostly you should never need to add bytecoded builtins.  The primitives that jq provides should be sufficient to build a wide array of jq-coded functions.  However, if you need to add a bytecoded builtin, you should do something [like commit] (https://github.com/stedolan/jq/commit/5a863bf0103ccd82edf32cfe4c37ed92783a224d)
+Mostly you should never need to add bytecoded builtins.  The primitives that jq provides should be sufficient to build a wide array of jq-coded functions.  However, if you need to add a bytecoded builtin, you should do something like commit [5a863bf0] (https://github.com/stedolan/jq/commit/5a863bf0103ccd82edf32cfe4c37ed92783a224d)
 (which also adds syntax).
