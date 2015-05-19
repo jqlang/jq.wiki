@@ -15,13 +15,15 @@ jq is scoped strictly lexically.  Symbols are only visible to entities in their 
 
 `foo` is visible to `bar` and the main program, `bar` is visible to the main program, `x` is visible only within the implementation of `foo`, and `y` is visible only in the implementation of `bar`.
 
-This is true of all symbols, including `$variable`s.  It is even true of function's names within their own bodies (otherwise jq wouldn't support recursion).  E.g., `def rec: .*2 | rec;` is recursive, and it can recurse only because `rec` binds to itself with within `rec`'s body.
+This is true of all symbols, including `$variable`s.  Functions can refer to themselves (otherwise jq could not support recursion).
 
-The only exception is that functions defined with `def` are self-bound, to enable recursion.  That is, `def foo: ...;` has `foo` bound to itself in its body so that it may recurse by calling itself.
+`$variable`s are visible only to expressions to the right of the `|`, and in the same function.
 
 Variables defined with the `--arg` and `--argfile` command-line arguments are global, visible to all functions and the main program as long as they are not shadowed.
 
-There are no "dynamic" variables.  There is no assignment to variables, but variable and function declarations shadow preceding ones that have the same name.
+Shadowing is allowed.  There is no operator by which to refer to a shadowed binding.  This only matters when referring to `--arg` and `--argfile` globals or when referring to functions defined in other modules (in the module system coming in jq 1.5).
+
+There are no "dynamic" variables.  There is no assignment to variables.
 
 In LISP terms, jq is a LISP2 because it has separate namespaces for functions and values, but there is no need for `FUNCALL`/`APPLY` because there are no function values.
 
@@ -29,13 +31,15 @@ In LISP terms, jq is a LISP2 because it has separate namespaces for functions an
 
 All functions in jq are closures.  Top-level functions capture their lexical namespace, which consists of prevously defined functions only.  Local functions capture their lexical namespace, which consists of all "visible" bindings (e.g, `$foo`) and all "visible" function names.
 
-All function arguments in jq are actually functions whose bodies are the actual argument expressions.  I.e., function arguments are closures; referring to a function argument calls the corresponding closure.
+All function arguments in jq are actually functions whose bodies are the expressions used as the actual arguments.  I.e., function arguments are closures; referring to a function argument calls the corresponding closure.
 
-There are no closure values: closures can only be passed to functions.
+There are no closure values.  For example, one can't have an array of closures, and `.` can never be a closure.  Closures can only be passed to functions as function arguments (but not inputs).
 
-Function arguments are not values.
+Conversely, function arguments are not values.
 
-Closures capture the full power of jq expressions, and may generate multiple results.  For example:
+Every expression is an invocation of a closure.  E.g., `1+2` is an expression invoking `+` (`_plus`) on the outputs of the expressions `1` and `2` (which are, respectively, 1 and 2).
+
+For example:
 
     def foo(x): .a as $a | x.b * 2;
     {"a":{"a":3, "b":4}} | .a as $a | foo($a)
@@ -46,15 +50,30 @@ Here `x` is a closure, and in the one invocation of `foo(x)` the body of `x` is 
 
 ### Local Functions ###
 
-jq supports local functions -- functions defined within functions and scoped to them.
+jq supports local functions -- functions defined within functions and visible only within them (to functions and expressions following them).
 
 Local functions are often appropriate when a function requires a private helper function.
 
-Currently only functions with no arguments are amenable to tail-call optimization (TCO), which makes local functions useful for taking advantage of TCO.  See recursion examples below.
+Mutual recursion is only possible using local functions:
 
-#### Example ####
+    # Fails to compile:
+    def foo: bar;
+    def bar: foo;
+    foo
 
-Here is an example from jq's builtins:
+    # This compiles:
+    def foo:
+      def bar: foo;
+      bar
+    foo
+
+### Tail-call optimization ###
+
+Tail-call optimization (TCO) is an optimization that allows some instances of recursion to not grow the execution stack.  TCO makes it possible to build practical and efficient iterators using recursion.
+
+Currently (jq 1.5rc1 and up) only functions with no arguments are amenable to tail-call optimization (TCO), which makes local functions useful for taking advantage of TCO.
+
+Here is an example of TCO from jq's builtins (in j1 1.5rc1):
 
     def range(init; upto; by):
       def _range:
@@ -70,28 +89,38 @@ The local helper `_range` is needed to take advantage of TCO.
 
 #### Notes ####
 
-* The local function definition(s) must be placed ahead of the body of the function (otherwise they wouldn't be visible to the function's body, given jq's strict lexical scoping).
+* Function bodies, like the top-level program, consist of a single "statement" following function definitions.
+* Therefore local function definition(s) must be placed ahead of the body of the function.
 * Local functions may themselves contain local functions.
-* The function arguments of a function are visible to its local functions.
+* The function arguments (which are always closures) of a function are visible to its local functions.
 * Shadowing of symbols is permitted.
 
 ### Generators ###
 
-All jq expressions consume an input value and may produce zero, one, or more output values.  `empty` produces no values, for example.
+All jq expressions consume an input value and may produce zero, one, or more output values.  `empty` produces no values, for example.  `1,2` produces two values.  `range(0;10)` produces ten values.
 
-Expressions such as range(0;10) generate multiple outputs for each input.  Each output is passed along to the next pipeline stage as its input, or if the generating expression is the last expression, then it is printed on the standard output stream.
+Some expressions can only produce one value.  For example, literals (e.g., `1`, `"hello"`), but also `.`.
+
+Other expressions can produce any number of values.  For example, the `range` functions can produce many outputs.
+
+Each output is passed along to the next pipeline stage as its input, or if the generating expression is the last expression, then it is printed on the standard output stream.
+
+When jq outputs a value, it backtracks to the previous expression in the pipeline.
 
 When an expression in a pipeline completes, it backtracks to the previous expression in the pipeline.
 
+Repeat until a complete pipeline as applied to one input value is exhausted.  Then the next input is read and the pipeline is applied to that next input.
+
 Primitive generator expressions:
-* The comma operator: `1,2` produces two values, `1` then `2`.
+* The comma operator: `1,2` produces two values, here `1` then `2`.  The expressions separated by `,` can each produce zero, one, or many values.
 * The `.[]` operator produces all the values in `.` (which can be an array or object).
-* The `range` builtin.
-* The `path` builtin.
+* The `range` builtin (enumerates integers in a range).
+* The `path` builtin (enumerates paths in `.` matching the argument expression).
+* Function calls, which via recursion can produce indefinitely many outputs.
 
 Some noteworthy points about jq generators:
-* Generators generate all their values to completion.  Generally speaking, generators can only be interrupted by throwing an error with `error` or by `break`ing.  But see below.
-* If f is a jq function and if g is a generator expression, then the expression f(g) is evaluated without first generating all the values of g.
+* Generators generate all their values to completion.  Generally speaking, generators can only be interrupted by throwing an error with `error` or by `break`ing out.  But see below.
+* Function arguments, being closures, are like promises.  An expression like `f(g)` does not first cause the outputs of `g` to be produces, then `f` to be applied to them (and the input `.`): instead `f` is called with a closure whose body is `g`, and when `f` refers to its argument, it calls `g` (since that is what the argument expression does) to produce one ore more outputs.
 * It's very easy to get cartesian product behavior if one isn't careful.
 
 Consider:
@@ -113,7 +142,7 @@ In the second invocation of `has` the argument is a closure with `"a", "a"` as i
 
 ### Lazy Evaluation ###
 
-Expressions are evaluated lazily in jq, but in jq 1.4 and earlier, all outputs of an expression must be generated (even if they are subsequently filtered out).
+Expressions are evaluated lazily in jq, but in jq 1.4 and earlier, all outputs of an expression must be generated (even if they are subsequently filtered out).  That is, a `first(exp)` function in jq 1.4 can produce the first output of `exp`, as expected, but `exp`'s outputs have to all be produced (and all but the first will be ignored).  In jq 1.5rc1 one can define a `first(exp)` function (and jq does have such a builtin) that produces only the first output of `exp` and which does not need to internally also consume all other outputs of `exp`.
 
 In jq1.5rc1+ there are builtins and new syntax (`foreach`, `break`) that allow one to interrupt generators.  For example, the `limit/2` builtin outputs only the first N outputs of a given expression:
 
@@ -123,17 +152,25 @@ In jq1.5rc1+ there are builtins and new syntax (`foreach`, `break`) that allow o
 
 limit/2 achieves this power courtesy of the special construct `foreach`.  The `range(0;10)` expression outputs only twice before its evaluation is terminated.  That is, jq expressions are evaluated lazily.
 
-In jq 1.5rc1+, there are other constructs useful for harnessing generators, notably `foreach` and `while`.
+In jq 1.5rc1+, there are other constructs useful for harnessing generators, notably `foreach` and `while`, and utility functions like `first(exp)` and `limit(n; exp)`.
+
+This:
+
+    limit(1,2; range(0;10))
+
+may be surprising.  Its outputs are `0`, `0`, and `1`.
 
 ### Streams ###
 
 jq and jq filters are designed to process streams of JSON entities.  A stream, however, is itself not a JSON entity, nor a jq value type.
 
-If the input to a jq filter is a stream of entities, then each is presented to the filter separately.  What a filter does with each item will depend on the filter.  For example, `empty` never produces any output, whereas range(m,n) produces a stream of n-m integers for **each** input item.
+Expressions consume a single input value, and output zero, one, or more values.  The right-most expression's output values are encoded and printed on stdout, followed by a newline.  Those outputs are a stream.  Inputs are a stream as well.
+
+If the input to a jq filter is a stream of entities, then each is presented to the next filter in the pipeline separately.
 
 ##### The "," operator #####
 
-The "," operator simply concatenates streams.  For example, the expression
+The "," operator can be thought of as concatenating streams.  For example, the expression
 
     [ range(0;10), range (10; 20) ]
 
@@ -141,7 +178,7 @@ produces the same array as to [ range(0;20) ].
 
 ##### "Regular" functions #####
 
-Suppose f/1 is a jq filter (i.e. a filter with arity 1), and that S is a stream.  If `(null | f(S))` emits the same stream as `S | f(.)`, then we say that "f is regular at its first argument".  Since regular functions have this regularity property, they have a certain predictability, and most jq functions are regular, but in special cases, the irregular behavior is precisely what is intended.
+Consider a function f/1 (a function with arity 1).  If `(null | f(S))` emits the same stream as `S | f(.)`, then we say that "f is regular as to its first argument".
 
 In jq1.4 and earlier one can define such functions like this:
 
@@ -152,24 +189,20 @@ In jq1.5rc1 a "regular" function can be defined with convenient new syntax:
     def f($g): ...; # only referring to $g in ...
 
 **Examples:**
-* `if S then T else U end` is regular at every position.
 * Short-circuit semantics: `and` is regular in the first input but irregular in the second.
-  * If S is a stream with n items, then `S | (false and .)` is a stream of n values, but (null | (false and S)) simply yields false.
+* If S is a stream with n items, then `S | (false and .)` is a stream of n values, but (null | (false and S)) simply yields false.
 
 ##### Conversion between streams and arrays #####
 
-The previous example shows how a stream can be converted to an array. Arrays can be converted into streams using the postfix `[]` operator, or `| .[]`, e.g. `[1,2][]` yields `1`, then `2`.
+The `[exp]` operator can be used to collect the expression's stream of outputs into an array.  For example, `[0,1]` is an expression collecting the values `0`, then `1`, into an array (internally such a constant expression is constant-folded), while `[range(.;.*2)]` collects the integers between `.` and twice that.
 
-##### "Cartesian product" behavior of some filters #####
+Arrays can be converted into streams using the postfix `[]` operator, or `| .[]`, e.g. `[1,2][]` outputs a sequence of values: first `1`, then `2`.
 
-Some filters have a kind of "Cartesian product" behavior: for example, suppose f has this definition:
+##### "Cartesian product" behavior of some expressions #####
 
-    def f(x;y): [., x, y];
+Some expressions have a kind of "Cartesian product" behavior.  For example, `range(0,1;3,4)` is the same as `range(0;3), range(0;3), range(1;3), range(1;4)`.  Such behavior can be surprising, so beware.  The visual similarity of `,` and `;` can cause confusion, especially when a function is defined with several arities.  For example, `range` comes in 1- 2-, and 3-arity, which means that `range(0,10)` and `range(0;10)` look similar, but do very different things.
 
-If S, Sx and Sy are streams of respectively Sn items, Sxn and Syn items, then the expression: `S | f(Sx;Sy)` will produce a stream of Sn * Sxn * Syn arrays.
-
-This Cartesian product behavior is, in a sense, the norm, so there can be surprises. For example, the expression `"\( (true, false) ) and \( (true, false) )"`
-produces 4 strings, whereas the expression  `(true, false) and (true, false)` produces only three boolean values, because 'false and (true, false)' evaluates simply to `false` as the generator is never given the chance to start.
+For another example, the expression `"\( (true, false) ) and \( (true, false) )"` produces 4 strings, whereas the expression  `(true, false) and (true, false)` produces only three boolean values, because 'false and (true, false)' evaluates simply to `false` as the generator is never given the chance to start.
 
 ### Recursion and Tail Recursion Optimization ###
 
@@ -201,7 +234,7 @@ def fact(n):
 
 The trick is to use an local function, and to set things up so that all the information it needs at each step is available either from its inputs or from lexical environment captured by the local 0-arity function.
 
-As a footnote, it should be emphasized that because jq has generators, an efficient way to compute factorials is to use `reduce`:
+An efficient way to compute factorials is to use `reduce`:
 
 ```
 def fact: reduce range(1; .+1) as $i (1; . * $i);
