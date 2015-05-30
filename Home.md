@@ -10,7 +10,7 @@ As a rule, the documentation here follows the convention that:
 The supplementary documentation on this wiki is currently structured as follows:
 
 * [FAQ](https://github.com/stedolan/jq/wiki/FAQ)
-* [jq Cookbook](jq Cookbook)
+* [jq Cookbook](https://github.com/stedolan/jq/wiki/Cookbook)
 * [Advanced Topics](Advanced Topics)
 * [jq Internals](jq Internals)
 
