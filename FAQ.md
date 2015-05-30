@@ -22,7 +22,7 @@ A: Various contributors, see the page's history.  Any user is welcomed to add th
 
 A: Mostly the authors/maintainers.
 
-**Q:** Can I add to the [jq Cookbook](jq Cookbook)?
+**Q:** Can I add to the [jq Cookbook](https://github.com/stedolan/jq/wiki/Cookbook)?
 
 A: Absolutely, please do!
 
