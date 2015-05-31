@@ -9,10 +9,10 @@ As a rule, the documentation here follows the convention that:
 
 The supplementary documentation on this wiki is currently structured as follows:
 
-* [FAQ](../FAQ)
-* [jq Cookbook](../Cookbook)
-* [Advanced Topics](../Advanced Topics)
-* [jq Internals](../Internals:-introduction)
+* [FAQ](FAQ)
+* [jq Cookbook](Cookbook)
+* [Advanced Topics](Advanced Topics)
+* [jq Internals](Internals:-introduction)
 
 This wiki is currently open for editing by anyone with a GitHub login.  Welcome!
 
