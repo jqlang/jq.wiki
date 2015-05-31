@@ -22,7 +22,7 @@ A: Various contributors, see the page's history.  Any user is welcomed to add th
 
 A: Mostly the authors/maintainers.
 
-**Q:** Can I add to the [jq Cookbook](https://github.com/stedolan/jq/wiki/Cookbook)?
+**Q:** Can I add to the [jq Cookbook](Cookbook)?
 
 A: Absolutely, please do!
 
@@ -365,6 +365,12 @@ To set the last element, either of the following should work in all versions:
 If you're feeling at all adventurous, try this at the command-line prompt ($):
 
     $ jq -n '[1][-1]'
+
+**Q:** How can I "slurp" from a secondary file?  Is there way to "slurp" a file using the --argfile option?  What is the --slurpfile option introduced in jq 1.5?
+
+A: jq normally reads data from "stdin" or the file specified on the command line, e.g. `jq . PRIMARY.json`.  In jq 1.4, the --argfile option allows one to read data from one or more secondary files: the contents of the file will be slurped if and only if it contains more than one JSON entity.
+
+In jq 1.5, the --slurpfile option has been added to allow one to read the contents of an entire file of JSON entities as an array, e.g. `jq -n --slurpfile a SECONDARY.json '$a | length'` will report how many JSON items were read from the file named SECONDARY.json.  The --slurpfile option always slurps the contents of the specified file, even if it is empty.
 
 ### Support for Regular Expressions
 Regex support was added soon after the release of jq 1.4.
