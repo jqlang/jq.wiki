@@ -339,6 +339,7 @@ In the following:
 
 A: https://github.com/stedolan/jq/blob/master/NEWS
 
+See also https://github.com/stedolan/jq/releases
 
 **Q:** What alternatives are there to `.["key"]` for accessing the value of a key?
 
