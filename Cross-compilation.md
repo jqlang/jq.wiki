@@ -16,7 +16,7 @@ For Windows (64-bit):
     : ; make -j16 LDFLAGS=-all-static clean all install
     : ; cd /home/build/ws/jq
     : ; make distclean
-    : ; scripts/crosscompile win64 --disable-shared --enable-static --target=win64-x86_64 --host=x86_64-w64-mingw32 --with-oniguruma=/home/build/proto/win64/usr/local
+    : ; scripts/crosscompile win64 --disable-shared --enable-static --enable-all-static --target=win64-x86_64 --host=x86_64-w64-mingw32 --with-oniguruma=/home/build/proto/win64/usr/local
 
 Similarly for Windows 32-bit:
 
@@ -30,5 +30,5 @@ Similarly for Windows 32-bit:
     : ; make -j16 LDFLAGS=-all-static clean all install
     : ; cd /home/build/ws/jq
     : ; make distclean
-    : ; scripts/crosscompile win32 --disable-shared --enable-static --target=win32-i686 --host=i686-w64-mingw32 --with-oniguruma=/home/build/proto/win32/usr/local
+    : ; scripts/crosscompile win32 --disable-shared --enable-static --enable-all-static --target=win32-i686 --host=i686-w64-mingw32 --with-oniguruma=/home/build/proto/win32/usr/local
 
