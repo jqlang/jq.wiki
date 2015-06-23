@@ -48,3 +48,12 @@ Similarly for Windows 32-bit:
     : ; cd /home/build/ws/jq
     : ; scripts/crosscompile win32 --disable-shared --enable-static --enable-all-static --target=win32-i686 --host=i686-w64-mingw32 --with-oniguruma=/home/build/proto/win32/usr/local
 
+For OS X: <TBD>  (feel free to contribute this)
+
+Some links for OS X cross-compilation (no endorsement implied):
+
+ - http://stackoverflow.com/questions/693952/how-to-compile-for-os-x-in-linux-or-windows
+ - http://devs.openttd.org/~truebrain/compile-farm/apple-darwin9.txt
+ - http://www.sandroid.org/imcross/
+ - https://launchpad.net/~flosoft/+archive/ubuntu/cross-apple
+ - https://github.com/tpoechtrager/osxcross
