@@ -4,31 +4,47 @@ This assumes `/home/build` is where cross-compilation tools like MinGW32 are fou
 
 Pretend `: ; ` is the shell `$PS1` -- this makes it easy to cut-n-paste (because `:` is the same as `true`).  Setting `$PS1` this way is quite convenient in general.  It also helps to set `$PS2` to the empty string, or to a string of whitespace.
 
+Prep:
+
+    : ; autoreconf -fi
+    : ; ./configure
+    : ; make distclean
+    : ; 
+    : ; # Install mingw bits into /home/build/mingw/mingw-w64-x86_64
+    : ; 
+    : ; # Fetch Oniguruma 5.9.5, untar into /home/build/ws/onig-5.9.5
+
 For Windows (64-bit):
 
-    : ; # Install mingw bits into /home/build/mingw/mingw-w64-x86_64
-    : ; # Fetch Oniguruma 5.9.5, untar into /home/build/ws/onig-5.9.5
     : ; # Make a directory for installing cross-built code into
     : ; mkdir -p /home/build/proto/win64
+    : ; 
+    : ; # Set PATH
     : ; PATH=/home/build/mingw/mingw-w64-x86_64/bin:$PATH
+    : ; 
+    : ; # Build Oniguruma
     : ; cd /home/build/ws/onig-5.9.5
     : ; ./configure --target=win64-x86_64 --host=x86_64-w64-mingw32 --prefix=/home/build/proto/win64/usr/local/lib
     : ; make -j16 LDFLAGS=-all-static clean all install
+    : ; 
+    : ; # Build jq
     : ; cd /home/build/ws/jq
-    : ; make distclean
     : ; scripts/crosscompile win64 --disable-shared --enable-static --enable-all-static --target=win64-x86_64 --host=x86_64-w64-mingw32 --with-oniguruma=/home/build/proto/win64/usr/local
 
 Similarly for Windows 32-bit:
 
-    : ; # Install mingw bits into /home/build/mingw/mingw-w32-x86_64
-    : ; # Fetch Oniguruma 5.9.5, untar into /home/build/ws/onig-5.9.5
     : ; # Make a directory for installing cross-built code into
     : ; mkdir -p /home/build/proto/win32
+    : ; 
+    : ; # Set PATH
     : ; PATH=/home/build/mingw/mingw-w32-x86_64/bin:$PATH
+    : ; 
+    : ; # Build Oniguruma
     : ; cd /home/build/ws/onig-5.9.5
     : ; ./configure --target=win32-i686 --host=i686-w64-mingw32 --prefix=/home/build/proto/win32/usr/local/lib
     : ; make -j16 LDFLAGS=-all-static clean all install
+    : ; 
+    : ; # Build jq
     : ; cd /home/build/ws/jq
-    : ; make distclean
     : ; scripts/crosscompile win32 --disable-shared --enable-static --enable-all-static --target=win32-i686 --host=i686-w64-mingw32 --with-oniguruma=/home/build/proto/win32/usr/local
 
