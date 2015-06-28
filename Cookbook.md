@@ -9,6 +9,7 @@ TOC
 * [Zip column headers with their rows](#zip-column-headers-with-their-rows)
 * [Delete elements from objects recursively](#delete-elements-from-objects-recursively)
 * [Extract Specific Data for While Loop in Shell Script](#extract-specific-data-for-while-loop-in-shell-script)
+* [Processing a large number of lines or JSON entities](#processing-a-large-number-of-lines-or-json- entities)
 
 #### Find the maximal elements of an array ####
 ```
@@ -289,4 +290,70 @@ ACME-98765-Table-t_12343-Order Item-getinfo.json
 
 ... that can be committed to a git repo, for diffing. 
 
+#### Processing a large number of lines or JSON entities ####
 
+Using jq 1.4 to process a file consisting of a large number of lines of text (or a large number of JSON entities) can be very challenging if any kind of reduction step is necessary.  The introduction of the `inputs` builtin in jq 1.5 allows files to be read in efficiently on a line-by-line (or entity-by-entity) basis.  That is, the entire file no longer need be read in using the "slurp" option.
+
+Here is an example drawn from http://stackoverflow.com/questions/31035704/use-jq-to-count-on-multiple-levels.
+
+The input file consists of JSON entities, like so:
+
+````
+{"machine": "possible_victim01", "domain": "evil.com", "timestamp":1435071870}
+{"machine": "possible_victim01", "domain": "evil.com", "timestamp":1435071875}
+{"machine": "possible_victim01", "domain": "soevil.com", "timestamp":1435071877}
+{"machine": "possible_victim02", "domain": "bad.com", "timestamp":1435071877}
+{"machine": "possible_victim03", "domain": "soevil.com", "timestamp":1435071879}
+````
+
+The task is to produce a report consisting of a single object, like so:
+```
+    {
+      "possible_victim01": {
+        "total": 3,
+        "evildoers": {
+          "evil.com": 2,
+          "soevil.com": 1
+        }
+      },
+      "possible_victim02": {
+        "total": 1,
+        "evildoers": {
+          "bad.com": 1
+        }
+      },
+      "possible_victim03": {
+        "total": 1,
+        "evildoers": {
+          "soevil.com": 1
+        }
+      }
+    }
+```
+Here is a straightforward jq program that will do the job:
+```
+reduce inputs as $line
+  ({};
+   $line.machine as $machine
+   | $line.domain as $domain
+   | .[$machine].total as $total
+   | .[$machine].evildoers as $evildoers
+   | . + { ($machine): {"total": (1 + $total),
+                        "evildoers": ($evildoers | (.[$domain] += 1)) }} )
+```
+The program would be invoked with the -n option, e.g. like so:
+
+```jq -n -f program.jq data.json```
+
+The -n option is required as the invocation of `inputs` does the reading of the file.
+
+If the task requires both per-line (or per-entity) processing as well as some kind of reduction, then the `foreach` builtin, also introduced in jq 1.5, is very useful, as it obviates the need to accumulate anything that is not required for the reduction.  
+
+The trick is to use `foreach (inputs, null)` rather than just `foreach inputs`.  As a simple example, suppose we have a file consisting of a large number of JSON objects, some of which have a key, say "n", and we are required to extract the corresponding values as well as determine the number of objects for which the "n" value is present and not null.
+
+```
+foreach (inputs, null) as $line 
+  (0;
+   if $line.n then .+1 else . end;
+   if $line == null then . else $line.n // empty end)
+```
