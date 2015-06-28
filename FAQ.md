@@ -126,6 +126,21 @@ A basic "bigint" library is available at [Bigint.jq](https://gist.github.com/pko
 
 A: acos acosh asin asinh atan atanh cbrt cos cosh exp2 exp floor j0 j1 log10 log2 log sin sinh sqrt tan tanh tgamma y0 y1 -- these are the standard mathematical functions available in C.  They are all 0-arity filters.
 
+As of June 28, 2015, the following are also provided on most platforms and have their standard "libm" definitions:
+
+`atan2/2 hypot/2 pow/2 remainder/2`
+
+Examples:
+`atan2(1;1), hypot(3;4), pow(2;3), remainder(5; -2)`
+
+yields:
+```
+0.7853981633974483
+5
+8
+1
+```
+
 **Q:** How can I select a specific set of key-value pairs from a JSON object?  How can I use one object as a template for querying another?
 
 A: (1) If the goal is to create an object with a set of specific keys known ahead of time, consider this example:
