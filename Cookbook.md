@@ -10,6 +10,7 @@ TOC
 * [Delete elements from objects recursively](#delete-elements-from-objects-recursively)
 * [Extract Specific Data for While Loop in Shell Script](#extract-specific-data-for-while-loop-in-shell-script)
 * [Processing a large number of lines or JSON entities](#processing-a-large-number-of-lines-or-json-entities)
+* [Processing a huge JSON array of items](#processing-a-huge-JSON-array-of-items)
 
 #### Find the maximal elements of an array ####
 ```
@@ -357,3 +358,9 @@ foreach (inputs, null) as $line
    if $line.n then .+1 else . end;
    if $line == null then . else $line.n // empty end)
 ```
+
+#### Processing a huge JSON array of items ####
+
+In jq 1.5 there will be a (and currently in master there is) a `--stream` option that enables a streaming JSON parser.  Streaming can process huge JSON texts incrementally without having to wait until the whole input is parsed.
+
+
