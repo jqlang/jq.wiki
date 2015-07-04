@@ -292,7 +292,7 @@ ACME-98765-Table-t_12343-Order Item-getinfo.json
 
 #### Processing a large number of lines or JSON entities ####
 
-Using jq 1.4 to process a file consisting of a large number of lines of text (or a large number of JSON entities) can be very challenging if any kind of reduction step is necessary.  The introduction of the `inputs` builtin in jq 1.5 allows files to be read in efficiently on a line-by-line (or entity-by-entity) basis.  That is, the entire file no longer need be read in using the "slurp" option.
+Using jq 1.4 to process a file consisting of a large number of lines of items (raw text or JSON texts) can be very challenging if any kind of reduction step is necessary.  The introduction of the `inputs` builtin in jq 1.5 allows files to be read in efficiently on a line-by-line (or entity-by-entity) basis.  That is, the entire file no longer need be read in using the "slurp" option.
 
 Here is an example drawn from http://stackoverflow.com/questions/31035704/use-jq-to-count-on-multiple-levels.
 
