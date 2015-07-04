@@ -9,7 +9,7 @@ TOC
 * [Zip column headers with their rows](#zip-column-headers-with-their-rows)
 * [Delete elements from objects recursively](#delete-elements-from-objects-recursively)
 * [Extract Specific Data for While Loop in Shell Script](#extract-specific-data-for-while-loop-in-shell-script)
-* [Processing a large number of lines or JSON entities](#processing-a-large-number-of-lines-or-json- entities)
+* [Processing a large number of lines or JSON entities](#processing-a-large-number-of-lines-or-json-entities)
 
 #### Find the maximal elements of an array ####
 ```
