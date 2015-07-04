@@ -52,8 +52,10 @@ For OS X: <TBD>  (feel free to contribute this)
 
 Some links for OS X cross-compilation (no endorsement implied):
 
+ - http://wiki.freepascal.org/Cross_compiling_OSX_on_Linux (probably the best link)
  - http://stackoverflow.com/questions/693952/how-to-compile-for-os-x-in-linux-or-windows
  - http://devs.openttd.org/~truebrain/compile-farm/apple-darwin9.txt
  - http://www.sandroid.org/imcross/
  - https://launchpad.net/~flosoft/+archive/ubuntu/cross-apple
  - https://github.com/tpoechtrager/osxcross
+
