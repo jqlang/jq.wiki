@@ -8,7 +8,7 @@ Builtins written in jq are just that, with all the power of jq.  Builtins writte
 
 ## Builtins written in jq
 
-**[Do something like this commit](https://github.com/stedolan/jq/commit/fadeb66365cb8da2cddf3993ad139736922852ae)**
+**[Do something like commit fadeb66](https://github.com/stedolan/jq/commit/fadeb66365cb8da2cddf3993ad139736922852ae)**
 
 Towards the end of `builtin.c`, there's an array of strings called `jq_builtins`, containing entries like:
 
@@ -20,7 +20,7 @@ Of course, after you do this you need to write [[docs and tests]], which in prac
 
 ## Builtins written in C
 
-**[Do something like this commit](https://github.com/stedolan/jq/commit/48be23233ad63bf1bd218c259efedff3e52106c5)**
+**[Do something like commit 48be232](https://github.com/stedolan/jq/commit/48be23233ad63bf1bd218c259efedff3e52106c5)**
 
 A builtin can be written in C by defining it as a static function in builtin.c, and adding an entry to the array `function_list` like:
 
@@ -28,7 +28,7 @@ A builtin can be written in C by defining it as a static function in builtin.c, 
 
 `f_keys` is the name of the function, by convention they start with `f_`. The number at the end is the number of arguments including the implicit input argument: `keys` is called from `jq` passing no explicit arguments and operates on the program's input.
 
-The function must be declared to take the appropriate number of arguments of type `jv` and return a `jv`. It should consume all arguments (to know what "consume" means, and to figure out what you can do with a `jv`, read [[jv]]).
+The function must be declared to take the appropriate number of arguments of type `jv` and return a `jv`. It should consume all arguments (to know what "consume" means, and to figure out what you can do with a `jv`, read [[C-API:-jv]]).
 
 Builtin functions written in C can't call back to jq like `map` does. If this is what you want to do, you should split your builtin into a small C builtin and a wrapper jq builtin which calls it. For an example of this, look at the implementation of `sort_by`, which is written in jq but calls `_sort_by_impl`.
 
@@ -36,5 +36,5 @@ Again, write [[docs and tests]] when you're done.
 
 ## Bytecoded builtins
 
-Mostly you should never need to add bytecoded builtins.  The primitives that jq provides should be sufficient to build a wide array of jq-coded functions.  However, if you need to add a bytecoded builtin, you should do something like commit [5a863bf0] (https://github.com/stedolan/jq/commit/5a863bf0103ccd82edf32cfe4c37ed92783a224d)
+Mostly you should never need to add bytecoded builtins.  The primitives that jq provides should be sufficient to build a wide array of jq-coded functions.  However, if you need to add a bytecoded builtin, you should do something like commit [5a863bf](https://github.com/stedolan/jq/commit/5a863bf0103ccd82edf32cfe4c37ed92783a224d)
 (which also adds syntax).
