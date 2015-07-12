@@ -1,4 +1,4 @@
-jv is jq's internal JSON library. All jv objects are immutable, which is a requirement if you want to implement jq's [backtracking](../Internals:-backtracking) while remaining approximately sane.
+jv is jq's internal JSON library. All jv objects are immutable, which is a requirement if you want to implement jq's [backtracking](Internals:-backtracking) while remaining approximately sane.
 
 This means that functions operating on jv values tend to be referentially transparent: you can't pass an empty array to a function and expect it to be filled in when the function returns. If you want a function to return some information, it has to actually return a new object since it can't go modifying its arguments.
 
