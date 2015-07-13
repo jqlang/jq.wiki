@@ -1,10 +1,10 @@
 
-The jq interpreter is [[stack]]-based.
+The jq interpreter is [stack](./Internals:-the-stack)-based.
 
 Expressions mostly consist of either builtin opcodes (or sequences
 thereof) or calls to jq functions.  The interpreter also implements
-generators and [[backtracking]].  This page mostly describes the
-function call machinery at this point.
+generators and [backtracking](./Internals:-backtracking).  This page
+mostly describes the function call machinery at this point.
 
 Important things to understand about the jq language before deep-diving
 into the interpreter:
