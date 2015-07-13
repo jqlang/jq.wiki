@@ -1,7 +1,7 @@
 ## The jq interpreter stack
 
-The jq [[interpreter]]'s stack is about what one would expect: a stack.
-It contains three kinds of things:
+The jq [interpreter](./Internals:-the-interpreter)'s stack is about what
+one would expect: a stack. It contains three kinds of things:
 
  - jv values (the C API's representation of values with JSON
    representations)
@@ -38,11 +38,11 @@ repeatedly applying stack_restore() until nothing remains on the stack.
 
 Look ma', no leaks!
 
-Fork points are used in the [[backtracking]] machinery: on backtrack we
-stack_restore() to the nearest fork point and resume the interpreter
-there (with a flag set to indicate that we've backtracked; some opcodes
-act differently on backtrack).  Backtracking basically runs the bytecode
-backwards, sort of, popping off stack blocks as it goes until it finds
-an instruction that has special backtracking handling, which might
-resume forwards execution.  Fork points are the key to implementing, for
-example, the comma operator.
+Fork points are used in the [backtracking](./Internals:-backtracking)
+machinery: on backtrack we stack_restore() to the nearest fork point
+and resume the interpreter there (with a flag set to indicate that we've
+backtracked; some opcodes act differently on backtrack).  Backtracking
+basically runs the bytecode backwards, sort of, popping off stack blocks
+as it goes until it finds an instruction that has special backtracking
+handling, which might resume forwards execution.  Fork points are the
+key to implementing, for example, the comma operator.
