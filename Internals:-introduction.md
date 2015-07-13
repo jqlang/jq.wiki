@@ -6,10 +6,10 @@ Still here? Right, grab a shovel.
 
 First and foremost, you should learn how the [[Docs and Tests]] work. Then, figure out how to
 
- - write [[built-in functions]]
- - use [[jv]], jq's internal JSON representation
- - understand how the [[interpreter]] works, and why
- - understand the [[compiler]] and [[linker]]
+ - write [built-in functions](./How-To:-Add-built-in-functions)
+ - use [jv](./C-API:-jv), jq's internal JSON representation
+ - understand how the [interpreter](./Internals:-the-interpreter) works, and why
+ - understand the [compiler](./Internals:-the-compiler) and [linker](./Internals:-the-linker)
 
 If you have a shiny new jq feature to add, it is almost certainly better to add it as a builtin function than to add it as new syntax. Builtins have names and you can search the docs for them, syntax is generally difficult to make intuitive.
 
@@ -31,12 +31,10 @@ jv_parse.c and jv_print.c contain the JSON parser and printer, which jq uses to 
 
 #### compile.\[ch\], bytecode.\[ch\], execute.c and others
 
-The [[compiler]] lives in compile.\[ch\]. These functions are called by the parser to build an internal representation, which gets compiled into bytecode. The bytecode is passed to the [[interpreter]], which lives in execute.c.
+The [compiler](./Internals:-the-compiler) lives in compile.\[ch\]. These functions are called by the parser to build an internal representation, which gets compiled into bytecode. The bytecode is passed to the [interpreter](./Internals:-the-interpreter), which lives in execute.c.
 
-The interpreter has a supporting cast that handle various runtime aspects of jq, including forkable_stack.h (the guts of jq's [[stack]], used to implement [[backtracking]]) and builtin.h (which defines [[built-in functions]]).
+The interpreter has a supporting cast that handle various runtime aspects of jq, including forkable_stack.h (the guts of jq's [stack](./Internals:-the-stack), used to implement [backtracking](./Internals:-backtracking)) and builtin.h (which defines [built-in functions](./How-To:-Add-built-in-functions)).
 
 #### main.c
 
 Handles command-line arguments, stdin, stdout, and not much else.
-
-Looking to contact Stephen Dolan for this bad ass project: vlad@mashape.com
