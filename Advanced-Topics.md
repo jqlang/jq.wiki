@@ -73,7 +73,7 @@ Tail-call optimization (TCO) is an optimization that allows some instances of re
 
 Currently (jq 1.5rc1 and up) only functions with no arguments are amenable to tail-call optimization (TCO), which makes local functions useful for taking advantage of TCO.
 
-Here is an example of TCO from jq's builtins (in j1 1.5rc1):
+Here is an example of TCO from jq's builtins (in jq 1.5rc1):
 
     def range(init; upto; by):
       def _range:
@@ -90,7 +90,7 @@ The local helper `_range` is needed to take advantage of TCO.
 #### Notes ####
 
 * Function bodies, like the top-level program, consist of a single "statement" following function definitions.
-* Therefore local function definition(s) must be placed ahead of the body of the function.
+* Therefore any local function definitions must be placed ahead of the body of the function.
 * Local functions may themselves contain local functions.
 * The function arguments (which are always closures) of a function are visible to its local functions.
 * Shadowing of symbols is permitted.
@@ -99,7 +99,7 @@ The local helper `_range` is needed to take advantage of TCO.
 
 All jq expressions consume an input value and may produce zero, one, or more output values.  `empty` produces no values, for example.  `1,2` produces two values.  `range(0;10)` produces ten values.
 
-Some expressions can only produce one value.  For example, literals (e.g., `1`, `"hello"`), but also `.`.
+Some expressions can only produce one value per input.  For example, literals (e.g., `1`, `"hello"`), and also `.`.
 
 Other expressions can produce any number of values.  For example, the `range` functions can produce many outputs.
 
@@ -120,7 +120,7 @@ Primitive generator expressions:
 
 Some noteworthy points about jq generators:
 * Generators generate all their values to completion.  Generally speaking, generators can only be interrupted by throwing an error with `error` or by `break`ing out.  But see below.
-* Function arguments, being closures, are like promises.  An expression like `f(g)` does not first cause the outputs of `g` to be produces, then `f` to be applied to them (and the input `.`): instead `f` is called with a closure whose body is `g`, and when `f` refers to its argument, it calls `g` (since that is what the argument expression does) to produce one ore more outputs.
+* Function arguments, being closures, are like promises.  An expression like `f(g)` does not first cause the outputs of `g` to be produced, then `f` to be applied to them (and the input `.`): instead `f` is called with a closure whose body is `g`, and when `f` refers to its argument, it calls `g` (since that is what the argument expression does) to produce one or more outputs.
 * It's very easy to get cartesian product behavior if one isn't careful.
 
 Consider:
@@ -138,7 +138,7 @@ Consider:
     true
 ```
 
-In the second invocation of `has` the argument is a closure with `"a", "a"` as its body, which produces "a" twice, so `has()` outputs twice as to whether the given string is a key in the input value.
+In the second invocation of `has`, the argument is a closure with `"a", "a"` as its body, which produces "a" twice, so `has()` outputs twice as to whether the given string is a key in the input value.
 
 ### Lazy Evaluation ###
 
@@ -174,11 +174,11 @@ The "," operator can be thought of as concatenating streams.  For example, the e
 
     [ range(0;10), range (10; 20) ]
 
-produces the same array as to [ range(0;20) ].
+produces the same array as [ range(0;20) ].
 
 ##### "Regular" functions #####
 
-Consider a function f/1 (a function with arity 1).  If `(null | f(S))` emits the same stream as `S | f(.)`, then we say that "f is regular as to its first argument".
+Consider a function, say f/1 (a function with arity 1).  If `(null | f(S))` emits the same stream as `S | f(.)`, then we say that "f is regular as to its first argument".
 
 In jq1.4 and earlier one can define such functions like this:
 
@@ -200,7 +200,7 @@ Arrays can be converted into streams using the postfix `[]` operator, or `| .[]`
 
 ##### "Cartesian product" behavior of some expressions #####
 
-Some expressions have a kind of "Cartesian product" behavior.  For example, `range(0,1;3,4)` is the same as `range(0;3), range(0;3), range(1;3), range(1;4)`.  Such behavior can be surprising, so beware.  The visual similarity of `,` and `;` can cause confusion, especially when a function is defined with several arities.  For example, `range` comes in 1- 2-, and 3-arity, which means that `range(0,10)` and `range(0;10)` look similar, but do very different things.
+Some expressions have a kind of "Cartesian product" behavior.  For example, `range(0,1;3,4)` is the same as `range(0;3), range(0;3), range(1;3), range(1;4)`.  Such behavior can be surprising, so beware.  The visual similarity of `,` and `;` can cause confusion, especially when a function is defined with several arities.  For example, `range` comes in 1-, 2-, and 3-arity, which means that `range(0,10)` and `range(0;10)` look similar, but do very different things.
 
 For another example, the expression `"\( (true, false) ) and \( (true, false) )"` produces 4 strings, whereas the expression  `(true, false) and (true, false)` produces only three boolean values, because 'false and (true, false)' evaluates simply to `false` as the generator is never given the chance to start.
 
@@ -232,7 +232,7 @@ def fact(n):
   [1, n] | _fact | .[0] ;
 ```
 
-The trick is to use an local function, and to set things up so that all the information it needs at each step is available either from its inputs or from lexical environment captured by the local 0-arity function.
+The trick is to use a local function, and to set things up so that all the information it needs at each step is available either from its inputs or from the lexical environment captured by the local 0-arity function.
 
 An efficient way to compute factorials is to use `reduce`:
 
