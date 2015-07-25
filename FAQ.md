@@ -341,7 +341,7 @@ A:
 
 A:
 * https://github.com/jq-shell/jqsh - "jqsh is a shell with a scripting language based on jq and sh."
-
+* [`jqnpm`](https://github.com/joelpurra/jqnpm), a proof-of-concept package manager for jq; see also [packages implemented for jqnpm](https://github.com/joelpurra/jqnpm/wiki).
 
 ### Windows
 
