@@ -46,20 +46,6 @@ A: See the main README for jq, and the [[Installation]] wiki page.
 
 ### General Questions
 
-**Q:** Given a query object defining a set of keys of interest, how can I extract the corresponding key-value pairs from another JSON object?
-
-A: If the answer must have the same keys as the query object, the technique illustrated by the following example can be used:
-
-`{ "a": 1, "b": null } | { a, b, c }` evaluates to `{"a": 1, "b": null, "c": null}`
-
-If the answer object should exclude keys which are absent from the target object, the the following filter can be used:
-
-```
-def query(queryobject): with_entries( select( .key as $key | queryobject | has( $key ) ));
-```
-Example:
-`{ "a": 1, "b": null, "c": 3 } | query( {a,b,d} )` yields `{ "a": 1, "b": null }`
-
 **Q:** How can a stream of JSON entities be collected together in an array?
 
 A: For streams generated within a jq program, one approach is simply to wrap the generator within square brackets, e.g. `[range(0,10)]`.   Another option is to use `reduce`, e.g. `reduce range(0;10) as $i ([]; . + [$i])`.
