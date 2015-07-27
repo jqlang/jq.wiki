@@ -293,7 +293,7 @@ ACME-98765-Table-t_12343-Order Item-getinfo.json
 
 #### Processing a large number of lines or JSON entities ####
 
-Using jq 1.4 to process a file consisting of a large number of JSON entities or lines of raw text can be very challenging if any kind of reduction step is necessary.  The introduction of the `inputs` builtin in jq 1.5 allows files to be read in efficiently on an entity-by-entity or line-by-line basis.  That is, the entire file no longer need be read in using the "slurp" option.
+Using jq 1.4 to process a file consisting of a large number of JSON entities or lines of raw text can be very challenging if any kind of reduction step is necessary -- but see examples and utilities in [jq-hopkok's parallelism folder](https://github.com/joelpurra/jq-hopkok/tree/master/src/parallelism).  The introduction of the `inputs` builtin in jq 1.5 allows files to be read in efficiently on an entity-by-entity or line-by-line basis.  That is, the entire file no longer need be read in using the "slurp" option.
 
 Here is an example drawn from http://stackoverflow.com/questions/31035704/use-jq-to-count-on-multiple-levels.
 
@@ -362,5 +362,4 @@ foreach (inputs, null) as $line
 #### Processing a huge JSON array of items ####
 
 In jq 1.5 there will be a (and currently in master there is) a `--stream` option that enables a streaming JSON parser.  Streaming can process huge JSON texts incrementally without having to wait until the whole input is parsed.
-
 
