@@ -369,7 +369,7 @@ A: 1.4+.  See the next section for further details.
 
 **Q:** How can I match a string while ignoring case? 
 
-A: This can only be done in 1.4+ using the "i" flag with one of the regex filters.
+A: For simple matches, consider using `ascii_downcase` (see above).  For regex matches, use the "i" flag with one of the regex filters available in jq 1.4+.
 
 
 **Q:** How can I access the last element of an array?
