@@ -164,9 +164,11 @@ may be surprising.  Its outputs are `0`, `0`, and `1`.
 
 jq and jq filters are designed to process streams of JSON entities.  A stream, however, is itself not a JSON entity, nor a jq value type.
 
-Expressions consume a single input value, and output zero, one, or more values.  The right-most expression's output values are encoded and printed on stdout, followed by a newline.  Those outputs are a stream.  Inputs are a stream as well.
+Expressions can output zero, one, or more values for each input.  The right-most/outer-most expression's output values are encoded and printed on stdout, followed by a newline.  Those outputs are a stream.  Inputs are a stream as well.
 
 If the input to a jq filter is a stream of entities, then each is presented to the next filter in the pipeline separately.
+
+jq also has a streaming JSON parser that outputs a stream of path/value pairs that can be used to reconstruct a value that would have been produced by the normal JSON parser.  The streaming parser is not what this section is referring to.
 
 ##### The "," operator #####
 
