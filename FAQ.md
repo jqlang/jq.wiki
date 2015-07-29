@@ -405,6 +405,8 @@ $ jq -n '"abc" | sub( "(?<head>^.)(?<tail>.*)"; "\(.head)-\(.tail)")'
 "a-bc"
 ```
 
+### Streaming JSON parser
+
 **Q:** How to handle huge JSON texts?
 
 A: In 1.5 there is a streaming JSON parser that can be used to avoid having to read JSON texts completely before processing them.  A search for a needle in a stack, for exmple, does not have to create an in-memory representation of the entire JSON text, therefore it can go faster.  Here is an example of how to convert a top-level array into a stream of its elements:
@@ -414,3 +416,4 @@ $ jq -n '[{foo:"bar"},{foo:"baz"}]' | jq -cn --stream 'fromstream(1|truncate_str
 {"foo":"baz"}
 $ 
 ```
+The manual describes the output of the streaming parser.
