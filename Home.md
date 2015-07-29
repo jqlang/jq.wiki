@@ -14,5 +14,7 @@ The supplementary documentation on this wiki is currently structured as follows:
 * [Advanced Topics](Advanced Topics)
 * [jq Internals](./Internals:-introduction)
 
+Users should also peruse the [How-to: Avoid Pitfalls](How-to:-Avoid-Pitfalls) page.
+
 This wiki is currently open for editing by anyone with a GitHub login.  Welcome!
 
