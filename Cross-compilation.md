@@ -59,3 +59,4 @@ Some links for OS X cross-compilation (no endorsement implied):
  - https://launchpad.net/~flosoft/+archive/ubuntu/cross-apple
  - https://github.com/tpoechtrager/osxcross
 
+For debugging cross-compiled Windows executables there is [https://github.com/rainers/cv2pdb](cv2pdb).
