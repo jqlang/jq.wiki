@@ -1,6 +1,20 @@
 ### Cartesian Products
 
-Nobody expects cartesian products.  But that's exactly what jq is geared to produce at the slightest misstep.
+jq is geared to produce Cartesian products at the drop of a hat.  For example, the expression `(1,2) | (3,4)` produces four results:
+```
+3
+4
+3
+4
+```
+To see why:
+```
+$ jq -n '(1,2) as $i | (3,4) |  "\($i),\(.)"' 
+"1,3"
+"1,4"
+"2,3"
+"2,4"
+```
 
 ### Generator Expressions in Assignment Right-Hand Sides
 
