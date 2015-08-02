@@ -323,6 +323,11 @@ A:
 * https://jqplay.org - an online "playground" for interacting with a jq interpreter
 * https://github.com/bmatsuo/jqsh - "an interactive wrapper"
 
+**Q**: How can I use jq for YAML instead of JSON?
+
+A:
+Use [y2j](https://github.com/wildducktheories/y2j). It provides a wrapper called `yq` that uses Python to convert YAML to JSON, runs a jq filter on the JSON, and converts the result JSON back to YAML.
+
 **Q**: What other jq-related projects are there?
 
 A:
