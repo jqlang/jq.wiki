@@ -7,6 +7,7 @@
 * [Windows](#windows)
 * [Notable Differences between Versions](#notable-differences-between-versions)
 * [Support for Regular Expressions](#support-for-regular-expressions)
+* [Streaming JSON parser](#streaming-json-parser)
 
 ### FAQ and Wiki Authors
 
