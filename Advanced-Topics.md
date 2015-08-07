@@ -202,7 +202,7 @@ Arrays can be converted into streams using the postfix `[]` operator, or `| .[]`
 
 ##### "Cartesian product" behavior of some expressions #####
 
-Some expressions have a kind of "Cartesian product" behavior.  For example, `range(0,1;3,4)` is the same as `range(0;3), range(0;3), range(1;3), range(1;4)`.  Such behavior can be surprising, so beware.  The visual similarity of `,` and `;` can cause confusion, especially when a function is defined with several arities.  For example, `range` comes in 1-, 2-, and 3-arity, which means that `range(0,10)` and `range(0;10)` look similar, but do very different things.
+Some expressions have a kind of "Cartesian product" behavior.  For example, `range(0,1;3,4)` is the same as `range(0;3), range(0;4), range(1;3), range(1;4)`.  Such behavior can be surprising, so beware.  The visual similarity of `,` and `;` can cause confusion, especially when a function is defined with several arities.  For example, `range` comes in 1-, 2-, and 3-arity, which means that `range(0,10)` and `range(0;10)` look similar, but do very different things.
 
 For another example, the expression `"\( (true, false) ) and \( (true, false) )"` produces 4 strings, whereas the expression  `(true, false) and (true, false)` produces only three boolean values, because 'false and (true, false)' evaluates simply to `false` as the generator is never given the chance to start.
 
