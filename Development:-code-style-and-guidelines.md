@@ -8,6 +8,8 @@ It's pretty simple:
 * no whitespace after casts
 * ...
 
+TODO: Finish this.  Mind you, it's somewhat free-form style, but as always, when in Rome...
+
 ## C function design guidelines
 
 * functions should consume a reference for each and every jv input argument
