@@ -334,6 +334,7 @@ Use [y2j](https://github.com/wildducktheories/y2j). It provides a wrapper called
 **Q**: What other jq-related projects are there?
 
 A:
+* https://github.com/ljos/jq-mode - an emacs major mode for editing jq code.
 * https://github.com/jq-shell/jqsh - "jqsh is a shell with a scripting language based on jq and sh."
 * [`jqnpm`](https://github.com/joelpurra/jqnpm), a proof-of-concept package manager for jq; see also [packages implemented for jqnpm](https://github.com/joelpurra/jqnpm/wiki).
 
