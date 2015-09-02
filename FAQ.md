@@ -35,7 +35,7 @@ A: To create a jq executable from source requires a C development environment wi
 
 **Q:** How do I install oniguruma?
 
-A: On a Mac, we recommend `brew install oniguruma`. For Linux, use your package manager to find  oniguruma-dev or oniguruma-devel.  (See also the next FAQ regarding the location of the libonig library.)  If you have a recipe to share, please add it to the [[Installation]] page on this wiki.  All else failing, download oniguruma from http://www.geocities.jp/kosako3/oniguruma and consult the INSTALL file.
+A: On a Mac, we recommend `brew install oniguruma`. For Linux, use your package manager to find  oniguruma-dev or oniguruma-devel.  (See also the next FAQ regarding the location of the libonig library.)  If you have a recipe to share, please add it to the [[Installation]] page on this wiki.  All else failing, download oniguruma from https://web.archive.org/web/http://www.geocities.jp/kosako3/oniguruma/ and consult the INSTALL file.
 
 **Q:** When I run `make`, I get error messages such as "undefined reference to OnigSyntaxPerl_NG".
 
