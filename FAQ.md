@@ -403,7 +403,7 @@ Regex support was added soon after the release of jq 1.4.
 
 **Q:** Where is the regex (regular expression) documentation?
 
-A: jq uses the PCRE mode of the Oniguruma regex engine.  The authoritative documentation is at [RE.txt](http://www.geocities.jp/kosako3/oniguruma/doc/RE.txt).
+A: jq uses the PCRE mode of the Oniguruma regex engine.  The authoritative documentation is at [RE.txt](https://web.archive.org/web/20150524034925/http://www.geocities.jp/kosako3/oniguruma/doc/RE.txt).
 
 **Q:** How are named capture variables used?
 
