@@ -2,7 +2,7 @@ The "Download" page for jq at http://stedolan.github.io/jq/download/ also includ
 
 The above-mentioned resources should be regarded as the primary points of reference regarding installation of jq.  
 
-Below are alternatives, such as using Homebrew, or building from source.
+Below are some "recipes", such as using Homebrew, or building from source.
 
 * [Mac OSX](#mac-osx)
 * [Build from source](#or-build-from-source)
@@ -15,17 +15,34 @@ These instructions assume you want to install jq from the "master" branch.
 
 First, check that homebrew is available, e.g. by typing: `which brew`
 For details about installing homebrew, see http://brew.sh
+
+Next:
+
 ```
+$ brew update
 $ brew install bison
 # Ensure that this bison has priority, e.g. by running:
 # ln -s /usr/local/bin/bison ~/bin/bison
 $ brew install oniguruma
+# If the above step fails, see (*) below.
 $ mkdir github
 $ cd github
 $ git clone https://github.com/stedolan/jq.git
 $ cd jq; autoreconf -i ; ./configure ; make 
 ```
 
+(*) The homebrew recipe for Oniguruma may need to be tweaked.
+(The recipe is probably in /usr/local/Library/Formula/oniguruma.rb.)
+If the "url" line is:
+
+```
+url "http://www.geocities.jp/kosako3/oniguruma/archive/onig-5.9.6.tar.gz"
+```
+then change it to:
+```
+url "https://web.archive.org/web/20150803013327/http://www.geocities.jp/kosako3/oniguruma/archive/onig-5.9.6.tar.gz"
+``` 
+ 
 ### Or build from source ###
 The following, which is courtesy of @textarcana, should be regarded as illustrative.  jq can be installed without using `sudo`, and the installation of RVM dependencies can be skipped if there is no need to create the documentation locally.
 
