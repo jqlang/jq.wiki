@@ -8,6 +8,7 @@
 * [Notable Differences between Versions](#notable-differences-between-versions)
 * [Support for Regular Expressions](#support-for-regular-expressions)
 * [Streaming JSON parser](#streaming-json-parser)
+* [Processing not-quite-valid JSON](#processing-not-quite-valid-json)
 
 ### FAQ and Wiki Authors
 
@@ -426,3 +427,27 @@ $ jq -n '[{foo:"bar"},{foo:"baz"}]' | jq -cn --stream 'fromstream(1|truncate_str
 $ 
 ```
 The manual describes the output of the streaming parser.
+
+### Processing not-quite-valid JSON
+**Q:** Does jq support the processing of invalid JSON?
+
+A: As a rule, jq expects JSON input to be strictly valid, but JSON literals can be specified in a jq program more flexibly.  For example:
+```
+$ jq -n '{a: 1}'
+{
+  "a": 1
+}
+```
+
+Thus you may be able to use `jq -n -f FILENAME` to convert nearly-valid JSON to JSON.
+
+One command-line tool for converting not-quite-valid JSON to JSON is the "jsonlint" script provided by the python *demjson* package (`pip install demjson`).  To use "jsonlint" as a JSON rectifier, invoke it with the -S and -f options.  For example:
+```
+$ jsonlint -Sf 
+{'a': 1}
+```
+produces:
+``` 
+{ "a" : 1 }
+```
+For further information, see http://deron.meranda.us/python/demjson/
