@@ -404,7 +404,7 @@ Regex support was added soon after the release of jq 1.4.
 
 **Q:** Where is the regex (regular expression) documentation?
 
-A: jq uses the PCRE mode of the Oniguruma regex engine.  The authoritative documentation is at [RE.txt](https://web.archive.org/web/20150524034925/http://www.geocities.jp/kosako3/oniguruma/doc/RE.txt).
+A: jq uses the PCRE mode of the Oniguruma regex engine.  A copy of the relevant authoritative documentation is at [[RE.txt]]; the "master" version is at [RE](https://raw.githubusercontent.com/kkos/oniguruma/master/doc/RE).
 
 **Q:** How are named capture variables used?
 
@@ -414,6 +414,10 @@ A: Here's an example.  Note the use of the form `\(.NAME)` in the "to-string":
 $ jq -n '"abc" | sub( "(?<head>^.)(?<tail>.*)"; "\(.head)-\(.tail)")'
 "a-bc"
 ```
+
+**Q:** Oniguruma is no longer available at www.geocities.jp.  Where is the Oniguruma repository? 
+
+A: https://github.com/kkos/oniguruma 
 
 ### Streaming JSON parser
 
