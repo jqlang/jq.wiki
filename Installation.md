@@ -52,7 +52,7 @@ bundle install
 
 **Install Dependencies (Oniguruma)**
 ```
-wget http://www.geocities.jp/kosako3/oniguruma/archive/onig-5.9.6.tar.gz
+wget https://web.archive.org/web/20150803013327/http://www.geocities.jp/kosako3/oniguruma/archive/onig-5.9.6.tar.gz
 tar -xf onig-5.9.6.tar.gz
 cd onig-5.9.6
 ./configure
