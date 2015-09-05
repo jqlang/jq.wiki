@@ -445,7 +445,11 @@ $ jq -n '{a: 1}'
 
 Thus you may be able to use `jq -n -f FILENAME` to convert nearly-valid JSON to JSON.
 
-One command-line tool for converting not-quite-valid JSON to JSON is the "jsonlint" script provided by the python *demjson* package (`pip install demjson`).  To use "jsonlint" as a JSON rectifier, invoke it with the -S and -f options.  For example:
+There are several command-line tools that can be used to convert not-quite-valid JSON to JSON. Two of them are as follows:
+
+#### jsonlint 
+
+The `jsonlint` script provided by the python *demjson* package (`pip install demjson`) can be used as a JSON rectifier by invoking it with the -S and -f options.  For example:
 ```
 $ jsonlint -Sf 
 {'a': 1}
@@ -455,3 +459,16 @@ produces:
 { "a" : 1 }
 ```
 For further information, see http://deron.meranda.us/python/demjson/
+
+#### json5
+
+json5 is a command-line tool for converting JSON5 (a superset of JSON that is also a subset of Javascript) to JSON.  In brief:
+```
+npm install json5
+ln -s ~/node_modules/.bin/json5 ~/bin
+json5 -c FILENAME.json5  # generates FILENAME.json
+```
+Note that `json5 -c FILENAME.SUFFIX` will generate FILENAME.SUFFIX.json if "SUFFIX" is not "json5".
+
+Documentation on JSON5 and json5 is at http://json5.org/
+
