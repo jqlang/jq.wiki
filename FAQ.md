@@ -310,6 +310,18 @@ yields:
 {"a":[2,3,[10,20,30]],"b":[1,2,3]}
 ```
 
+**Q**: Can jq process CSV or TSV files?
+
+A: Tab-separated files can be read naively using the following incantation:
+```
+$ jq -R -s 'split("\n") | map( split("\t") )'
+```
+This simply produces an array of arrays, each representing one row.  If the first row contains headers, and if it is desired to produce an array of objects with the headers as keys, then see the
+[Cookbook](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json)
+
+CSV files are trickier, firstly because there are several "standards", and secondly because of certain intrinsic potential complexities.  See the previously mentioned [recipe](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json).
+
+
 ### Related Resources
 #### Forums
 
