@@ -299,7 +299,7 @@ assume the availability of a suitable tool for performing the basic row-by-row c
 to JSON.  One such tool is [any-json](https://www.npmjs.com/package/any-json).
 
 The following jq program expects as input an array, the first element of
-which is to be interpreted as a rows of header, and the other elements of
+which is to be interpreted as a row of headers, and the other elements of
 which are to be interpreted as rows.
 ```    
     # Requires: jq 1.5
