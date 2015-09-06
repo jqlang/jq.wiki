@@ -301,13 +301,13 @@ Here is an example drawn from http://stackoverflow.com/questions/31035704/use-jq
 
 The input file consists of JSON entities, like so:
 
-````
+```
 {"machine": "possible_victim01", "domain": "evil.com", "timestamp":1435071870}
 {"machine": "possible_victim01", "domain": "evil.com", "timestamp":1435071875}
 {"machine": "possible_victim01", "domain": "soevil.com", "timestamp":1435071877}
 {"machine": "possible_victim02", "domain": "bad.com", "timestamp":1435071877}
 {"machine": "possible_victim03", "domain": "soevil.com", "timestamp":1435071879}
-````
+```
 
 The task is to produce a report consisting of a single object, like so:
 ```
@@ -366,12 +366,12 @@ foreach (inputs, null) as $line
 In jq 1.5 there is a `--stream` option that enables a streaming JSON parser.  Streaming can process huge JSON texts incrementally without having to wait until the whole input is parsed. 
 
 Here is a simple example that shows how to produce a stream of "leaflets", that is, a stream of JSON entities, one for each "leaf", where each "leaflet" reflects the original structure:
-```` 
+```
 jq -c --stream '. as $in | select(length == 2) | {}|setpath($in[0]; $in[1])' # stream of leaflets
 ```
 Input:
 ```
-{"a":1, "b": {"c": 3}}```
+{"a":1, "b": {"c": 3}}
 ```
 Output:
 ```
