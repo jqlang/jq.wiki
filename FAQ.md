@@ -472,3 +472,19 @@ Note that `json5 -c FILENAME.SUFFIX` will generate FILENAME.SUFFIX.json if "SUFF
 
 Documentation on JSON5 and json5 is at http://json5.org/
 
+#### any-json
+[any-json](https://www.npmjs.com/package/any-json) purports to support the transmogrification of the following formats to JSON:
+````
+cson, csv, hjson, ini, json5, xls, xlsx, xml, yaml
+````
+#### hjson
+The [hjson](http://hjson.org) website describes a tool, also called hjson, for converting from hjson to JSON.  In brief:
+```
+npm install hjson -g
+hjson -j file.hjson # to convert to JSON
+```
+and/or:
+```
+pip install hjson
+python -m hjson.tool -j file.hjson # convert to JSON
+```
