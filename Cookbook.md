@@ -363,4 +363,19 @@ foreach (inputs, null) as $line
 
 #### Processing a huge JSON array of items ####
 
-In jq 1.5 there will be a (and currently in master there is) a `--stream` option that enables a streaming JSON parser.  Streaming can process huge JSON texts incrementally without having to wait until the whole input is parsed. See the [FAQ](https:/stedolan/jq/wiki/FAQ#streaming-json-parser).
+In jq 1.5 there is a `--stream` option that enables a streaming JSON parser.  Streaming can process huge JSON texts incrementally without having to wait until the whole input is parsed. 
+
+Here is a simple example that shows how to produce a stream of "leaflets", that is, a stream of JSON entities, one for each "leaf", where each "leaflet" reflects the original structure:
+```` 
+jq -c --stream '. as $in | select(length == 2) | {}|setpath($in[0]; $in[1])' # stream of leaflets
+```
+Input:
+```
+{"a":1, "b": {"c": 3}}```
+```
+Output:
+```
+{"a":1}
+{"b":{"c":3}}
+```
+For further information about the streaming parser, see the jq Manual and the [FAQ](https:/stedolan/jq/wiki/FAQ#streaming-json-parser).
