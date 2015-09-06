@@ -9,6 +9,7 @@ TOC
 * [Zip column headers with their rows](#zip-column-headers-with-their-rows)
 * [Delete elements from objects recursively](#delete-elements-from-objects-recursively)
 * [Extract Specific Data for While Loop in Shell Script](#extract-specific-data-for-while-loop-in-shell-script)
+* [Convert a CSV file with Headers to JSON](#convert-a-csv-file-with-headers-to-json)
 * [Processing a large number of lines or JSON entities](#processing-a-large-number-of-lines-or-json-entities)
 * [Processing a huge JSON array of items](#processing-a-huge-json-array-of-items)
 
@@ -290,6 +291,43 @@ ACME-98765-Table-t_12343-Order Item-getinfo.json
 ```
 
 ... that can be committed to a git repo, for diffing. 
+
+#### Convert a CSV file with Headers to JSON ####
+
+There are several "standard" CSV file formats, so in this recipe, we will
+assume the availability of a suitable tool for performing the basic row-by-row conversion
+to JSON.  One such tool is [any-json](https://www.npmjs.com/package/any-json).
+
+The following jq program expects as input an array, the first element of
+which is to be interpreted as a rows of header, and the other elements of
+which are to be interpreted as rows.
+```    
+    # Requires: jq 1.5
+    
+    # objectify/1 expects an array of atomic values as inputs, and packages
+    # these into an object with keys specified by the "headers" array and
+    # values obtained by trimming string values, replacing empty strings
+    # by null, and converting strings to numbers if possible.
+    def objectify(headers):
+      def tonumberq: tonumber? // .;
+      def trimq: if type == "string" then sub("^ +";"") | sub(" +$";"") else . end;
+      def tonullq: if . == "" then null else . end;
+      . as $in
+      | reduce range(0; headers|length) as $i
+          ({}; .[headers[$i]] = ($in[$i] | trimq | tonumberq | tonullq) );
+    
+    def csv2jsonHelper:
+      .[0] as $headers
+      | reduce (.[1:][] | select(length > 0) ) as $row
+          ([]; . + [ $row|objectify($headers) ]);
+    
+    csv2jsonHelper
+```    
+ 
+Usage example:
+```
+$ any-json input.csv | jq -f csv2json-helper.jq
+```
 
 #### Processing a large number of lines or JSON entities ####
 
