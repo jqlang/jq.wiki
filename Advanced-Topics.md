@@ -21,7 +21,7 @@ This is true of all symbols, including `$variable`s.  Functions can refer to the
 
 Variables defined with the `--arg` and `--argfile` command-line arguments are global, visible to all functions and the main program as long as they are not shadowed.
 
-Shadowing is allowed.  There is no operator by which to refer to a shadowed binding.  This only matters when referring to `--arg` and `--argfile` globals or when referring to functions defined in other modules (in the module system coming in jq 1.5).
+Shadowing is allowed.  There is no operator by which to refer to a shadowed binding.  This only matters when referring to `--arg` and `--argfile` globals or when referring to functions defined in other modules (in the module system introduced in jq 1.5).
 
 There are no "dynamic" variables.  There is no assignment to variables.
 
@@ -120,7 +120,7 @@ Primitive generator expressions:
 
 Some noteworthy points about jq generators:
 * Generators generate all their values to completion.  Generally speaking, generators can only be interrupted by throwing an error with `error` or by `break`ing out.  But see below.
-* Function arguments, being closures, are like promises.  An expression like `f(g)` does not first cause the outputs of `g` to be produced, then `f` to be applied to them (and the input `.`): instead `f` is called with a closure whose body is `g`, and when `f` refers to its argument, it calls `g` (since that is what the argument expression does) to produce one or more outputs.
+* Function arguments, being closures, are like promises.  An expression like `f(g)` does not first cause the outputs of `g` to be produced; instead, `f` is called with a closure whose body is `g`, and when `f` refers to its argument, it calls `g` (since that is what the argument expression does) to produce one or more outputs.
 * It's very easy to get cartesian product behavior if one isn't careful.
 
 Consider:
@@ -162,7 +162,7 @@ may be surprising.  Its outputs are `0`, `0`, and `1`.
 
 ### Streams ###
 
-jq and jq filters are designed to process streams of JSON entities.  A stream, however, is itself not a JSON entity, nor a jq value type.
+jq and jq filters are designed to process streams of JSON entities.  A stream, however, is itself not a JSON entity, nor is it a jq value type.
 
 Expressions can output zero, one, or more values for each input.  The right-most/outer-most expression's output values are encoded and printed on stdout, followed by a newline.  Those outputs are a stream.  Inputs are a stream as well.
 
@@ -196,13 +196,13 @@ In jq1.5rc1 a "regular" function can be defined with convenient new syntax:
 
 ##### Conversion between streams and arrays #####
 
-The `[exp]` operator can be used to collect the expression's stream of outputs into an array.  For example, `[0,1]` is an expression collecting the values `0`, then `1`, into an array (internally such a constant expression is constant-folded), while `[range(.;.*2)]` collects the integers between `.` and twice that.
+The `[ ... ]` operator can be used to collect the expression's stream of outputs into an array.  For example, `[0,1]` is an expression collecting the stream of the two specified values (`0` and `1`) into an array (internally such a constant expression is constant-folded), while `[range(.;.*2)]` collects the integers from `.` up to but excluding twice that.
 
 Arrays can be converted into streams using the postfix `[]` operator, or `| .[]`, e.g. `[1,2][]` outputs a sequence of values: first `1`, then `2`.
 
 ##### "Cartesian product" behavior of some expressions #####
 
-Some expressions have a kind of "Cartesian product" behavior.  For example, `range(0,1;3,4)` is the same as `range(0;3), range(0;4), range(1;3), range(1;4)`.  Such behavior can be surprising, so beware.  The visual similarity of `,` and `;` can cause confusion, especially when a function is defined with several arities.  For example, `range` comes in 1-, 2-, and 3-arity, which means that `range(0,10)` and `range(0;10)` look similar, but do very different things.
+Some expressions have a kind of "Cartesian product" behavior.  For example, `range(0,1;3,4)` is the same as `range(0;3), range(0;4), range(1;3), range(1;4)`.  Such behavior can be surprising, so beware.  The visual similarity of `,` and `;` can cause confusion, especially when a function is defined with several arities.  For example, `range` comes in 1-, 2-, and 3-arity formulations, and therefore `range(0,10)` and `range(0;10)` look similar, but do very different things.
 
 For another example, the expression `"\( (true, false) ) and \( (true, false) )"` produces 4 strings, whereas the expression  `(true, false) and (true, false)` produces only three boolean values, because 'false and (true, false)' evaluates simply to `false` as the generator is never given the chance to start.
 
