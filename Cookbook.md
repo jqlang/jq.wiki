@@ -10,7 +10,7 @@ TOC
 * [Delete elements from objects recursively](#delete-elements-from-objects-recursively)
 * [Extract Specific Data for While Loop in Shell Script](#extract-specific-data-for-while-loop-in-shell-script)
 * [Processing a large number of lines or JSON entities](#processing-a-large-number-of-lines-or-json-entities)
-* [Processing a huge JSON array of items](#processing-a-huge-JSON-array-of-items)
+* [Processing a huge JSON array of items](#processing-a-huge-json-array-of-items)
 
 #### Find the maximal elements of an array ####
 ```
