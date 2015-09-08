@@ -457,7 +457,7 @@ $ jq -n '{a: 1}'
 
 Thus you may be able to use `jq -n -f FILENAME` to convert nearly-valid JSON to JSON.
 
-There are several command-line tools that can be used to convert not-quite-valid JSON to JSON. Two of them are as follows:
+There are several command-line tools that can be used to convert not-quite-valid JSON to JSON. Here are brief descriptions of some of them:
 
 #### jsonlint 
 
