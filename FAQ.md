@@ -59,6 +59,14 @@ jq -s .
 
 jq 1.5 includes the streaming filter `inputs`, so you can (for example) use the idiom: `reduce inputs as $row (.....)`.
 
+**Q:** How to extract parts of JSON inputs into shell variables?
+
+A: jq has a way to format text in a shell-safe way  For example, this:
+```
+$ val "$(jq -r '@sh "a=\(.a) b=\(.b)"' sample.json)"
+```
+sets shell variables `$a` and `$b` to the `.a` and `.b` values in the input.
+
 **Q:** How can environment variables be passed to a jq program?  How can a jq program be parameterized?
 
 A: (1) In jq version 1.4, the primary mechanisms for passing in parameters and/or environment variables are the --arg and --argfile command-line options, e.g. at a Mac or Linux prompt:
