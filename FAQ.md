@@ -57,7 +57,7 @@ For an external stream of JSON entities (e.g. in a file or from an invocation of
 jq -s .
 ```
 
-jq 1.5rc1 includes the streaming filter `inputs`, so you can (for example) use the idiom: `reduce inputs as $row (.....)`.
+jq 1.5 includes the streaming filter `inputs`, so you can (for example) use the idiom: `reduce inputs as $row (.....)`.
 
 **Q:** How can environment variables be passed to a jq program?  How can a jq program be parameterized?
 
