@@ -63,9 +63,14 @@ jq 1.5 includes the streaming filter `inputs`, so you can (for example) use the 
 
 A: jq has a way to format text in a shell-safe way  For example, this:
 ```
-$ val "$(jq -r '@sh "a=\(.a) b=\(.b)"' sample.json)"
+$ eval "$(jq -r '@sh "a=\(.a) b=\(.b)"' sample.json)"
 ```
-sets shell variables `$a` and `$b` to the `.a` and `.b` values in the input.
+sets shell variables `$a` and `$b` to the `.a` and `.b` values in the input, assuming these values are atomic (i.e., neither arrays nor objects). To avoid using "eval", consider using a bash array, e.g.:
+```
+$ data=( $(jq -n '"a\tb","c"| @sh' )  )
+$ echo "${data[0]}"
+"'a\tb'"
+```
 
 **Q:** How can environment variables be passed to a jq program?  How can a jq program be parameterized?
 
