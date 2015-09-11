@@ -465,13 +465,15 @@ $ jq -n '{a: 1}'
 
 Thus you may be able to use `jq -n -f FILENAME` to convert nearly-valid JSON to JSON.
 
-There are several command-line tools that can be used to convert not-quite-valid JSON to JSON. Here are brief descriptions of some of them:
+There are several command-line tools that can be used to convert not-quite-valid JSON to JSON. Some of these can be used to remove comments.  Here are brief descriptions of some of these command-line tools:
 
 #### jsonlint 
 
 The `jsonlint` script provided by the python *demjson* package (`pip install demjson`) can be used as a JSON rectifier by invoking it with the -S and -f options.  For example:
 ```
 $ jsonlint -Sf 
+/* This is a comment */
+// Another comment
 {'a': 1}
 ```
 produces:
