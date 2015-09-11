@@ -9,6 +9,7 @@ TOC
 * [Zip column headers with their rows](#zip-column-headers-with-their-rows)
 * [Delete elements from objects recursively](#delete-elements-from-objects-recursively)
 * [Extract Specific Data for While Loop in Shell Script](#extract-specific-data-for-while-loop-in-shell-script)
+* [Extract data and set shell variables](#extract-data-and-set-shell-variables)
 * [Convert a CSV file with Headers to JSON](#convert-a-csv-file-with-headers-to-json)
 * [Processing a large number of lines or JSON entities](#processing-a-large-number-of-lines-or-json-entities)
 * [Processing a huge JSON array of items](#processing-a-huge-json-array-of-items)
@@ -296,7 +297,23 @@ ACME-98765-Table-t_12342-Order-getinfo.json
 ACME-98765-Table-t_12343-Order Item-getinfo.json
 ```
 
-... that can be committed to a git repo, for diffing. 
+... that can be committed to a git repo, for diffing.
+
+#### Extract data and set shell variables
+
+A variation on the preceding entry:
+
+```
+$ eval "$(jq -r '@sh "a=\(.a) b=\(.b)"')"
+```
+
+This works because the `@sh` format type quotes strings to be shell-eval safe.
+
+Another variant:
+
+```
+$ jq -r '@sh "a=\(.a) b=\(.b)"' | while read -r line; do eval "$line"; ...; done
+```
 
 #### Convert a CSV file with Headers to JSON ####
 
