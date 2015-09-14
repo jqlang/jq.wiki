@@ -504,6 +504,23 @@ Documentation on JSON5 and json5 is at http://json5.org/
 ````
 cson, csv, hjson, ini, json5, xls, xlsx, xml, yaml
 ````
+
+Example:
+```
+$ any-json -format=json
+// This line is recognized as a comment even though the input format has been specified as JSON!
+/* Line 1
+   Line 2
+*/
+[1,2]
+```
+Output:
+```
+[
+  1,
+  2
+]
+```
 #### hjson
 The [hjson](http://hjson.org) website describes a tool, also called hjson, for converting from hjson to JSON.  In brief:
 ```
