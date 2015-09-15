@@ -309,12 +309,33 @@ $ eval "$(jq -r '@sh "a=\(.a) b=\(.b)"')"
 
 This works because the `@sh` format type quotes strings to be shell-eval safe.
 
+
 Another variant:
 
 ```
 $ jq -r '@sh "a=\(.a) b=\(.b)"' | while read -r line; do eval "$line"; ...; done
 ```
 
+To share multiple values without using `eval`, consider setting a bash array variable, e.g.
+```
+    vars=( $(jq -n -r '[1,2] | .[] | @sh' ) )
+    for f in "${vars[@]}"; do echo "$f" ; done
+    1
+    2
+```
+
+For Windows, here is a .bat file that illustrates two approaches using jq.  In the first example, the name of the variable is determined in the .bat file; in the second example, the name is determined by the jq program:
+```
+@echo off
+setlocal
+
+for /f "delims=" %%I in ('jq -n -r "\"123\""') do set A=%%I
+echo A is %A%
+
+jq -n -r  "@sh \"set B=123\"" > setvars.bat
+call .\setvars.bat
+echo B is %B%
+```
 #### Convert a CSV file with Headers to JSON ####
 
 There are several "standard" CSV file formats, so in this recipe, we will
