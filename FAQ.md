@@ -159,7 +159,7 @@ yields:
 1
 ```
 
-**Q:** How can I select a specific set of key-value pairs from a JSON object?  How can I use one object as a template for querying another?
+**Q:** How can I select a specific set of key-value pairs from a JSON object?  How can I use one object as a template for querying another? How can I delete keys from an embedded object?
 
 A: (1) If the goal is to create an object with a set of specific keys known ahead of time, consider this example:
 ```
@@ -176,6 +176,16 @@ Example:
 ```
 $ jq -c -n '{"a": 1, "b": null, "c":3} | query( {a,b,d} )'
 {"a":1,"b":null}
+```
+
+To delete keys based on their values, consider this example:
+```
+echo '{"outer": { "a": "delete me", "b": "delete me too", "keep": 1} }' | jq '.outer |= with_entries(select(.value|tostring|test("delete")|not))'
+{
+  "outer": {
+    "keep": 1
+  }
+}
 ```
 (2) If the specific set of keys is not known ahead of time, then `query` as defined immediately above can still be used.  If the keys are known as a list of strings, then `reduce` could be used, e.g. if the target object is $o and the list of keys is $l: 
 ```
