@@ -180,7 +180,8 @@ $ jq -c -n '{"a": 1, "b": null, "c":3} | query( {a,b,d} )'
 
 To delete keys based on their values, consider this example:
 ```
-echo '{"outer": { "a": "delete me", "b": "delete me too", "keep": 1} }' | jq '.outer |= with_entries(select(.value|tostring|test("delete")|not))'
+echo '{"outer": { "a": "delete me", "b": "delete me too", "keep": 1} }' |\
+  jq '.outer |= with_entries(select(.value|tostring|test("delete")|not))'
 {
   "outer": {
     "keep": 1
