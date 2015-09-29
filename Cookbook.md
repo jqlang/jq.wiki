@@ -69,11 +69,15 @@ $ echo "$json" | jq -c '.[] | select(.genre | contains("house"))'
 {"genre":"deep house"}
 {"genre":"progressive house"}
 ```
-If you're dealing with complex objects that may not contain the key you want to set, and you just want to ignore the objects that don't have your key, be sure to protect your key and ```select()``` with ```?``` operators. We can modify the above command to protect against objects that don't have a ```genre``` key like so: 
+If it is possible that some objects might not contain the key you want to check, and you just want to ignore the objects that don't have it, then the above will need to be modified. For example:
 
 ```
 $ json='[{"genre":"deep house"}, {"genre": "progressive house"}, {"volume": "wubwubwub"}]'
-$ echo "$json" | jq -c '.[] | select(.genre? | contains("house"))?'
+$ echo "$json" | jq -c '.[] | select(.genre | . and contains("house"))'
+```
+If your version of jq supports `?` then it could also be used:
+```
+$ echo "$json" | jq -c '.[] | select(.genre | contains("house"))?'
 ```
 
 In jq version 1.4+ (that is, in sufficiently recent versions of jq after 1.4), you can also use regular expressions, e.g. using the "$json" variable defined above:
