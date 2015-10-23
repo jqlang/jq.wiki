@@ -48,6 +48,8 @@ Similarly for Windows 32-bit:
     : ; cd /home/build/ws/jq
     : ; scripts/crosscompile win32 --disable-shared --enable-static --enable-all-static --target=win32-i686 --host=i686-w64-mingw32 --with-oniguruma=/home/build/proto/win32/usr/local
 
+This recipe works for any target for which there are cross-compilation tools.
+
 For OS X: <TBD>  (feel free to contribute this)
 
 Some links for OS X cross-compilation (no endorsement implied):
