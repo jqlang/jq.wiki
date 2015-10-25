@@ -195,18 +195,16 @@ reduce $l[] as $key ({}; . + { ($key): $o[$key] })
  
 **Q:** How can I delete an element from an array by index?
 
-A: To delete an element from an array at index 3, consider this example:
+A: To delete an element from an array at index (offset) 1, consider these examples:
 ```
-echo '[10,11,12,13,14,15,16]' |\
-  jq '.[0:3]  + .[4:length]'
-[
-  10,
-  11,
-  12,
-  14,
-  15,
-  16
-]
+$ jq -cn '[0,10,20] | del(.[1])'
+[0,20]
+
+$ jq -cn '[0,10,20] | .[0:1] + .[2:]'
+[0,20]
+
+$ jq -cn '[0,10,20] | delpaths([[1]])'
+[0,20]
 ```
 
 **Q:** How can I merge two objects?
