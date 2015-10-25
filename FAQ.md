@@ -57,7 +57,12 @@ For an external stream of JSON entities (e.g. in a file or from an invocation of
 jq -s .
 ```
 
-jq 1.5 includes the streaming filter `inputs`, so you can (for example) use the idiom: `reduce inputs as $row (.....)`.
+jq 1.5 includes the streaming filter `inputs`, which would normally be used in conjunction with the -n option, as in this example:
+```
+$ (echo 1; echo 2) | jq -nc 'reduce inputs as $row ([]; . + [$row])'
+[1,2]
+```
+
 
 **Q:** How to extract parts of JSON inputs into shell variables?
 
