@@ -24,7 +24,7 @@ For Windows (64-bit):
     : ; 
     : ; # Build Oniguruma
     : ; cd /home/build/ws/onig-5.9.5
-    : ; ./configure --target=win64-x86_64 --host=x86_64-w64-mingw32 --prefix=/home/build/proto/win64/usr/local/lib
+    : ; ./configure --target=win64-x86_64 --host=x86_64-w64-mingw32 --prefix=/home/build/proto/win64/usr/local
     : ; make -j16 LDFLAGS=-all-static clean all install
     : ; 
     : ; # Build jq
@@ -41,7 +41,7 @@ Similarly for Windows 32-bit:
     : ; 
     : ; # Build Oniguruma
     : ; cd /home/build/ws/onig-5.9.5
-    : ; ./configure --target=win32-i686 --host=i686-w64-mingw32 --prefix=/home/build/proto/win32/usr/local/lib
+    : ; ./configure --target=win32-i686 --host=i686-w64-mingw32 --prefix=/home/build/proto/win32/usr/local
     : ; make -j16 LDFLAGS=-all-static clean all install
     : ; 
     : ; # Build jq
