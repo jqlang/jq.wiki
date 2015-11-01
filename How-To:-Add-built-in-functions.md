@@ -8,15 +8,11 @@ Builtins written in jq are just that, with all the power of jq.  Builtins writte
 
 ## Builtins written in jq
 
-**[Do something like commit fadeb66](https://github.com/stedolan/jq/commit/fadeb66365cb8da2cddf3993ad139736922852ae)**
+Add new jq-coded builtins to (`src/builtin.jq`)[https://github.com/stedolan/jq/blob/master/src/builtin.jq].
 
-Towards the end of `builtin.c`, there's an array of strings called `jq_builtins`, containing entries like:
+That's it. If you've never seen the `def` syntax before, you can check it out in the [jq manual](http://stedolan.github.io/jq/manual).
 
-    "def map(f): [.[] | f];"
-
-Add a new one of those. That's it. If you've never seen the `def` syntax before, you can check it out in the [jq manual](http://stedolan.github.io/jq/manual).
-
-Of course, after you do this you need to write [[docs and tests]], which in practice means adding a paragraph to a YAML file.
+Of course, after you do this you need to write [[docs and tests]], which in practice means adding a paragraph to the (manual source)[https://github.com/stedolan/jq/blob/master/docs/content/3.manual/manual.yml], which is a YAML file.  Examples from the manual are extracted and used for testing when you run `make check`.
 
 ## Builtins written in C
 
@@ -28,7 +24,7 @@ A builtin can be written in C by defining it as a static function in builtin.c, 
 
 `f_keys` is the name of the function, by convention they start with `f_`. The number at the end is the number of arguments including the implicit input argument: `keys` is called from `jq` passing no explicit arguments and operates on the program's input.
 
-The function must be declared to take the appropriate number of arguments of type `jv` and return a `jv`. It should consume all arguments (to know what "consume" means, and to figure out what you can do with a `jv`, read [[C-API:-jv]]).
+The function must be declared to take a `jq_state *` argument, the appropriate number of arguments of type `jv`, and return a `jv`. It should consume all arguments (to know what "consume" means, and to figure out what you can do with a `jv`, read [[C-API:-jv]]).
 
 Builtin functions written in C can't call back to jq like `map` does. If this is what you want to do, you should split your builtin into a small C builtin and a wrapper jq builtin which calls it. For an example of this, look at the implementation of `sort_by`, which is written in jq but calls `_sort_by_impl`.
 
