@@ -1,3 +1,11 @@
+### foo.bar vs. .foo.bar
+
+`foo.bar` means: call `foo` and then get the value at the `"bar"` key of the output(s) of `foo`.
+
+`.foo.bar` means: get the value a the `"foo"` key of `.` and then get the value at the `"bar"` key of that.
+
+One character, big difference.
+
 ### Cartesian Products
 
 jq is geared to produce Cartesian products at the drop of a hat.  For example, the expression `(1,2) | (3,4)` produces four results:
@@ -27,3 +35,5 @@ Ditto.  `.a=empty` and `.a|=empty` behave differently.  `1 | reduce 2 as $stuff 
 ### Multi-arity Functions and Comma/Semi-colon Confusability
 
 `foo(a,b)` is NOT the same as `foo(a;b)`.  If `foo/1` and `foo/2` are defined then you'll silently get the wrong behavior.  For example, `foo(1,2)` is a call to `foo/1` with a single argument consisting of the expression `1,2`, while `foo(1;2)` is a call to `foo/2` with two arguments: the expressions `1`, and `2`.
+
+One character, big difference.
