@@ -448,4 +448,6 @@ A-6. Problems
 
 // END
 
-Source: http://www.geocities.jp/kosako3/oniguruma/doc/RE.txt
+Source: https://raw.githubusercontent.com/kkos/oniguruma/master/doc/RE
+
+(originally at www.geocities.jp/kosako3/oniguruma/doc/RE.txt)
