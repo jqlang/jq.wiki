@@ -459,7 +459,7 @@ Regex support was added soon after the release of jq 1.4.
 
 **Q:** Where is the regex (regular expression) documentation?
 
-A: jq uses the PCRE mode of the Oniguruma regex engine.  A copy of the relevant authoritative documentation is at [[RE.txt]]; the "master" version is at [RE](https://raw.githubusercontent.com/kkos/oniguruma/master/doc/RE).
+A: jq uses the PCRE mode of the Oniguruma regex engine.  A copy of the relevant authoritative documentation is at [[Docs-for-Oniguruma-Regular-Expressions-(RE.txt)]]; the "master" version is at [RE](https://raw.githubusercontent.com/kkos/oniguruma/master/doc/RE).
 
 **Q:** How are named capture variables used?
 
