@@ -295,18 +295,12 @@ Then the value of $x in the jq program would be the string "123".
 
 **Q**: How can I modify some or all of the keys in a JSON entity, no matter how deeply nested?
 
-A: The following filter recursively walks the input JSON entity, changing each encountered key, k, to (k|filter), where "filter" is the specified filter, which may be any jq expression:
+A: If your jq has `walk/1` as a builtin, then it can be used as described below; otherwise, you can simply include its definition (available e.g. from https://github.com/stedolan/jq/blob/master/src/builtin.jq) in your jq script.
+
+The following filter recursively walks the input JSON entity, changing each encountered key, k, to (k|filter), where "filter" is the specified filter, which may be any jq expression. The usual clobbering rules regarding duplicate object keys apply.
 ```
-# Warning: the usual clobbering rules apply.
-def translate_keys( filter ):
-  if type == "object" then . as $in
-     | reduce keys[] as $key
-         ( {};
-       . + { ($key | filter)
-             : $in[$key] | translate_keys( filter) } )
-  elif type == "array" then map( translate_keys( filter ) )
-  else .
-  end;
+def translate_keys(f):
+  walk( if type == "object" then with_entries( .key |= f ) else . end);
 ```
 
 Examples:
