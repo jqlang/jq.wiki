@@ -457,6 +457,11 @@ In jq 1.5, the --slurpfile option has been added to allow one to read the conten
 ### Support for Regular Expressions
 Regex support was added soon after the release of jq 1.4.
 
+**Q:** `test("\d")` does not work! Why can't I use character classes?
+A: The regular expression must be given as a JSON string, which means that backslashes must be escaped, as in this example:
+    $ jq -n '"a1b" | test("\\d")'
+    true
+
 **Q:** Where is the regex (regular expression) documentation?
 
 A: jq uses the PCRE mode of the Oniguruma regex engine.  A copy of the relevant authoritative documentation is at [[Docs-for-Oniguruma-Regular-Expressions-(RE.txt)]]; the "master" version is at [RE](https://raw.githubusercontent.com/kkos/oniguruma/master/doc/RE).
