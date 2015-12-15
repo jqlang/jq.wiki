@@ -279,7 +279,11 @@ A: If your version of jq does not have `ascii_downcase` and `ascii_upcase`, then
 ```
 **Q**:  Can I use jq in the shebang line? Can a jq script be turned into an executable command? 
 
-A: If your operating system supports shebangs (such as #!/bin/sh), then the trick is NOT to specify an argument for the -f option.  For jq 1.4+, a suitable shebang line for a script that read from stdin would be:
+A: Yes, if your operating system supports them.
+
+The trick to using jq in the shebang line is NOT to specify an argument for the -f option.  
+
+For jq>1.4, a suitable shebang line for a script that read from stdin would be:
 
     #!/usr/bin/env jq -Mf
      
@@ -287,7 +291,16 @@ For earlier versions of jq, you may be able to use a shebang line such as:
 
     #!/usr/local/bin/jq -n -M -f
 
-Arguments can be passed in to the script using the --arg NAME VALUE.  For example, if the script was in a file named "shebang" in the current directory, you could type:
+As of December 2015, jq>1.5 also supports creating jq executables using `exec` as illustrated by the following:
+ 
+   #!/bin/sh
+   # this next line is ignored by jq, which otherwise does not continue comments \
+   exec jq -nef "$0" "$@"
+   true
+
+(Notice the trailing `\` at the end of the second line.)
+
+In both cases (that is, with `jq` on the shebang line, or using `exec jq`), arguments can be passed in to the script using the `--arg NAME VALUE` option.  For example, if the script was in a file named "shebang" in the current directory, you could type:
 
     ./shebang --arg x 123
 
