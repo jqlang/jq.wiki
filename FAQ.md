@@ -293,10 +293,11 @@ For earlier versions of jq, you may be able to use a shebang line such as:
 
 As of December 2015, jq>1.5 also supports creating jq executables using `exec` as illustrated by the following:
  
-   #!/bin/sh
-   # this next line is ignored by jq, which otherwise does not continue comments \
-   exec jq -nef "$0" "$@"
-   true
+    #!/bin/sh
+    # this next line is ignored by jq, which otherwise does not continue comments \
+    exec jq -nef "$0" "$@"
+    # jq code follows
+    true
 
 (Notice the trailing `\` at the end of the second line.)
 
