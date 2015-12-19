@@ -372,6 +372,20 @@ This simply produces an array of arrays, each representing one row.  If the firs
 
 CSV files are trickier, firstly because there are several "standards", and secondly because of certain intrinsic potential complexities.  See the previously mentioned [recipe](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json).
 
+**Q:** How can I view all the paths leading to a particular key, together with its value, no matter how deeply nested the corresponding object is?
+
+A: Suppose we are interested in every occurrence of the "country" key in a JSON entity.  The following filter yields a stream of [PATH, VALUE]
+pairs, where PATH shows the path to an object having "country" as a
+key, and VALUE is the corresponding value:
+
+    [paths( .. | select(type=="object" and has("country")) )][-1] as $path
+    | [$path, getpath($path + ["country"])]
+
+Example output:
+
+    [["addresses","address_name","address_spec"],"USA"]
+
+
 
 ### Related Resources
 #### Forums
