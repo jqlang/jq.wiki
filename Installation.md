@@ -42,7 +42,11 @@ then change it to:
 ```
 url "https://web.archive.org/web/20150803013327/http://www.geocities.jp/kosako3/oniguruma/archive/onig-5.9.6.tar.gz"
 ``` 
- 
+
+### With MacPorts
+
+jq version 1.5 has been available from [MacPorts](https://www.macports.org/) since August 21, 2015.  Once MacPorts has been installed, run: `sudo port install jq`
+
 ### Or build from source ###
 The following, which is courtesy of @textarcana, should be regarded as illustrative.  jq can be installed without using `sudo`, and the installation of RVM dependencies can be skipped if there is no need to create the documentation locally.
 
