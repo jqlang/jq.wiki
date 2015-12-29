@@ -163,6 +163,11 @@ yields:
 8
 1
 ```
+**Q:** How can I recursively eliminate null-valued keys?
+
+A: `walk(if type == "object" then with_entries(select(.value)) else . end)`
+
+For example, using the above filter, `{"a": {"b": 1, "c": null}}` would be transformed to `{"a": {"b": 1}}` 
 
 **Q:** How can I select a specific set of key-value pairs from a JSON object?  How can I use one object as a template for querying another? How can I delete keys from an embedded object?
 
@@ -197,6 +202,8 @@ echo '{"outer": { "a": "delete me", "b": "delete me too", "keep": 1} }' |\
 ```
 reduce $l[] as $key ({}; . + { ($key): $o[$key] })
 ```
+
+See also the preceding question regarding the recursive removal of key-value pairs.
  
 **Q:** How can I delete an element from an array by index?
 
