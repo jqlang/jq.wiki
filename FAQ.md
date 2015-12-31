@@ -534,7 +534,7 @@ The manual describes the output of the streaming parser.
 ### Processing not-quite-valid JSON
 **Q:** Does jq support the processing of invalid JSON?  Can jq be instructed to ignore comments?
 
-A: If you want jq to *ignore an error in the input file*, see the Q above (search for the italicized text).
+A: If you want jq to ignore *an error in the input file*, see the Q above (search for the italicized text).
 
 Apart from the possibility of skipping over invalid input, jq generally expects JSON input to be strictly valid, but JSON literals can be specified in a jq program more flexibly.  For example:
 ```
