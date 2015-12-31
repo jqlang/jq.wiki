@@ -392,7 +392,15 @@ Example output:
 
     [["addresses","address_name","address_spec"],"USA"]
 
+**Q:** Is there a way to have jq keep going after it hits an error in the input file?
 
+A: If you have jq 1.5, the answer is: yes, though in general, preprocessing (e.g. using hjson or any-json) would be preferable.  The main idea is to use the try/catch feature, as illustrated here using the `inputs` filter. Note that jq should in general be invoked with the -n option for this to work.
+
+```
+def handle: inputs | [., "length is \(length)"] ;
+def process: try handle catch ("Failed", process) ;
+process
+```
 
 ### Related Resources
 #### Forums
@@ -526,7 +534,9 @@ The manual describes the output of the streaming parser.
 ### Processing not-quite-valid JSON
 **Q:** Does jq support the processing of invalid JSON?  Can jq be instructed to ignore comments?
 
-A: As a rule, jq expects JSON input to be strictly valid, but JSON literals can be specified in a jq program more flexibly.  For example:
+A: If you want jq to *ignore an error in the input file*, see the Q above (search for the italicized text).
+
+Apart from the possibility of skipping over invalid input, jq generally expects JSON input to be strictly valid, but JSON literals can be specified in a jq program more flexibly.  For example:
 ```
 $ jq -n '{a: 1}'
 {
@@ -536,7 +546,7 @@ $ jq -n '{a: 1}'
 
 Thus you may be able to use `jq -n -f FILENAME` to convert nearly-valid JSON to JSON.
 
-There are several command-line tools that can be used to convert not-quite-valid JSON to JSON. Some of these can be used to remove comments.  Here are brief descriptions of some of these command-line tools:
+Here are brief descriptions of some command-line tools that can be used to convert not-quite-valid JSON to JSON. Some of these can be used to remove comments.  
 
 #### jsonlint 
 
