@@ -24,24 +24,11 @@ $ brew install bison
 # Ensure that this bison has priority, e.g. by running:
 # ln -s /usr/local/bin/bison ~/bin/bison
 $ brew install oniguruma
-# If the above step fails, see (*) below.
 $ mkdir github
 $ cd github
 $ git clone https://github.com/stedolan/jq.git
 $ cd jq; autoreconf -i ; ./configure ; make 
 ```
-
-(*) The homebrew recipe for Oniguruma may need to be tweaked.
-(The recipe is probably in /usr/local/Library/Formula/oniguruma.rb.)
-If the "url" line is:
-
-```
-url "http://www.geocities.jp/kosako3/oniguruma/archive/onig-5.9.6.tar.gz"
-```
-then change it to:
-```
-url "https://web.archive.org/web/20150803013327/http://www.geocities.jp/kosako3/oniguruma/archive/onig-5.9.6.tar.gz"
-``` 
 
 ### With MacPorts
 
