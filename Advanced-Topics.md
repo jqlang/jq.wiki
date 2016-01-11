@@ -64,7 +64,7 @@ Mutual recursion is only possible using local functions:
     # This compiles:
     def foo:
       def bar: foo;
-      bar
+      bar;
     foo
 
 ### Tail-call optimization ###
