@@ -341,10 +341,9 @@ call .\setvars.bat
 echo B is %B%
 ```
 #### Convert a CSV file with Headers to JSON ####
+There are several freely available tools for converting CSV files to JSON.  For example, the `npm` package d3-dsv (`npm install -g d3-dsv`) includes a command-line program named csv2json, which expects the first line of the input file to be a header row, and uses these as keys. Such tools may be more convenient than jq for converting CSV files to JSON, not least because there are several "standard" CSV file formats.     
 
-There are several "standard" CSV file formats, so in this recipe, we will
-assume the availability of a suitable tool for performing the basic row-by-row conversion
-to JSON.  One such tool is [any-json](https://www.npmjs.com/package/any-json).
+In this recipe, indeed, we will assume the availability of a suitable tool for performing the basic row-by-row conversion to JSON (that is, without special treatment of headers).  One such tool is [any-json](https://www.npmjs.com/package/any-json).
 
 The following jq program expects as input an array, the first element of
 which is to be interpreted as a row of headers, and the other elements of
