@@ -48,6 +48,10 @@ A: See the main README for jq, and the [[Installation]] wiki page.
 
 ### General Questions
 
+**Q:** Is jq's "sort" stable?
+
+A: As of January 18, 2016 (7835a72), the builtin `sort` filter is stable; prior to that, stability was platform-dependent.
+
 **Q:** How can a stream of JSON entities be collected together in an array?
 
 A: For streams generated within a jq program, one approach is simply to wrap the generator within square brackets, e.g. `[range(0,10)]`.   Another option is to use `reduce`, e.g. `reduce range(0;10) as $i ([]; . + [$i])`.
