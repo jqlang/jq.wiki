@@ -2,7 +2,7 @@
 
 `foo.bar` means: call `foo` and then get the value at the `"bar"` key of the output(s) of `foo`.
 
-`.foo.bar` means: get the value a the `"foo"` key of `.` and then get the value at the `"bar"` key of that.
+`.foo.bar` means: get the value at the `"foo"` key of `.` and then get the value at the `"bar"` key of that.
 
 One character, big difference.
 
