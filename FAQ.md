@@ -398,7 +398,16 @@ Example output:
 
 **Q:** Is there a way to have jq keep going after it hits an error in the input file?
 
-A: If you have jq 1.5, the answer is: yes, though in general, preprocessing (e.g. using hjson or any-json) would be preferable.  The main idea is to use the try/catch feature, as illustrated here using the `inputs` filter. Note that jq should in general be invoked with the -n option for this to work.
+A: If you have jq 1.5, the answer is: yes, though in general, preprocessing (e.g. using hjson or any-json) would be preferable.  
+
+There are two techniques. The first uses the `--seq` option, documented in the manual.  Here is an illustration:
+
+    echo $'1\ntwo\n3' | sed "s/^/$(printf '\36')/" | jq --seq . 2> /dev/null | tr -d '\36'
+    1
+    3
+
+
+The second technique uses the try/catch feature of jq, as illustrated here using the `inputs` filter. Note that **jq should in general be invoked with the -n option for this to work**.
 
 ```
 def handle: inputs | [., "length is \(length)"] ;
