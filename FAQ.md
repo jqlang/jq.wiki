@@ -67,10 +67,25 @@ $ (echo 1; echo 2) | jq -nc 'reduce inputs as $row ([]; . + [$row])'
 [1,2]
 ```
 
+**Q:** What is the equivalent of XPath's // expression?  How can I find the value of a given key, no matter how deeply nested the object is? How can I find the path to a slot?
 
-**Q:** How to extract parts of JSON inputs into shell variables?
+A: XPath's `//` expresssion allows one to select nodes in an XML document, no matter where they are.
+For example, //book selects all "book" elements.
 
-A: jq has a way to format text in a shell-safe way  For example, this:
+The corresponding expression in jq is `..`, which yields a stream; it is typically used with the "?" operator and the empty filter as in this example:
+
+    $ jq -nc '[{},{"book":10}] | .. | .book? // empty'
+    10
+
+Similarly, the jq expression for finding all the paths to "book" nodes is `path(..|book?//empty)`; for example:
+
+   $ jq -nc '[{},{"book":1}] | path(..| .book?//empty)'
+   [1,"book"]
+
+
+**Q:** How to extract parts of JSON into shell variables?
+
+A: jq has a way to format text in a shell-safe way.  For example, this:
 ```
 $ eval "$(jq -r '@sh "a=\(.a) b=\(.b)"' sample.json)"
 ```
