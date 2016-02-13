@@ -79,8 +79,8 @@ The corresponding expression in jq is `..`, which yields a stream; it is typical
 
 Similarly, the jq expression for finding all the paths to "book" nodes is `path(..|book?//empty)`; for example:
 
-   $ jq -nc '[{},{"book":1}] | path(..| .book?//empty)'
-   [1,"book"]
+    $ jq -nc '[{},{"book":1}] | path(..| .book?//empty)'
+    [1,"book"]
 
 
 **Q:** How to extract parts of JSON into shell variables?
