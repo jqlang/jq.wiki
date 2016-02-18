@@ -447,6 +447,7 @@ A:
 A: 
 * https://jqplay.org - an online "playground" for interacting with a jq interpreter
 * https://github.com/bmatsuo/jqsh - "an interactive wrapper"
+* https://github.com/ljos/jq-mode - emacs major mode that also provides interactive editing of JSON files.
 
 **Q**: How can I use jq for YAML instead of JSON?
 
