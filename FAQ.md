@@ -268,7 +268,12 @@ def matrix(m;n): . as $init
 
 A: `if TEST then VALUE else empty end`
 
-The "else" clause cannot be omitted.
+Or you could just write `select(TEST) | VALUE`.
+
+The "else" clause cannot be omitted, but you can write your own "if-then-else" filter.  A particularly complement to `select` is `when/2` defined as follows:
+
+    def when(COND; ACTION): if COND?//null then ACTION else . end;
+
 
 **Q:** How does one append an element to an array?
 
