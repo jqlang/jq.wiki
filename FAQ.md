@@ -437,6 +437,15 @@ process
 ```
 
 ### Related Resources
+#### Language Bindings
+**Q:** What bindings are available for Python?
+
+A:
+
+    pip install jq # For details, see https://pypi.python.org/pypi/jq
+
+    pip install pyjq # For details, see https://pypi.python.org/pypi/pyjq
+
 #### Forums
 
 **Q**: Where can I get additional help?
