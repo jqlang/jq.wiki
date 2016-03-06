@@ -449,7 +449,12 @@ A:
 **Q**: What language bindings are available for Ruby?
 
 A:
+
     gem install ruby-jq # For details, see https://github.com/winebarrel/ruby-jq
+
+**Q**: What language bindings are available for PHP?
+
+A: A jq extension for PHP is available from https://github.com/kjdev/php-ext-jq
 
 #### Forums
 
