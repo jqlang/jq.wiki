@@ -446,6 +446,11 @@ A:
 
     pip install pyjq # For details, see https://pypi.python.org/pypi/pyjq
 
+**Q**: What language bindings are available for Ruby?
+
+A:
+    gem install ruby-jq # For details, see https://github.com/winebarrel/ruby-jq
+
 #### Forums
 
 **Q**: Where can I get additional help?
