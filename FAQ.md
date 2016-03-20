@@ -70,7 +70,7 @@ $ (echo 1; echo 2) | jq -nc 'reduce inputs as $row ([]; . + [$row])'
 
 **Q:** What is the equivalent of XPath's // expression?  How can I find the value of a given key, no matter how deeply nested the object is? How can I find the path to a slot?
 
-A: XPath's `//` expresssion allows one to select nodes in an XML document, no matter where they are.
+A: XPath's `//` expression allows one to select nodes in an XML document, no matter where they are.
 For example, //book selects all "book" elements.
 
 The corresponding expression in jq is `..`, which yields a stream; it is typically used with the "?" operator and the empty filter as in this example:
