@@ -83,9 +83,11 @@ $ echo "$json" | jq -c '.[] | select(.genre | contains("house"))?'
 In jq version 1.4+ (that is, in sufficiently recent versions of jq after 1.4), you can also use regular expressions, e.g. using the "$json" variable defined above:
 
 ```sh
-$ echo "$json" | jq -c 'map( select(.genre | test("HOUSE", "i")))'
+$ echo "$json" | jq -c 'map( select(.genre | test("HOUSE"; "i")))'
 [{"genre":"progressive house"},{"genre":"progressive house"}]
 ```
+
+Note: use a semi-colon (";") to separate the arguments of `test`.
 
 #### Find the most recent object in an S3 bucket ####
 
