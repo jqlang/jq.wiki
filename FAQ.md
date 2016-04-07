@@ -61,7 +61,14 @@ A: Here is an example showing how embedded spaces in the values can be handled i
       "2"
     ]
 
-This approach is applicable so long as none of the values contains a NUL character.  The subexpression `[0:-2]` removes the trailing "\0". 
+This approach is applicable so long as none of the values contains "\0".  The subexpression `[0:-2]` removes the trailing "\0".  To use NUL as the separator, consider:
+
+    $ jq -n '$words' --argjson words "$(printf '%s\0' 1 'a b' 2 | jq -Rc 'split("\u0000")')"
+    [
+      "here",
+      "are",
+      "some tokens"
+    ]
 
 **Q:** Is jq's "sort" stable?
 
