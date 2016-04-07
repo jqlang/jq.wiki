@@ -49,6 +49,20 @@ A: See the main README for jq, and the [[Installation]] wiki page.
 
 ### General Questions
 
+**Q:** How can a variable number of arguments be passed to jq?  How can a bash array of values be passed in to jq as a single argument?
+
+A: Here is an example showing how embedded spaces in the values can be handled:
+
+    x=(1 "a b" 2)
+    jq -nR  --arg words "$(printf '%s\\0' "${x[@]}")" '$words[0:-2] | split("\\0")'
+    [
+      "1",
+      "a b",
+      "2"
+    ]
+
+This solution is applicable so long as none of the values contains a NUL character.  The subexpression `[0:-2]` removes the trailing "\0". 
+
 **Q:** Is jq's "sort" stable?
 
 A: As of January 18, 2016 (7835a72), the builtin `sort` filter is stable; prior to that, stability was platform-dependent.
