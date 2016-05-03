@@ -175,6 +175,14 @@ Then we put it all together: wrapping it on a filter is left as an exercise for 
 
 #### Delete elements from objects recursively ####
 
+A straightforward and general way to delete key/value pairs from all objects, no matter where they occur, is to use `walk/1`. (If your jq does not have `walk/1`, then you can copy its definition from https://github.com/stedolan/jq/blob/master/src/builtin.jq)
+
+For example, to delete all "foo" keys, you could use the filter: 
+
+```walk(if type == "object" then del(.foo) else . end)```
+
+It may also be possible to use the `recurse` builtin, as shown in the following example.
+
 Let's take the [`recurse` example](http://stedolan.github.io/jq/manual/#recurse) from the manual, and add a bunch of useless `{"foo": "bar"}` to it:
 
 ```json
@@ -191,7 +199,7 @@ Let's take the [`recurse` example](http://stedolan.github.io/jq/manual/#recurse)
 
 Is there a way to get that information, but preserve the structure?
 
-With the JSON above, this would be the output:
+That is, with the JSON above as input, the desired output would be:
 
 ```json
 {"name": "/", "children": [
