@@ -609,7 +609,7 @@ The manual describes the output of the streaming parser.
 ### Processing not-quite-valid JSON
 **Q:** Can jq process objects with duplicate keys?  Can jq help convert objects with duplicate keys to an alternative format so that no information is lost?
 
-A: The JSON syntax formally allows objects with duplicate keys, and jq can accordingly read them, but the regular jq parser effectively ignores all but the last occurrence of each key.  
+A: The JSON syntax formally allows objects with duplicate keys, and jq can accordingly read them, but the regular jq parser effectively ignores all but the last occurrence of each key within any given object.  
 
 jq's streaming parser, however, can be used to convert a JSON object with duplicate keys to an alternative format so that none of the values are lost.  This is illustrated at https://stackoverflow.com/questions/36956590/json-fields-have-the-same-name
 
