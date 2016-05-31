@@ -49,6 +49,35 @@ A: See the main README for jq, and the [[Installation]] wiki page.
 
 ### General Questions
 
+**Q:** How can "in-place" editing of a JSON file be accomplished? What is jq's equivalent of `sed -i`?
+
+A: Currently, jq does not have an option to edit a file "in-place" in the manner of the -i option of sed or ruby. There are several alternatives,
+but using output redirection (">") to overwrite the input file is not recommended, even if seems to work.
+
+Here are some reasonable approaches:
+
+(1) Use an explicit temporary file.
+
+For example:
+
+    jq ... input.json > tmp.json && mv tmp.json input.json
+
+A more elaborate variation might use `mktemp` and might check
+whether the temporary file is empty or identical to the source file.
+
+(2) Use a standard *ix utility such as `ex`.
+
+For example:
+
+     jq ... input.json | ex -sc 'wq!input.json' /dev/stdin
+
+(3) Use a non-standard utility
+
+For example:
+
+*  http://linux.die.net/man/1/sponge
+*  https://github.com/nicowilliams/inplace
+
 **Q:** How can a variable number of arguments be passed to jq?  How can a bash array of values be passed in to jq as a single argument?
 
 A: Here is an example showing how embedded spaces in the values can be handled in the context of a bash shell:
