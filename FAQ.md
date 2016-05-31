@@ -52,7 +52,7 @@ A: See the main README for jq, and the [[Installation]] wiki page.
 **Q:** How can "in-place" editing of a JSON file be accomplished? What is jq's equivalent of `sed -i`?
 
 A: Currently, jq does not have an option to edit a file "in-place" in the manner of the -i option of sed or ruby. There are several alternatives,
-but using output redirection (">") to overwrite the input file is not recommended, even if seems to work.
+but using output redirection (">") to overwrite the input file is not recommended, even if it seems to work.
 
 Here are some reasonable approaches:
 
@@ -71,7 +71,7 @@ For example:
 
      jq ... input.json | ex -sc 'wq!input.json' /dev/stdin
 
-(3) Use a non-standard utility
+(3) Use a non-standard utility.
 
 For example:
 
