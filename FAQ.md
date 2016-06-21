@@ -389,7 +389,7 @@ In both cases (that is, with `jq` on the shebang line, or using `exec jq`), argu
 
 Then the value of $x in the jq program would be the string "123".
 
-**Q**: How can I modify some or all of the keys in a JSON entity, no matter how deeply nested?
+**Q**: How can I modify some or all of the keys in a JSON entity, no matter how deeply nested? How can I rename keys programmatically?
 
 A: If your jq has `walk/1` as a builtin, then it can be used as described below; otherwise, you can simply include its definition (available e.g. from https://github.com/stedolan/jq/blob/master/src/builtin.jq) in your jq script.
 
