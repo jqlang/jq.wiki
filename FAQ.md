@@ -275,6 +275,15 @@ reduce $l[] as $key ({}; . + { ($key): $o[$key] })
 
 See also the preceding question regarding the recursive removal of key-value pairs.
  
+**Q:** How can I rename the keys of an object programmatically?
+
+A: One way to rename the keys of an object is to use `with_entries`, e.g.
+```
+with_entries( if .key | contains("-") then .key |= sub("-";".") else . end)'
+```
+
+To rename keys recursively, see the Q defining `translate_keys(f)` below.
+
 **Q:** How can I delete an element from an array by index?
 
 A: To delete an element from an array at index (offset) 1, consider these examples:
