@@ -235,7 +235,7 @@ yields:
 ```
 **Q:** How can I recursively eliminate null-valued keys?
 
-A: `walk(if type == "object" then with_entries(select(.value)) else . end)`
+A: `walk(if type == "object" then with_entries(select(.value != null)) else . end)`
 
 For example, using the above filter, `{"a": {"b": 1, "c": null}}` would be transformed to `{"a": {"b": 1}}` 
 
