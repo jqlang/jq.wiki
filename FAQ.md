@@ -239,6 +239,8 @@ A: `walk(if type == "object" then with_entries(select(.value != null)) else . en
 
 For example, using the above filter, `{"a": {"b": 1, "c": null}}` would be transformed to `{"a": {"b": 1}}` 
 
+Note that `walk` was only introduced as a builtin after jq 1.5 was released.  If your jq does not include `walk`, see below.
+
 **Q:** How can I select a specific set of key-value pairs from a JSON object?  How can I use one object as a template for querying another? How can I delete keys from an embedded object?
 
 A: (1) If the goal is to create an object with a set of specific keys known ahead of time, consider this example:
