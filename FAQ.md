@@ -3,6 +3,7 @@
 * [FAQ and Wiki Authors](#faq-and-wiki-authors)
 * [Installation](#installation)
 * [General Questions](#general-questions)
+* [paths/1](#paths-1)
 * [Related Resources](#related-resources)
 * [Windows](#windows)
 * [Notable Differences between Versions](#notable-differences-between-versions)
@@ -496,6 +497,24 @@ def handle: inputs | [., "length is \(length)"] ;
 def process: try handle catch ("Failed", process) ;
 process
 ```
+
+### paths/1
+
+As of July 14 2016, the builtin version of paths/1 does not generate paths to `null`.
+The following definition may be used instead:
+
+```
+def paths:
+  def conditional_recurse(f):  def r: ., (select(.!=null) | f | r); r;
+  path(conditional_recurse(.[]?)) | select(length > 0);
+```
+
+This definition is written so that anyone who wants to define conditional_recurse/1 as a top-level filter can easily do so. For reference:
+
+* the builtin recurse(f) is defined in terms of: def r: (f | select | r);
+* conditional_recurse(f) is defined in terms of: def r: (select | f | r);
+
+See also https://github.com/stedolan/jq/issues/1163
 
 ### Related Resources
 #### Language Bindings
