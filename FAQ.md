@@ -3,7 +3,7 @@
 * [FAQ and Wiki Authors](#faq-and-wiki-authors)
 * [Installation](#installation)
 * [General Questions](#general-questions)
-* [paths/1](#paths-1)
+* [paths/1](#paths1)
 * [Related Resources](#related-resources)
 * [Windows](#windows)
 * [Notable Differences between Versions](#notable-differences-between-versions)
