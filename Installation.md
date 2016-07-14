@@ -86,7 +86,7 @@ choco install jq
 On one machine, the above command installed jq at /cygdrive/c/ProgramData/chocolatey/bin/jq
 
 ## With Docker
-### Directly install the release binary in Dockerfile:
+### Directly install the release binary with Dockerfile:
 
 ```
 ENV JQ_VERSION='1.5'
