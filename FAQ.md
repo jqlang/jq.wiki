@@ -656,14 +656,31 @@ A: https://github.com/kkos/oniguruma
 
 **Q:** How to handle huge JSON texts?
 
-A: jq 1.5 includes a streaming parser that can be used to avoid having to read JSON texts completely before processing them.  A search for a needle in a stack, for example, does not first have to create an in-memory representation of the entire JSON text, and can therefore go faster.  Here is an example of how to convert a top-level array into a stream of its elements:
+A: jq 1.5 includes a streaming parser that can be used to avoid having to read JSON texts completely before processing them.  A search for a needle in a stack, for example, does not first have to create an in-memory representation of the entire JSON text, and can therefore go faster.  
+
+Here is an example of how to convert a top-level array of JSON objects into a stream of its elements:
 ```
 $ jq -n '[{foo:"bar"},{foo:"baz"}]' | jq -cn --stream 'fromstream(1|truncate_stream(inputs))'
 {"foo":"bar"}
 {"foo":"baz"}
 $ 
 ```
-The manual describes the output of the streaming parser.
+Notice the use of the "-n" option.  
+
+More generally: 
+```
+$ jq -n '[{foo:"bar"},99,null,{foo:"baz"}]' | jq -cn --stream 'fromstream(0|truncate_stream(inputs))'
+{"foo":"bar"}
+99
+null
+{"foo":"baz"}
+null
+$ 
+```
+
+Notice the final `null` when "0" is used as the input to `truncate_stream/1`.
+
+See the jq manual for further details.
 
 ### Processing not-quite-valid JSON
 **Q:** Can jq process objects with duplicate keys?  Can jq help convert objects with duplicate keys to an alternative format so that no information is lost?
