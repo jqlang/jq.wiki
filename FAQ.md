@@ -514,7 +514,7 @@ This definition is written so that anyone who wants to define conditional_recurs
 * the builtin recurse(f) is defined in terms of: def r: (f | select | r);
 * conditional_recurse(f) is defined in terms of: def r: (select | f | r);
 
-See also https://github.com/stedolan/jq/issues/1163
+See also [#1163](../../issues/1163)
 
 ### Related Resources
 #### Language Bindings
