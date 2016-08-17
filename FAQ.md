@@ -517,6 +517,12 @@ This definition is written so that anyone who wants to define conditional_recurs
 See also [#1163](../../issues/1163)
 
 ### Related Resources
+
+#### Editor Bindings
+**Q:** What bindings are available for vim?
+
+A: https://github.com/vito-c/jq.vim
+
 #### Language Bindings
 **Q:** What bindings are available for Python?
 
