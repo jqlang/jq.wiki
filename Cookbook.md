@@ -13,6 +13,7 @@ TOC
 * [Convert a CSV file with Headers to JSON](#convert-a-csv-file-with-headers-to-json)
 * [Processing a large number of lines or JSON entities](#processing-a-large-number-of-lines-or-json-entities)
 * [Processing a huge JSON array of items](#processing-a-huge-json-array-of-items)
+* [List keys used in any object in a list](#List keys used in any object in a list)
 
 #### Find the maximal elements of an array ####
 ```
@@ -483,3 +484,9 @@ Output:
 {"b":{"c":3}}
 ```
 For further information about the streaming parser, see the jq Manual and the [FAQ](https:/stedolan/jq/wiki/FAQ#streaming-json-parser).
+
+#### List keys used in any object in a list ####
+```
+jq -C 'reduce .[] as $item ({}; . * $item)|keys'
+```
+This uses multiplication to merge a monster object, and then just ask what it's keys are
