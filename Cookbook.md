@@ -15,7 +15,7 @@ TOC
 * [Processing a huge JSON array of items](#processing-a-huge-json-array-of-items)
 * [List keys used in any object in a list](#list-keys-used-in-any-object-in-a-list)
 
-#### Find the maximal elements of an array ####
+### Find the maximal elements of an array ###
 ```
 # Given an array of values as input, generate a stream of values of the 
 # maximal elements as determined by f.
@@ -60,7 +60,7 @@ do
 done | jq 'if type == "array" then .[] | .id elif type == "object" then .id else empty end'
 ```
 
-#### Filter objects based on the contents of a key ####
+### Filter objects based on the contents of a key ###
 
 E.g., I only want objects whose `genre` key contains `"house"`.
 
@@ -90,13 +90,13 @@ $ echo "$json" | jq -c 'map( select(.genre | test("HOUSE"; "i")))'
 
 Note: use a semi-colon (";") to separate the arguments of `test`.
 
-#### Find the most recent object in an S3 bucket ####
+### Find the most recent object in an S3 bucket ###
 
 ```sh
 $ json=`aws s3api list-objects --bucket my-bucket-name`
 $ echo "$json" | jq '.Contents | max_by(.LastModified) | {Key}' 
 ```
-#### Add an element to an object array  ####
+### Add an element to an object array  ###
 
 Given an array of objects, I want to add another key to all elements in each of those objects based on existing keys:
 
@@ -115,7 +115,7 @@ Note that this could also be done in the following manner:
 jq 'map(.color = if (.a/.b) == 1 then "red" else "green" end)'
 ```
 
-#### Zip column headers with their rows ####
+### Zip column headers with their rows ###
 Given the following JSON:
 ```
 {
@@ -174,7 +174,7 @@ Then we put it all together: wrapping it on a filter is left as an exercise for 
 ```
 (This recipe is from [#623](https://github.com/stedolan/jq/issues/623).)
 
-#### Delete elements from objects recursively ####
+### Delete elements from objects recursively ###
 
 A straightforward and general way to delete key/value pairs from all objects, no matter where they occur, is to use `walk/1`. (If your jq does not have `walk/1`, then you can copy its definition from https://github.com/stedolan/jq/blob/master/src/builtin.jq)
 
@@ -224,7 +224,7 @@ If, instead of blacklisting `foo`, you'd rather whitelist `name` and `children`,
 
 (This recipe is from [#263](https://github.com/stedolan/jq/issues/263).)
 
-#### Extract Specific Data for While Loop in Shell Script  ####
+### Extract Specific Data for While Loop in Shell Script  ###
 
 Thanks to @pkoppstein and @wtlangford in Issue [#663](https://github.com/stedolan/jq/issues/663), I (@RickCogley) was able to finalize a shell script to pull descriptive metadata from a database of ours, which has a REST interface. 
 
@@ -314,7 +314,7 @@ ACME-98765-Table-t_12343-Order Item-getinfo.json
 
 ... that can be committed to a git repo, for diffing.
 
-#### Extract data and set shell variables
+### Extract data and set shell variables ###
 
 A variation on the preceding entry:
 
@@ -351,7 +351,7 @@ jq -n -r  "@sh \"set B=123\"" > setvars.bat
 call .\setvars.bat
 echo B is %B%
 ```
-#### Convert a CSV file with Headers to JSON ####
+### Convert a CSV file with Headers to JSON ###
 There are several freely available tools for converting CSV files to JSON.  For example, the `npm` package d3-dsv (`npm install -g d3-dsv`) includes a command-line program named csv2json, which expects the first line of the input file to be a header row, and uses these as keys. Such tools may be more convenient than jq for converting CSV files to JSON, not least because there are several "standard" CSV file formats.     
 
 For trivially simple CSV files, however, the jq invocation `jq -R
@@ -396,7 +396,7 @@ Usage example:
 $ any-json input.csv | jq -f csv2json-helper.jq
 ```
 
-#### Processing a large number of lines or JSON entities ####
+### Processing a large number of lines or JSON entities ####
 
 Using jq 1.4 to process a file consisting of a large number of JSON entities or lines of raw text can be very challenging if any kind of reduction step is necessary, as the --slurp option requires the input to be stored in memory.  One way to circumvent the limitations of jq 1.4 in this respect would be to break up the input file into smaller pieces, process them separately (perhaps in parallel), and then combine the results.  Examples and utilities for parallel processing using jq can be found in [jq-hopkok's parallelism folder](https://github.com/joelpurra/jq-hopkok/tree/master/src/parallelism).  
 
@@ -466,7 +466,7 @@ foreach (inputs, null) as $line
    if $line == null then . else $line.n // empty end)
 ```
 
-#### Processing a huge JSON array of items ####
+###Processing a huge JSON array of items ###
 
 In jq 1.5 there is a `--stream` option that enables a streaming JSON parser.  Streaming can process huge JSON texts incrementally without having to wait until the whole input is parsed. 
 
@@ -485,7 +485,7 @@ Output:
 ```
 For further information about the streaming parser, see the jq Manual and the [FAQ](https:/stedolan/jq/wiki/FAQ#streaming-json-parser).
 
-#### List keys used in any object in a list ####
+### List keys used in any object in a list ###
 
 If you have an array of JSON objects and want to obtain a listing of the top-level keys in these objects, consider:
 
