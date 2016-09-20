@@ -486,7 +486,17 @@ Output:
 For further information about the streaming parser, see the jq Manual and the [FAQ](https:/stedolan/jq/wiki/FAQ#streaming-json-parser).
 
 #### List keys used in any object in a list ####
+
+If you have an array of JSON objects and want to obtain a listing of the top-level keys in these objects, consider:
+
 ```
-jq -C 'reduce .[] as $item ({}; . * $item)|keys'
+add | keys
 ```
-This uses multiplication to merge a monster object, and then just ask what it's keys are
+
+If you want to obtain a listing of all the keys in all the objects, no matter how deeply nested, you can use this filter:
+```
+[.. | objects | keys[]] | unique
+```
+For example, given the array: `[{"a": {"b":1}}, {"a": {"c":2}}]`
+
+the previous filter will produce: `["a", "b", "c"]`
