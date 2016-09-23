@@ -33,7 +33,8 @@ Example:
 [ {"a":1, "id":1},  {"a":2, "id":2}, {"a":2, "id":3}, {"a":1, "id":4} ] | maximal_by(.a)
 ```
 emits the objects with "id" equal to 2 and 3.
-#### Emit the ids of JSON objects in a Riak database ####
+
+### Emit the ids of JSON objects in a Riak database ###
 
 The following script illustrates how `curl` and `jq` can work nicely together, especially
 if the entities stored at each Riak key are JSON entities.
@@ -396,7 +397,7 @@ Usage example:
 $ any-json input.csv | jq -f csv2json-helper.jq
 ```
 
-### Processing a large number of lines or JSON entities ####
+### Processing a large number of lines or JSON entities ###
 
 Using jq 1.4 to process a file consisting of a large number of JSON entities or lines of raw text can be very challenging if any kind of reduction step is necessary, as the --slurp option requires the input to be stored in memory.  One way to circumvent the limitations of jq 1.4 in this respect would be to break up the input file into smaller pieces, process them separately (perhaps in parallel), and then combine the results.  Examples and utilities for parallel processing using jq can be found in [jq-hopkok's parallelism folder](https://github.com/joelpurra/jq-hopkok/tree/master/src/parallelism).  
 
