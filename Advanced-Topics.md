@@ -121,7 +121,7 @@ Primitive generator expressions:
 Some noteworthy points about jq generators:
 * Generators generate all their values to completion.  Generally speaking, generators can only be interrupted by throwing an error with `error` or by `break`ing out.  But see below.
 * Function arguments, being closures, are like promises.  An expression like `f(g)` does not first cause the outputs of `g` to be produced; instead, `f` is called with a closure whose body is `g`, and when `f` refers to its argument, it calls `g` (since that is what the argument expression does) to produce one or more outputs.
-* It's very easy to get cartesian product behavior if one isn't careful.
+* It's very easy to get unintended cartesian product behavior if one isn't careful.
 
 Consider:
 
