@@ -435,7 +435,13 @@ A: If the path to the inner entity is known, one can use '|=' as illustrated her
 | .array |= sort
 ```
 
-If one wanted to sort all arrays in a JSON entity, no matter where they occur, then a recursive procedure such as the following could be used:
+To sort all arrays in a JSON entity, no matter where they occur, one option is to use `walk/1`:
+```
+walk( if type == "array" then sort else . end )
+```
+(If your jq does not have `walk/1` as a builtin, see elsewhere on this page for a link to its definition in jq.)
+
+Alternatively, you could use a recursive procedure such as the following:
 ```
 # Apply f to arrays no matter where they occur
 def recursively(f):
