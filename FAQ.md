@@ -582,7 +582,7 @@ A:
 * https://github.com/ljos/jq-mode - an emacs major mode for editing jq code.
 * https://github.com/jq-shell/jqsh - "jqsh is a shell with a scripting language based on jq and sh."
 * [`jqnpm`](https://github.com/joelpurra/jqnpm), a proof-of-concept package manager for jq; see also [packages implemented for jqnpm](https://github.com/joelpurra/jqnpm/wiki).
-* [jqt](https://fadado.github.io/jqt/index.html) is a template engine based on jq and pandoc.
+* [jqt](https://fadado.github.io/jqt/) is a template engine based on jq and pandoc.
 
 ### Windows
 
