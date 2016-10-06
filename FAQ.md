@@ -570,6 +570,12 @@ A:
 A:
 Use [y2j](https://github.com/wildducktheories/y2j). It provides a wrapper called `yq` that uses Python to convert YAML to JSON, runs a jq filter on the JSON, and converts the result JSON back to YAML.
 
+**Q**: How can I use jq for CSV instead of JSON?
+
+A:
+Use the [tools](https://fadado.github.io/jqt/data.html#querying-data-files) for querying data files in the [jqt](https://fadado.github.io/jqt/) repository. The `cq` wrapper apply jq to CSV input files and the
+wrapper `yq`  apply jq to YAML input files.
+
 **Q**: What other jq-related projects are there?
 
 A:
