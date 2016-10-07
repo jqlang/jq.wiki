@@ -461,7 +461,7 @@ yields:
 {"a":[2,3,[10,20,30]],"b":[1,2,3]}
 ```
 
-**Q**: Can jq process CSV or TSV files?
+**Q**: Can jq process CSV or TSV files? What about YAML?
 
 A: Tab-separated files can be read naively using the following incantation:
 ```
@@ -470,7 +470,12 @@ $ jq -R -s 'split("\n") | map( split("\t") )'
 This simply produces an array of arrays, each representing one row.  If the first row contains headers, and if it is desired to produce an array of objects with the headers as keys, then see the
 [Cookbook](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json)
 
-CSV files are trickier, firstly because there are several "standards", and secondly because of certain intrinsic potential complexities.  See the previously mentioned [recipe](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json).
+CSV files are trickier, firstly because there are several "standards", and secondly because of certain intrinsic potential complexities.  
+
+Consider using [tools](https://fadado.github.io/jqt/data.html#querying-data-files) for querying data files in the [jqt](https://fadado.github.io/jqt/) repository. The `cq` wrapper applies jq to CSV input files and the
+wrapper `yq` applies jq to YAML input files.
+
+See also the previously mentioned [recipe](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json).
 
 **Q:** How can I view all the paths leading to a particular key, together with its value, no matter how deeply nested the corresponding object is?
 
@@ -569,12 +574,6 @@ A:
 
 A:
 Use [y2j](https://github.com/wildducktheories/y2j). It provides a wrapper called `yq` that uses Python to convert YAML to JSON, runs a jq filter on the JSON, and converts the result JSON back to YAML.
-
-**Q**: How can I use jq for CSV instead of JSON?
-
-A:
-Use the [tools](https://fadado.github.io/jqt/data.html#querying-data-files) for querying data files in the [jqt](https://fadado.github.io/jqt/) repository. The `cq` wrapper applies jq to CSV input files and the
-wrapper `yq`  applies jq to YAML input files.
 
 **Q**: What other jq-related projects are there?
 
