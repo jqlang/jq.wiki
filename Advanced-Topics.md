@@ -1,9 +1,10 @@
 * [Scope of Symbols](#scope-of-symbols)
 * [Closures](#closures)
 * [Local functions](#local-functions)
-* [Generators](/stedolan/jq/wiki/Advanced-Topics#generators)
+* [Generators](#generators)
 * [Streams](#streams)
-* [Recursion and Tail Recursion Optimization](/stedolan/jq/wiki/Advanced-Topics#recursion-and-tail-recursion-optimization)
+* ["Regular" functions](#regular-functions)
+* [Recursion and Tail Recursion Optimization](#recursion-and-tail-recursion-optimization)
 
 ### Scope of symbols ###
 
@@ -178,7 +179,7 @@ The "," operator can be thought of as concatenating streams.  For example, the e
 
 produces the same array as [ range(0;20) ].
 
-##### "Regular" functions #####
+#### "Regular" functions ####
 
 Consider a function, say f/1 (a function with arity 1).  If `(null | f(S))` emits the same stream as `S | f(.)`, then we say that "f is regular as to its first argument".
 
