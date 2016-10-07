@@ -3,7 +3,6 @@
 * [Local functions](#local-functions)
 * [Generators](#generators)
 * [Streams](#streams)
-* ["Regular" functions](#regular-functions)
 * [Recursion and Tail Recursion Optimization](#recursion-and-tail-recursion-optimization)
 
 ### Scope of symbols ###
@@ -171,7 +170,7 @@ If the input to a jq filter is a stream of entities, then each is presented to t
 
 jq also has a streaming JSON parser that outputs a stream of path/value pairs that can be used to reconstruct a value that would have been produced by the normal JSON parser.  The streaming parser is not what this section is referring to.
 
-##### The "," operator #####
+#### The "," operator ####
 
 The "," operator can be thought of as concatenating streams.  For example, the expression
 
@@ -195,13 +194,13 @@ In jq1.5rc1 a "regular" function can be defined with convenient new syntax:
 * Short-circuit semantics: `and` is regular in the first input but irregular in the second.
 * If S is a stream with n items, then `S | (false and .)` is a stream of n values, but (null | (false and S)) simply yields false.
 
-##### Conversion between streams and arrays #####
+#### Conversion between streams and arrays ####
 
 The `[ ... ]` operator can be used to collect the expression's stream of outputs into an array.  For example, `[0,1]` is an expression collecting the stream of the two specified values (`0` and `1`) into an array (internally such a constant expression is constant-folded), while `[range(.;.*2)]` collects the integers from `.` up to but excluding twice that.
 
 Arrays can be converted into streams using the postfix `[]` operator, or `| .[]`, e.g. `[1,2][]` outputs a sequence of values: first `1`, then `2`.
 
-##### "Cartesian product" behavior of some expressions #####
+#### "Cartesian product" behavior of some expressions ####
 
 Some expressions have a kind of "Cartesian product" behavior.  For example, `range(0,1;3,4)` is the same as `range(0;3), range(0;4), range(1;3), range(1;4)`.  Such behavior can be surprising, so beware.  The visual similarity of `,` and `;` can cause confusion, especially when a function is defined with several arities.  For example, `range` comes in 1-, 2-, and 3-arity formulations, and therefore `range(0,10)` and `range(0;10)` look similar, but do very different things.
 
