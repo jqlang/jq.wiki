@@ -473,7 +473,7 @@ This simply produces an array of arrays, each representing one row.  If the firs
 CSV files are trickier, firstly because there are several "standards", and secondly because of certain intrinsic potential complexities.  
 
 Consider using [tools](https://fadado.github.io/jqt/data.html#querying-data-files) for querying data files in the [jqt](https://fadado.github.io/jqt/) repository. The `cq` wrapper applies jq to CSV input files and the
-wrapper `yq` applies jq to YAML input files.
+wrapper `yq` applies jq to YAML input files.  For more about YAML, see the Question about YAML below.
 
 See also the previously mentioned [recipe](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json).
 
@@ -573,7 +573,8 @@ A:
 **Q**: How can I use jq for YAML instead of JSON?
 
 A:
-Use [y2j](https://github.com/wildducktheories/y2j). It provides a wrapper called `yq` that uses Python to convert YAML to JSON, runs a jq filter on the JSON, and converts the result JSON back to YAML.
+[y2j](https://github.com/wildducktheories/y2j) provides a wrapper called `yq` that uses Python to convert YAML to JSON, runs a jq filter on the JSON, and converts the result JSON back to YAML.
+(any-json)[https://www.npmjs.com/package/any-json] simply converts YAML to JSON.
 
 **Q**: What other jq-related projects are there?
 
