@@ -15,45 +15,45 @@
 
 **Q:** Who can edit the wiki, including this FAQ?
 
-A: Anyone with a github account.
+**A:** Anyone with a GitHub account.
 
 **Q:** Who wrote this FAQ?
 
-A: Various contributors, see the page's history.  Any user is welcomed to add their FAQ, even without an answer.
+**A:** Various contributors, see the page's history.  Any user is welcomed to add their FAQ, even without an answer.
 
 **Q:** Who wrote the rest of this wiki?
 
-A: Mostly the authors/maintainers.
+**A:** Mostly the authors/maintainers.
 
 **Q:** Can I add to the [jq Cookbook](Cookbook)?
 
-A: Absolutely, please do!
+**A:** Absolutely, please do!
 
 ### Installation
 
-**Q:** What are the pre-requisites for compiling and installing jq from github?
+**Q:** What are the pre-requisites for compiling and installing jq from GitHub?
 
-A: To create a jq executable from source requires a C development environment with a recent version of bison (3.0 or newer), but if you can't get a recent-enough bison you can use the `--disable-maintainer-mode` option to ./configure.  See http://stedolan.github.io/jq/download for details.  To get regexp support you'll also need to have Oniguruma installed.
+**A:** To create a jq executable from source requires a C development environment with a recent version of bison (3.0 or newer), but if you can't get a recent-enough bison you can use the `--disable-maintainer-mode` option to ./configure.  See <http://stedolan.github.io/jq/download> for details.  To get regexp support you'll also need to have Oniguruma installed.
 
 **Q:** How do I install oniguruma?
 
-A: On a Mac, we recommend `brew install oniguruma`. For Linux, use your package manager to find  oniguruma-dev or oniguruma-devel.  (See also the next FAQ regarding the location of the libonig library.)  All else failing, download oniguruma from https://github.com/kkos/oniguruma/archive/master.zip or https://web.archive.org/web/http://www.geocities.jp/kosako3/oniguruma/ and consult the INSTALL file.
+**A:** On a Mac, we recommend `brew install oniguruma`. For Linux, use your package manager to find  oniguruma-dev or oniguruma-devel.  (See also the next FAQ regarding the location of the libonig library.)  All else failing, download oniguruma from <https://github.com/kkos/oniguruma/archive/master.zip> or <https://web.archive.org/web/http://www.geocities.jp/kosako3/oniguruma/> and consult the INSTALL file.
 If you have a recipe to share, please add it to the [[Installation]] page on this wiki.  
 
-**Q:** When I run `make`, I get error messages such as "undefined reference to OnigSyntaxPerl_NG".
+**Q:** When I run `make`, I get error messages such as "undefined reference to OnigSyntaxPerl\_NG".
 
-A: The Oniguruma library may have been installed in a directory that the standard jq installation process does not know about.  For example, jq may be expecting the libonig library to be /usr/local/lib64/libonig.so.2 but it might instead be located in /usr/local/lib/.  If this is the case, a simple workaround is to create symbolic links for all the libonig* files and then run ./configure again. 
+**A:** The Oniguruma library may have been installed in a directory that the standard jq installation process does not know about.  For example, jq may be expecting the libonig library to be /usr/local/lib64/libonig.so.2 but it might instead be located in /usr/local/lib/.  If this is the case, a simple workaround is to create symbolic links for all the libonig\* files and then run ./configure again. 
 
 **Q:** Are there any complete recipes for installing jq from source?
 
-A: See the main README for jq, and the [[Installation]] wiki page.
+**A:** See the main README for jq, and the [[Installation]] wiki page.
 
 ### General Questions
 
 **Q:** How can "in-place" editing of a JSON file be accomplished? What is jq's equivalent of `sed -i`?
 
-A: Currently, jq does not have an option to edit a file "in-place" in the manner of the -i option of sed or ruby. There are several alternatives,
-but using `tee` or output redirection (">") to overwrite the input file is not recommended, even if it seems to work. (See e.g. http://askubuntu.com/questions/752174)
+**A:** Currently, jq does not have an option to edit a file "in-place" in the manner of the -i option of sed or ruby. There are several alternatives,
+but using `tee` or output redirection (`>`) to overwrite the input file is not recommended, even if it seems to work. (See e.g. <http://askubuntu.com/questions/752174>).
 
 Here are some reasonable approaches:
 
@@ -66,7 +66,7 @@ For example:
 A more elaborate variation might use `mktemp` and might check
 whether the temporary file is empty or identical to the source file.
 
-(2) Use a standard *ix utility such as `ex`.
+(2) Use a standard \*ix utility such as `ex`.
 
 For example:
 
@@ -81,7 +81,7 @@ For example:
 
 **Q:** How can a variable number of arguments be passed to jq?  How can a bash array of values be passed in to jq as a single argument?
 
-A: Here is an example showing how embedded spaces in the values can be handled in the context of a bash shell:
+**A:** Here is an example showing how embedded spaces in the values can be handled in the context of a bash shell:
 
     $ x=(1 "a b" 2)
     $ jq -nR  --arg words "$(printf '%s\\0' "${x[@]}")" '$words[0:-2] | split("\\0")'
@@ -100,31 +100,33 @@ This approach is applicable so long as none of the values contains "\0".  The su
       "2"
     ]
 
-**Q:** Is jq's "sort" stable?
+**Q:** Is jq's `sort` stable?
 
-A: As of January 18, 2016 (7835a72), the builtin `sort` filter is stable; prior to that, stability was platform-dependent.
+**A:** As of January 18, 2016 (7835a72), the builtin `sort` filter is stable; prior to that, stability was platform-dependent.
 
 **Q:** How can a stream of JSON entities be collected together in an array?
 
-A: For streams generated within a jq program, one approach is simply to wrap the generator within square brackets, e.g. `[range(0,10)]`.   Another option is to use `reduce`, e.g. `reduce range(0;10) as $i ([]; . + [$i])`.
+**A:** For streams generated within a jq program, one approach is simply to wrap the generator within square brackets, e.g. `[range(0,10)]`.   Another option is to use `reduce`, e.g. `reduce range(0;10) as $i ([]; . + [$i])`.
 
 For an external stream of JSON entities (e.g. in a file or from an invocation of `curl`), use the -s (--slurp) command-line option if you are using jq 1.4.  For example, the following jq command will emit an array consisting of the input entities:
+
 ```
 jq -s .
 ```
 
 jq 1.5 includes the streaming filter `inputs`, which would normally be used in conjunction with the -n option, as in this example:
+
 ```
 $ (echo 1; echo 2) | jq -nc 'reduce inputs as $row ([]; . + [$row])'
 [1,2]
 ```
 
-**Q:** What is the equivalent of XPath's // expression?  How can I find the value of a given key, no matter how deeply nested the object is? How can I find the path to a slot?
+**Q:** What is the equivalent of XPath's `//` expression?  How can I find the value of a given key, no matter how deeply nested the object is? How can I find the path to a slot?
 
-A: XPath's `//` expression allows one to select nodes in an XML document, no matter where they are.
-For example, //book selects all "book" elements.
+**A:** XPath's `//` expression allows one to select nodes in an XML document, no matter where they are.
+For example, `//book` selects all "book" elements.
 
-The corresponding expression in jq is `..`, which yields a stream; it is typically used with the "?" operator and the empty filter as in this example:
+The corresponding expression in jq is `..`, which yields a stream; it is typically used with the `?` operator and the empty filter as in this example:
 
     $ jq -nc '[{},{"book":10}] | .. | .book? // empty'
     10
@@ -137,12 +139,15 @@ Similarly, the jq expression for finding all the paths to "book" nodes is `path(
 
 **Q:** How to extract parts of JSON into shell variables?
 
-A: jq has a way to format text in a shell-safe way.  For example, this:
+**A:** jq has a way to format text in a shell-safe way.  For example, this:
+
 ```
 $ eval "$(jq -r '@sh "a=\(.a) b=\(.b)"' sample.json)"
 ```
-sets shell variables `$a` and `$b` to the `.a` and `.b` values in the input, assuming these values are atomic (i.e., neither arrays nor objects). To avoid using "eval", consider using a bash array, e.g.:
+
+sets shell variables `$a` and `$b` to the `.a` and `.b` values in the input, assuming these values are atomic (i.e., neither arrays nor objects). To avoid using `eval`, consider using a bash array, e.g.:
 ```
+
 $ data=( $(jq -n '"a\tb","c"| @sh' )  )
 $ echo "${data[0]}"
 "'a\tb'"
@@ -150,84 +155,95 @@ $ echo "${data[0]}"
 
 **Q:** How can environment variables be passed to a jq program?  How can a jq program be parameterized?
 
-A: (1) In jq version 1.4, the primary mechanisms for passing in parameters and/or environment variables are the --arg and --argfile command-line options, e.g. at a Mac or Linux prompt:
+**A:** (1) In jq version 1.4, the primary mechanisms for passing in parameters and/or environment variables are the --arg and --argfile command-line options, e.g. at a Mac or Linux prompt:
+
 ```
 $ jq -n -r --arg x abc '$x, ("def" as $x | $x), $x' 
 ```
+
 will emit:
+
 ```
 abc
 def
 abc
 ```
+
 Note that values passed in in this manner are always strings. Recent versions of jq also have the `--argjson` option. See the [jq manual](http://stedolan.github.io/jq/manual/) for further options and details.  
 
 (2) Careful use of quotation marks can also be helpful, e.g.
+
 ```
 $ hello="Goodbye"; jq -n '"He said '"$hello"'!"'
 ```
+
 (See the Windows section below regarding quotation marks at a Windows command-line prompt.)
 
 (3) In a shell script, `cat << EOF` and/or `cat << 'EOF'` can be helpful.
 
 (4) In sufficiently recent versions of jq (jq>1.4), exported environment variables can be read as illustrated by this snippet:
+
 ```
 $ export hello="Goodbye"; jq -n 'env.hello'
 "Goodbye"
 ```
+
 **Q:** How can I sort an array of strings by length? How can I sort an array using multiple criteria?
 
-A: The key to both questions is sort_by/1.  For example, to sort an array of strings by their lengths, one could simply use `sort_by(length)`. 
+**A:** The key to both questions is `sort_by/1`.  For example, to sort an array of strings by their lengths, one could simply use `sort_by(length)`. 
  
 To sort by multiple criteria, we use the fact that jq's `sort` sorts arrays lexicographically.  This means we can simply provide the set of sorting criteria as an array. For example, suppose a triangle is represented by a triple `[a, b, c]` where each component is the length of one side, and that we wish to sort the triangles first by perimeter, and then by the length of the maximum side.  The filter to use is: `sort_by( [add, max] )`.
 
 For example:
+
 ```
 $ jq -c -n '[ [3,4,5], [3,4,6], [3.5, 3.5, 5]] | sort_by( [add, max] )'
 [[3,4,5],[3.5,3.5,5],[3,4,6]]
 ```
-**Note:** The jq 1.4 reference manual deprecates sort_by/1 in favor of sort/1, but the deprecation has been retracted.
+
+**Note:** The jq 1.4 reference manual deprecates `sort_by/1` in favor of `sort/1`, but the deprecation has been retracted.
 
 **Q:** How can I convert JSON-P (JSONP) to JSON using jq?
 
-A: Assuming that the padding takes the form of a function call:
+**A:** Assuming that the padding takes the form of a function call:
+
 ```
 $ jq -s -R  '.[1+index("("): rindex(")")] | fromjson'
 ```
+
 or at a Windows command-line prompt:
+
 ```
 C:\ jq -s -R  ".[1+index(\"(\"): rindex(\")\")] | fromjson"
 ```
+
 This could be used in a pipeline, along the following lines:
+
 ```
 curl ..... | jq -s -R '.[1+index("("): rindex(")")] | fromjson' | jq .....
 ```
 
+**Q:** Why is there no filter like `to_values` for accessing all the values of an object?
 
-**Q:** Why is there no filter like to_values for accessing all the values of an object?
-
-A: The expression `.[]` emits a stream of the input object's values; if necessary they can be wrapped into an array by writing `[ .[] ]`.  See also `map_values/1` in the manual.
+**A:** The expression `.[]` emits a stream of the input object's values; if necessary they can be wrapped into an array by writing `[ .[] ]`.  See also `map_values/1` in the manual.
 
 **Q:** What are the largest (smallest) numbers that jq can handle?  Does "overflow" cause an error?
 
-A: Currently, jq does not include "bigint" support.  Very large integers will be converted to a floating point approximation.  The largest number that can be reliably used as an integer is 2^53 (9,007,199,254,740,992).  The largest floating point value is about 1.79e+308 and the smallest is about 1e-323. 
+**A:** Currently, jq does not include "bigint" support.  Very large integers will be converted to a floating point approximation.  The largest number that can be reliably used as an integer is 2^53 (9,007,199,254,740,992).  The largest floating point value is about 1.79e+308 and the smallest is about 1e-323. 
 
 In general, arithmetic operations do not raise errors, except that in jq 1.5, division by 0 does result in an error.  In jq 1.4, 1/0 prints out as 1.7976931348623157e+308, and `0 * (1/0)` evaluates to `null`. 
 
-A basic "bigint" library is available at [Bigint.jq](https://gist.github.com/pkoppstein/d06a123f30c033195841) 
+A basic "bigint" library is available at [Bigint.jq](https://gist.github.com/pkoppstein/d06a123f30c033195841).
 
 **Q:** What mathematical functions are supported?
 
-A: acos acosh asin asinh atan atanh cbrt cos cosh exp2 exp floor j0 j1 log10 log2 log sin sinh sqrt tan tanh tgamma y0 y1 -- these are the standard mathematical functions available in C.  They are all 0-arity filters.
+**A:** `acos`, `acosh`, `asin`, `asinh`, `atan`, `atanh`, `cbrt`, `cos`, `cosh`, `exp2`, `exp`, `floor`, `j0`, `j1`, `log10`, `log2`, `log`, `sin`, `sinh`, `sqrt`, `tan`, `tanh`, `tgamma`, `y0`, `y1` – these are the standard mathematical functions available in C.  They are all 0-arity filters.
 
 As of June 28, 2015, the following are also provided on most platforms and have their standard "libm" definitions:
+`atan2/2`, `hypot/2`, `pow`,/2 `remainder/2`.
 
-`atan2/2 hypot/2 pow/2 remainder/2`
+Examples: `atan2(1;1), hypot(3;4), pow(2;3), remainder(5; -2)` yields:
 
-Examples:
-`atan2(1;1), hypot(3;4), pow(2;3), remainder(5; -2)`
-
-yields:
 ```
 0.7853981633974483
 5
@@ -236,7 +252,7 @@ yields:
 ```
 **Q:** How can I recursively eliminate null-valued keys?
 
-A: `walk(if type == "object" then with_entries(select(.value != null)) else . end)`
+**A:** `walk(if type == "object" then with_entries(select(.value != null)) else . end)`
 
 For example, using the above filter, `{"a": {"b": 1, "c": null}}` would be transformed to `{"a": {"b": 1}}` 
 
@@ -244,24 +260,29 @@ Note that `walk` was only introduced as a builtin after jq 1.5 was released.  If
 
 **Q:** How can I select a specific set of key-value pairs from a JSON object?  How can I use one object as a template for querying another? How can I delete keys from an embedded object?
 
-A: (1) If the goal is to create an object with a set of specific keys known ahead of time, consider this example:
+**A:** (1) If the goal is to create an object with a set of specific keys known ahead of time, consider this example:
+
 ```
 $ jq -c -n '{"a": 1, "b": null, "c":3} | {a,b,d}'
 {"a":1,"b":null,"d":null}
 ```
 
 If the goal is to create an object as above but omitting fields which are undefined in the target object, then the following filter will do the job:
+
 ```
 def query(queryobject):
   with_entries( select( .key as $key | queryobject | has( $key ) ));
 ```
+
 Example:
+
 ```
 $ jq -c -n '{"a": 1, "b": null, "c":3} | query( {a,b,d} )'
 {"a":1,"b":null}
 ```
 
 To delete keys based on their values, consider this example:
+
 ```
 echo '{"outer": { "a": "delete me", "b": "delete me too", "keep": 1} }' |\
   jq '.outer |= with_entries(select(.value|tostring|test("delete")|not))'
@@ -271,7 +292,9 @@ echo '{"outer": { "a": "delete me", "b": "delete me too", "keep": 1} }' |\
   }
 }
 ```
-(2) If the specific set of keys is not known ahead of time, then `query` as defined immediately above can still be used.  If the keys are known as a list of strings, then `reduce` could be used, e.g. if the target object is $o and the list of keys is $l: 
+
+(2) If the specific set of keys is not known ahead of time, then `query` as defined immediately above can still be used.  If the keys are known as a list of strings, then `reduce` could be used, e.g. if the target object is `$o` and the list of keys is `$l`: 
+
 ```
 reduce $l[] as $key ({}; . + { ($key): $o[$key] })
 ```
@@ -280,7 +303,8 @@ See also the preceding question regarding the recursive removal of key-value pai
  
 **Q:** How can I rename the keys of an object programmatically?
 
-A: One way to rename the keys of an object is to use `with_entries`, e.g.
+**A:** One way to rename the keys of an object is to use `with_entries`, e.g.
+
 ```
 with_entries( if .key | contains("-") then .key |= sub("-";".") else . end)'
 ```
@@ -289,7 +313,8 @@ To rename keys recursively, see the Q defining `translate_keys(f)` below.
 
 **Q:** How can I delete an element from an array by index?
 
-A: To delete an element from an array at index (offset) 1, consider these examples:
+**A:** To delete an element from an array at index (offset) 1, consider these examples:
+
 ```
 $ jq -cn '[0,10,20] | del(.[1])'
 [0,20]
@@ -303,11 +328,11 @@ $ jq -cn '[0,10,20] | delpaths([[1]])'
 
 **Q:** How can I merge two objects?
 
-A: The "+" operator can always be used to merge two objects, but "+" resolves conflicts simply by ignoring the conflicting values in the left-hand-side operand.  The "*" operator is also available (see the jq Manual for details).  To resolve conflicting values, say v1 and v2, by combining the two values into an array, see this gist: https://gist.github.com/pkoppstein/5eac78d3e9618cfabd7d.  The "combine" filter defined there achieves commutativity and associativity by using "unique".
+**A:** The `+` operator can always be used to merge two objects, but `+` resolves conflicts simply by ignoring the conflicting values in the left-hand-side operand.  The `*` operator is also available (see the jq Manual for details).  To resolve conflicting values, say v1 and v2, by combining the two values into an array, see [this gist](https://gist.github.com/pkoppstein/5eac78d3e9618cfabd7d).  The "combine" filter defined there achieves commutativity and associativity by using "unique".
 
-**Q:** How can I create and initialize an array of a specific size? An m by n matrix?
+**Q:** How can I create and initialize an array of a specific size? An _m_ by _n_ matrix?
 
-A: To create an array of n+1 nulls, one can write:
+**A:** To create an array of n+1 nulls, one can write:
 
     [][n] = null
 
@@ -319,7 +344,8 @@ or:
 
     reduce range(0;n) as $i ([]; . + [0])
 
-Here is a function that produces a representation of an m by n matrix with initial value specified by its input:
+Here is a function that produces a representation of an _m_ by _n_ matrix with initial value specified by its input:
+
 ```
 def matrix(m;n): . as $init
   | [ range(0; n) | $init ] as $row
@@ -328,7 +354,7 @@ def matrix(m;n): . as $init
 
 **Q:** If the condition in an "if-then-else-end" statement is not satisfied, is it possible to emit nothing? Can I omit the "else" clause?
 
-A: `if TEST then VALUE else empty end`
+**A:** `if TEST then VALUE else empty end`
 
 Or you could just write `select(TEST) | VALUE`.
 
@@ -339,7 +365,7 @@ The "else" clause cannot be omitted, but you can write your own "if-then-else" f
 
 **Q:** How does one append an element to an array?
 
-A: If a is an array, then `a + [e]` will result in a copy of a with e appended to it.  This is often seen in the expressions such as '. + [e]'.
+**A:** If a is an array, then `a + [e]` will result in a copy of `a` with `e` appended to it.  This is often seen in the expressions such as `. + [e]`.
 
 There are alternatives that may be (very marginally) more efficient. Assuming that a is an array, these expressions will also produce `a + [e]`:
 
@@ -349,19 +375,19 @@ There are alternatives that may be (very marginally) more efficient. Assuming th
 
 **Q:** How can I strip off those pesky double-quotation marks?
 
-A: To output strings without quotation marks, consider using the "-r" (--raw-output) option of the jq command.  Within a jq program, if s is a string that has outer quotation marks (e.g. "\"abc\"") then using a sufficiently recent version of jq, `s[1:-1]` will do the job; otherwise try `s | s[1:length-1]`.  
+**A:** To output strings without quotation marks, consider using the "-r" (--raw-output) option of the jq command.  Within a jq program, if s is a string that has outer quotation marks (e.g. "\"abc\"") then using a sufficiently recent version of jq, `s[1:-1]` will do the job; otherwise try `s | s[1:length-1]`.  
 
-To check whether `s[1:-1]` is supported in your version of jq, try this at the command-line prompt ($ for Mac/Linux, > for Windows):
+To check whether `s[1:-1]` is supported in your version of jq, try this at the command-line prompt (_$_ for Mac/Linux, _>_ for Windows):
 
     $ jq -n '"\"abc\""[1:-1]'
-
     > jq -n "\"\\\"abc\\\"\"[1:-1]"
 
 If neither of the above options is applicable, consider using sed.
 
 **Q:** How can I convert a string to uppercase?  To lowercase?
 
-A: If your version of jq does not have `ascii_downcase` and `ascii_upcase`, then you might want to use their definitions:
+**A:** If your version of jq does not have `ascii_downcase` and `ascii_upcase`, then you might want to use their definitions:
+
 ```
   # like ruby's downcase - only characters A to Z are affected
   def ascii_downcase:
@@ -371,9 +397,10 @@ A: If your version of jq does not have `ascii_downcase` and `ascii_upcase`, then
   def ascii_upcase:
     explode | map( if 97 <= . and . <= 122 then . - 32  else . end) | implode;
 ```
+
 **Q**:  Can I use jq in the shebang line? Can a jq script be turned into an executable command? 
 
-A: Yes, if your operating system supports them.
+**A:** Yes, if your operating system supports them.
 
 The trick to using jq in the shebang line is NOT to specify an argument for the -f option.  
 
@@ -399,23 +426,27 @@ In both cases (that is, with `jq` on the shebang line, or using `exec jq`), argu
 
     ./shebang --arg x 123
 
-Then the value of $x in the jq program would be the string "123".
+Then the value of `$x` in the jq program would be the string "123".
 
 **Q**: How can I modify some or all of the keys in a JSON entity, no matter how deeply nested? How can I rename keys programmatically?
 
-A: If your jq has `walk/1` as a builtin, then it can be used as described below; otherwise, you can simply include its definition (available e.g. from https://github.com/stedolan/jq/blob/master/src/builtin.jq) in your jq script.
+**A:** If your jq has `walk/1` as a builtin, then it can be used as described below; otherwise, you can simply include its definition (available e.g. from https://github.com/stedolan/jq/blob/master/src/builtin.jq) in your jq script.
 
-The following filter recursively walks the input JSON entity, changing each encountered key, k, to (k|filter), where "filter" is the specified filter, which may be any jq expression. The usual clobbering rules regarding duplicate object keys apply.
+The following filter recursively walks the input JSON entity, changing each encountered key, k, to (`k|filter`), where "filter" is the specified filter, which may be any jq expression. The usual clobbering rules regarding duplicate object keys apply.
+
 ```
 def translate_keys(f):
   walk( if type == "object" then with_entries( .key |= f ) else . end);
 ```
 
 Examples:
+
 ```
 {"a": 1, "b": [{"c":2}] } | translate_keys( "@" + . )
 ```
+
 yields:
+
 ```
 {"@a": 1,"@b": [ {"@c":2} ]}
 ```
@@ -423,25 +454,32 @@ yields:
 ```
 {"a": 1, "b": [{"c":2}] } | translate_keys( if . == "c" then "C" else . end )
 ```
+
 yields:
+
 ```
 {"a":1,"b":[{"C":2}]}
 ```
+
 ***Q:*** How can I sort an inner array of an object?  How can I sort all the arrays in a JSON entity?  How can I modify a deeply nested array?
 
-A: If the path to the inner entity is known, one can use '|=' as illustrated here:
+**A:** If the path to the inner entity is known, one can use `|=` as illustrated here:
+
 ```
 {"array": [3,1,2] }
 | .array |= sort
 ```
 
 To sort all arrays in a JSON entity, no matter where they occur, one option is to use `walk/1`:
+
 ```
 walk( if type == "array" then sort else . end )
 ```
+
 (If your jq does not have `walk/1` as a builtin, see elsewhere on this page for a link to its definition in jq.)
 
 Alternatively, you could use a recursive procedure such as the following:
+
 ```
 # Apply f to arrays no matter where they occur
 def recursively(f):
@@ -452,21 +490,27 @@ def recursively(f):
   else .
   end;
 ```
+
 For example:
+
 ```
 {"a": [3,[30,10,20],2], "b": [3,1,2] } | recursively(sort)
 ```
+
 yields:
+
 ```
 {"a":[2,3,[10,20,30]],"b":[1,2,3]}
 ```
 
 **Q**: Can jq process CSV or TSV files? What about YAML?
 
-A: Tab-separated files can be read naively using the following incantation:
+**A:** Tab-separated files can be read naively using the following incantation:
+
 ```
 $ jq -R -s 'split("\n") | map( split("\t") )'
 ```
+
 This simply produces an array of arrays, each representing one row.  If the first row contains headers, and if it is desired to produce an array of objects with the headers as keys, then see the
 [Cookbook](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json)
 
@@ -479,7 +523,7 @@ See also the previously mentioned [recipe](https://github.com/stedolan/jq/wiki/C
 
 **Q:** How can I view all the paths leading to a particular key, together with its value, no matter how deeply nested the corresponding object is?
 
-A: Suppose we are interested in every occurrence of the "country" key in a JSON entity.  The following filter yields a stream of [PATH, VALUE]
+**A:** Suppose we are interested in every occurrence of the "country" key in a JSON entity.  The following filter yields a stream of [PATH, VALUE]
 pairs, where PATH shows the path to an object having "country" as a
 key, and VALUE is the corresponding value:
 
@@ -492,7 +536,7 @@ Example output:
 
 **Q:** Is there a way to have jq keep going after it hits an error in the input file?
 
-A: If you have jq 1.5, the answer is: yes, though in general, preprocessing (e.g. using hjson or any-json) would be preferable.  
+**A:** If you have jq 1.5, the answer is: yes, though in general, preprocessing (e.g. using hjson or any-json) would be preferable.  
 
 There are two techniques. The first uses the `--seq` option, documented in the manual.  Here is an illustration:
 
@@ -511,7 +555,7 @@ process
 
 ### paths/1
 
-As of July 14 2016, the builtin version of paths/1 does not generate paths to `null`.
+As of July 14 2016, the builtin version of `paths/1` does not generate paths to `null`.
 The following definition may be used instead:
 
 ```
@@ -520,44 +564,45 @@ def paths:
   path(conditional_recurse(.[]?)) | select(length > 0);
 ```
 
-This definition is written so that anyone who wants to define conditional_recurse/1 as a top-level filter can easily do so. For reference:
+This definition is written so that anyone who wants to define `conditional_recurse/1` as a top-level filter can easily do so. For reference:
 
-* the builtin recurse(f) is defined in terms of: def r: (f | select | r);
-* conditional_recurse(f) is defined in terms of: def r: (select | f | r);
+* the builtin `recurse(f)` is defined in terms of: `def r: (f | select | r);`
+* `conditional_recurse(f)` is defined in terms of: `def r: (select | f | r);`
 
 See also [#1163](https://github.com/stedolan/jq/issues/1163)
 
 ### Related Resources
 
 #### Editor Bindings
+
 **Q:** What bindings are available for vim?
 
-A: https://github.com/vito-c/jq.vim
+**A:** https://github.com/vito-c/jq.vim
 
 #### Language Bindings
+
 **Q:** What bindings are available for Python?
 
-A:
+**A:**
 
     pip install jq # For details, see https://pypi.python.org/pypi/jq
-
     pip install pyjq # For details, see https://pypi.python.org/pypi/pyjq
 
 **Q**: What language bindings are available for Ruby?
 
-A:
+**A:**
 
     gem install ruby-jq # For details, see https://github.com/winebarrel/ruby-jq
 
 **Q**: What language bindings are available for PHP?
 
-A: A jq extension for PHP is available from https://github.com/kjdev/php-ext-jq
+**A:** A jq extension for PHP is available from https://github.com/kjdev/php-ext-jq
 
 #### Forums
 
 **Q**: Where can I get additional help?
 
-A:
+**A:**
 * Here at github, just browse the FAQ/wiki and issues, then open an issue at https://github.com/stedolan/jq/issues if you still need help.
 * Stack Overflow uses the `jq` tag for for jq-related questions, see: http://stackoverflow.com/questions/tagged/jq and you might get help there.
 * You can also try the #jq chatroom (http://irc.lc/freenode/%23jq/ and https://webchat.freenode.net/) on freenode IRC http://freenode.net/ 
@@ -565,20 +610,20 @@ A:
 #### Projects
 **Q**: How can I use jq interactively?
 
-A: 
+**A:** 
 * https://jqplay.org - an online "playground" for interacting with a jq interpreter
 * https://github.com/bmatsuo/jqsh - "an interactive wrapper"
 * https://github.com/ljos/jq-mode - emacs major mode that also provides interactive editing of JSON files.
 
 **Q**: How can I use jq for YAML instead of JSON?
 
-A:
+**A:**
 [y2j](https://github.com/wildducktheories/y2j) provides a wrapper called `yq` that uses Python to convert YAML to JSON, runs a jq filter on the JSON, and converts the result JSON back to YAML.
 (any-json)[https://www.npmjs.com/package/any-json] simply converts YAML to JSON.
 
 **Q**: What other jq-related projects are there?
 
-A:
+**A:**
 * https://github.com/ljos/jq-mode - an emacs major mode for editing jq code.
 * https://github.com/jq-shell/jqsh - "jqsh is a shell with a scripting language based on jq and sh."
 * [`jqnpm`](https://github.com/joelpurra/jqnpm), a proof-of-concept package manager for jq; see also [packages implemented for jqnpm](https://github.com/joelpurra/jqnpm/wiki).
@@ -588,12 +633,12 @@ A:
 
 **Q**: Why doesn't `jq '.'` work?  Why aren't my jq commands being parsed properly?
 
-A: 
+**A:** 
 * Writing `jq .` should be sufficient to invoke jq's `.` filter on every platform. 
 * Consider placing your jq commands in a file and then invoking jq with the `-f FILENAME` option. 
 * To quote a jq command string in a Windows environment, use double-quotation marks, e.g. `jq "."`. To quote JSON strings within the command string, use `\"`, for example:
 
-    jq -n "\"Hello world!\""
+        jq -n "\"Hello world!\""
 
 Note also that on Windows, `echo` is different from on other platforms. In short:
 
@@ -608,28 +653,25 @@ In the following:
 
 **Q:** Is there a NEWS or Changelog file that documents when a particular feature was released?
 
-A: https://github.com/stedolan/jq/blob/master/NEWS
+**A:** https://github.com/stedolan/jq/blob/master/NEWS
 
 See also https://github.com/stedolan/jq/releases
 
 **Q:** What alternatives are there to `.["key"]` for accessing the value of a key?
 
-A: If "KEY" is an object key without special characters, then all versions of jq allow .KEY as an alternative to .["KEY"]. In addition, ."KEY" is supported in 1.4+.
-
+**A:** If `"KEY"` is an object key without special characters, then all versions of jq allow `.KEY` as an alternative to `.["KEY"]`. In addition, `."KEY"` is supported in 1.4+.
 
 **Q:** In which version are regular expressions available?
 
-A: 1.4+.  See the next section for further details.
-
+**A:** 1.4+.  See the next section for further details.
 
 **Q:** How can I match a string while ignoring case? 
 
-A: For simple matches, consider using `ascii_downcase` (see above).  For regex matches, use the "i" flag with one of the regex filters available in jq 1.4+.
-
+**A:** For simple matches, consider using `ascii_downcase` (see above).  For regex matches, use the "i" flag with one of the regex filters available in jq 1.4+.
 
 **Q:** How can I access the last element of an array?
 
-A: If a is an array, then the most robust way of accessing the last element is: `a| .[length-1]`.
+**A:** If a is an array, then the most robust way of accessing the last element is: `a| .[length-1]`.
 To set the last element, either of the following should work in all versions:
 *  `a | .[(a|length) - 1] = value`
 *  `a | setpath([length - 1]; value)`
@@ -640,53 +682,60 @@ If you're feeling at all adventurous, try this at the command-line prompt ($):
 
 **Q:** How can I "slurp" from a secondary file?  Is there way to "slurp" a file using the --argfile option?  What is the --slurpfile option introduced in jq 1.5?
 
-A: jq normally reads data from "stdin" or the file specified on the command line, e.g. `jq . PRIMARY.json`.  In jq 1.4, the --argfile option allows one to read data from one or more secondary files: the contents of the file will be slurped if and only if it contains more than one JSON entity.
+**A:** jq normally reads data from "stdin" or the file specified on the command line, e.g. `jq . PRIMARY.json`.  In jq 1.4, the --argfile option allows one to read data from one or more secondary files: the contents of the file will be slurped if and only if it contains more than one JSON entity.
 
 In jq 1.5, the --slurpfile option has been added to allow one to read the contents of an entire file of JSON entities as an array, e.g. `jq -n --slurpfile a SECONDARY.json '$a | length'` will report how many JSON items were read from the file named SECONDARY.json.  The --slurpfile option always slurps the contents of the specified file, even if it is empty.
 
 ### Support for Regular Expressions
+
 Regex support was added soon after the release of jq 1.4.
 
 **Q:** `test("\d")` does not work! Why can't I use character classes?
 
-A: The regular expression must be given as a JSON string, which means that backslashes must be escaped, as in this example:
+**A:** The regular expression must be given as a JSON string, which means that backslashes must be escaped, as in this example:
+
 ```
 $ jq -n '"Is 1 a digit?" | test("\\d")'
 true
 ```
+
 **Q:** Where is the regex (regular expression) documentation?
 
-A: jq uses the PCRE mode of the Oniguruma regex engine.  A copy of the relevant authoritative documentation is at [[Docs-for-Oniguruma-Regular-Expressions-(RE.txt)]]; the "master" version is at [RE](https://raw.githubusercontent.com/kkos/oniguruma/master/doc/RE).
+**A:** jq uses the PCRE mode of the Oniguruma regex engine.  A copy of the relevant authoritative documentation is at [[Docs-for-Oniguruma-Regular-Expressions-(RE.txt)]]; the "master" version is at [RE](https://raw.githubusercontent.com/kkos/oniguruma/master/doc/RE).
 
 **Q:** How are named capture variables used?
 
-A: Here's an example.  Note the use of the form `\(.NAME)` in the "to-string":
+**A:** Here's an example.  Note the use of the form `\(.NAME)` in the "to-string":
+
 ```
 # This example assumes a shell that allows single quotation marks to be used for quoting a string:
 $ jq -n '"abc" | sub( "(?<head>^.)(?<tail>.*)"; "\(.head)-\(.tail)")'
 "a-bc"
 ```
 
-**Q:** Oniguruma is no longer available at www.geocities.jp.  Where is the Oniguruma repository? 
+**Q:** Oniguruma is no longer available at <http://www.geocities.jp>.  Where is the Oniguruma repository? 
 
-A: https://github.com/kkos/oniguruma 
+**A:** https://github.com/kkos/oniguruma 
 
 ### Streaming JSON parser
 
 **Q:** How to handle huge JSON texts?
 
-A: jq 1.5 includes a streaming parser that can be used to avoid having to read JSON texts completely before processing them.  A search for a needle in a stack, for example, does not first have to create an in-memory representation of the entire JSON text, and can therefore go faster.  
+**A:** jq 1.5 includes a streaming parser that can be used to avoid having to read JSON texts completely before processing them.  A search for a needle in a stack, for example, does not first have to create an in-memory representation of the entire JSON text, and can therefore go faster.  
 
 Here is an example of how to convert a top-level array of JSON objects into a stream of its elements:
+
 ```
 $ jq -n '[{foo:"bar"},{foo:"baz"}]' | jq -cn --stream 'fromstream(1|truncate_stream(inputs))'
 {"foo":"bar"}
 {"foo":"baz"}
 $ 
 ```
+
 Notice the use of the "-n" option.  
 
 More generally: 
+
 ```
 $ jq -n '[{foo:"bar"},99,null,{foo:"baz"}]' | jq -cn --stream 'fromstream(0|truncate_stream(inputs))'
 {"foo":"bar"}
@@ -697,23 +746,23 @@ null
 $ 
 ```
 
-Notice the final `null` when "0" is used as the input to `truncate_stream/1`.
+Notice the final `null` when `0` is used as the input to `truncate_stream/1`.
 
 See the jq manual for further details.
 
 ### Processing not-quite-valid JSON
+
 **Q:** Can jq process objects with duplicate keys?  Can jq help convert objects with duplicate keys to an alternative format so that no information is lost?
 
-A: The JSON syntax formally allows objects with duplicate keys, and jq can accordingly read them, but the regular jq parser effectively ignores all but the last occurrence of each key within any given object.  
-
-jq's streaming parser, however, can be used to convert a JSON object with duplicate keys to an alternative format so that none of the values are lost.  This is illustrated at https://stackoverflow.com/questions/36956590/json-fields-have-the-same-name
-
+**A:** The JSON syntax formally allows objects with duplicate keys, and jq can accordingly read them, but the regular jq parser effectively ignores all but the last occurrence of each key within any given object.  
+jq's streaming parser, however, can be used to convert a JSON object with duplicate keys to an alternative format so that none of the values are lost.  This is illustrated at <https://stackoverflow.com/questions/36956590/json-fields-have-the-same-name>.
 
 **Q:** Does jq support the processing of invalid JSON?  Can jq be instructed to ignore comments?
 
-A: If you want jq to ignore *an error in the input file*, see the Q above (search for the italicized text).
+**A:** If you want jq to ignore *an error in the input file*, see the **Q** above (search for the italicized text).
 
 Apart from the possibility of skipping over invalid input, jq generally expects JSON input to be strictly valid, but JSON literals can be specified in a jq program more flexibly.  For example:
+
 ```
 $ jq -n '{a: 1}'
 {
@@ -728,37 +777,43 @@ Here are brief descriptions of some command-line tools that can be used to conve
 #### jsonlint 
 
 The `jsonlint` script provided by the python *demjson* package (`pip install demjson`) can be used as a JSON rectifier by invoking it with the -S and -f options.  For example:
+
 ```
 $ jsonlint -Sf 
 /* This is a comment */
 // Another comment
 {'a': 1}
 ```
+
 produces:
+
 ``` 
 { "a" : 1 }
 ```
+
 For further information, see http://deron.meranda.us/python/demjson/
 
 #### json5
 
 json5 is a command-line tool for converting JSON5 (a superset of JSON that is also a subset of Javascript) to JSON.  In brief:
+
 ```
 npm install json5
 ln -s ~/node_modules/.bin/json5 ~/bin
 json5 -c FILENAME.json5  # generates FILENAME.json
 ```
+
 Note that `json5 -c FILENAME.SUFFIX` will generate FILENAME.SUFFIX.json if "SUFFIX" is not "json5".
 
 Documentation on JSON5 and json5 is at http://json5.org/
 
 #### any-json
+
 [any-json](https://www.npmjs.com/package/any-json) purports to support the transmogrification of the following formats to JSON:
-````
-cson, csv, hjson, ini, json5, xls, xlsx, xml, yaml
-````
+cson, csv, hjson, ini, json5, xls, xlsx, xml, yaml.
 
 Example:
+
 ```
 $ any-json -format=json
 // This line is recognized as a comment even though the input format has been specified as JSON!
@@ -767,20 +822,27 @@ $ any-json -format=json
 */
 [1,2]
 ```
+
 Output:
+
 ```
 [
   1,
   2
 ]
 ```
+
 #### hjson
+
 The [hjson](http://hjson.org) website describes a tool, also called hjson, for converting from hjson to JSON.  In brief:
+
 ```
 npm install hjson -g
 hjson -j file.hjson # to convert to JSON
 ```
+
 and/or:
+
 ```
 pip install hjson
 python -m hjson.tool -j file.hjson # convert to JSON
