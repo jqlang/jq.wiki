@@ -708,10 +708,20 @@ true
 
 **Q**: How are named capture variables used?
 
-**A**: Here's an example.  Note the use of the form `\(.NAME)` in the "to-string":
+**A**: Here are two examples. In both, it is assumed that the shell allows single quotation marks to be used for quoting a string.
+
+In the first example, we want to extract the numeric prefix of a "semantic version" specification:
+```
+$ echo '{"VERSION": "0.2.1-alpha+abxc23"}' |\
+    jq '.VERSION | sub("(?<vers>[0-9]+\\.[0-9]+\\.[0-9]+).*"; .vers)'
+```
+The result:
+```
+"0.2.1"
+```
+In the second example, notice the use of the form `\(.NAME)` in the "to-string":
 
 ```
-# This example assumes a shell that allows single quotation marks to be used for quoting a string:
 $ jq -n '"abc" | sub( "(?<head>^.)(?<tail>.*)"; "\(.head)-\(.tail)")'
 "a-bc"
 ```
