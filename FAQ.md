@@ -548,13 +548,13 @@ process
 
 ### Definition of builtins
 
-**Q**: Why `paths/1` does not generate paths to `null`?
+**Q**: How can I circumvent the limitation that `paths/1` does not generate paths to `null`?
 
 **A**: As of July 14 2016, the builtin version of `paths/1` does not generate paths to `null`.
 The following definition may be used instead:
 
 ```
-def paths:
+def allpaths:
   def conditional_recurse(f):  def r: ., (select(.!=null) | f | r); r;
   path(conditional_recurse(.[]?)) | select(length > 0);
 ```
@@ -566,10 +566,13 @@ This definition is written so that anyone who wants to define `conditional_recur
 
 See also [#1163](https://github.com/stedolan/jq/issues/1163)
 
-**Q**:: Is it possible to redefine jq builtins?
+**Q**: Is it possible to redefine jq builtins?
 
-**A**: Effectively. Compare for example the following definition of first with the one in
-the [builtin.jq](https://github.com/stedolan/jq/blob/master/src/builtin.jq) file:
+**A**: Yes, but the redefined builtin will only be effective with respect to invocations that occur after it has been redefined.
+
+For example, if you wanted to redefine `paths` in accordance with the definition of `allpaths` in the previous Q, you could simply add the appropriate definition (`def paths: ...`) before any invocation of `paths`.
+
+If you want to compare the performance of a builtin with an alternative definition, you can simply redefine it.  For example, you could compare the following definition with the definition of `first/1` in the [builtin.jq](https://github.com/stedolan/jq/blob/master/src/builtin.jq) file:
 
     def first(g): label $pipe | g | ., break $pipe;
 
