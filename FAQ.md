@@ -3,8 +3,12 @@
 * [FAQ and Wiki Authors](#faq-and-wiki-authors)
 * [Installation](#installation)
 * [General Questions](#general-questions)
-* [paths/1](#paths1)
+* [Definition of builtins](#definition-of-builtins)
 * [Related Resources](#related-resources)
+    + [Editor Bindings](#editor-bindings)
+    + [Language Bindings](#language-bindings)
+    + [Forums](#forums)
+    + [Projects](#projects)
 * [Windows](#windows)
 * [Notable Differences between Versions](#notable-differences-between-versions)
 * [Support for Regular Expressions](#support-for-regular-expressions)
@@ -295,9 +299,7 @@ echo '{"outer": { "a": "delete me", "b": "delete me too", "keep": 1} }' |\
 
 (2) If the specific set of keys is not known ahead of time, then `query` as defined immediately above can still be used.  If the keys are known as a list of strings, then `reduce` could be used, e.g. if the target object is `$o` and the list of keys is `$l`: 
 
-```
-reduce $l[] as $key ({}; . + { ($key): $o[$key] })
-```
+    reduce $l[] as $key ({}; . + { ($key): $o[$key] })
 
 See also the preceding question regarding the recursive removal of key-value pairs.
  
@@ -305,9 +307,7 @@ See also the preceding question regarding the recursive removal of key-value pai
 
 **A:** One way to rename the keys of an object is to use `with_entries`, e.g.
 
-```
-with_entries( if .key | contains("-") then .key |= sub("-";".") else . end)'
-```
+    with_entries( if .key | contains("-") then .key |= sub("-";".") else . end)'
 
 To rename keys recursively, see the Q defining `translate_keys(f)` below.
 
@@ -389,13 +389,13 @@ If neither of the above options is applicable, consider using sed.
 **A:** If your version of jq does not have `ascii_downcase` and `ascii_upcase`, then you might want to use their definitions:
 
 ```
-  # like ruby's downcase - only characters A to Z are affected
-  def ascii_downcase:
-    explode | map( if 65 <= . and . <= 90 then . + 32  else . end) | implode;
+# like ruby's downcase - only characters A to Z are affected
+def ascii_downcase:
+  explode | map( if 65 <= . and . <= 90 then . + 32  else . end) | implode;
 
-  # like ruby's upcase - only characters a to z are affected
-  def ascii_upcase:
-    explode | map( if 97 <= . and . <= 122 then . - 32  else . end) | implode;
+# like ruby's upcase - only characters a to z are affected
+def ascii_upcase:
+  explode | map( if 97 <= . and . <= 122 then . - 32  else . end) | implode;
 ```
 
 **Q**:  Can I use jq in the shebang line? Can a jq script be turned into an executable command? 
@@ -472,9 +472,7 @@ yields:
 
 To sort all arrays in a JSON entity, no matter where they occur, one option is to use `walk/1`:
 
-```
-walk( if type == "array" then sort else . end )
-```
+    walk( if type == "array" then sort else . end )
 
 (If your jq does not have `walk/1` as a builtin, see elsewhere on this page for a link to its definition in jq.)
 
@@ -493,23 +491,17 @@ def recursively(f):
 
 For example:
 
-```
-{"a": [3,[30,10,20],2], "b": [3,1,2] } | recursively(sort)
-```
+    {"a": [3,[30,10,20],2], "b": [3,1,2] } | recursively(sort)
 
 yields:
 
-```
-{"a":[2,3,[10,20,30]],"b":[1,2,3]}
-```
+    {"a":[2,3,[10,20,30]],"b":[1,2,3]}
 
 **Q**: Can jq process CSV or TSV files? What about YAML?
 
 **A:** Tab-separated files can be read naively using the following incantation:
 
-```
-$ jq -R -s 'split("\n") | map( split("\t") )'
-```
+    $ jq -R -s 'split("\n") | map( split("\t") )'
 
 This simply produces an array of arrays, each representing one row.  If the first row contains headers, and if it is desired to produce an array of objects with the headers as keys, then see the
 [Cookbook](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json)
@@ -544,8 +536,9 @@ There are two techniques. The first uses the `--seq` option, documented in the m
     1
     3
 
-
-The second technique uses the try/catch feature of jq, as illustrated here using the `inputs` filter. Note that **jq should in general be invoked with the -n option for this to work**.
+The second technique uses the try/catch feature of jq, as illustrated here
+using the `inputs` filter. Note that **jq should in general be invoked with the
+-n option for this to work**.
 
 ```
 def handle: inputs | [., "length is \(length)"] ;
@@ -553,9 +546,11 @@ def process: try handle catch ("Failed", process) ;
 process
 ```
 
-### paths/1
+### Definition of builtins
 
-As of July 14 2016, the builtin version of `paths/1` does not generate paths to `null`.
+**Q:**: Why `paths/1` does not generate paths to `null`?
+
+**A:** As of July 14 2016, the builtin version of `paths/1` does not generate paths to `null`.
 The following definition may be used instead:
 
 ```
@@ -570,6 +565,13 @@ This definition is written so that anyone who wants to define `conditional_recur
 * `conditional_recurse(f)` is defined in terms of: `def r: (select | f | r);`
 
 See also [#1163](https://github.com/stedolan/jq/issues/1163)
+
+**Q:**: Is it possible to redefine jq builtins?
+
+**A:** Effectively. Compare for example the following definition of first with the one in
+the [builtin.jq](https://github.com/stedolan/jq/blob/master/src/builtin.jq) file:
+
+    def first(g): label $pipe | g | ., break $pipe;
 
 ### Related Resources
 
@@ -608,6 +610,7 @@ See also [#1163](https://github.com/stedolan/jq/issues/1163)
 * You can also try the #jq chatroom (http://irc.lc/freenode/%23jq/ and https://webchat.freenode.net/) on freenode IRC http://freenode.net/ 
 
 #### Projects
+
 **Q**: How can I use jq interactively?
 
 **A:** 
@@ -752,7 +755,8 @@ See the jq manual for further details.
 
 ### Processing not-quite-valid JSON
 
-**Q:** Can jq process objects with duplicate keys?  Can jq help convert objects with duplicate keys to an alternative format so that no information is lost?
+**Q:** Can jq process objects with duplicate keys?  Can jq help convert objects
+with duplicate keys to an alternative format so that no information is lost?
 
 **A:** The JSON syntax formally allows objects with duplicate keys, and jq can accordingly read them, but the regular jq parser effectively ignores all but the last occurrence of each key within any given object.  
 jq's streaming parser, however, can be used to convert a JSON object with duplicate keys to an alternative format so that none of the values are lost.  This is illustrated at <https://stackoverflow.com/questions/36956590/json-fields-have-the-same-name>.
@@ -772,11 +776,17 @@ $ jq -n '{a: 1}'
 
 Thus you may be able to use `jq -n -f FILENAME` to convert nearly-valid JSON to JSON.
 
-Here are brief descriptions of some command-line tools that can be used to convert not-quite-valid JSON to JSON. Some of these can be used to remove comments.  
+**Q:** How can I convert not quiet valid JSON to JSON?
 
-#### jsonlint 
+**A:** Here are brief descriptions of some command-line tools that can be used to
+convert not-quite-valid JSON to JSON. Some of these can be used to remove
+comments.  
 
-The `jsonlint` script provided by the python *demjson* package (`pip install demjson`) can be used as a JSON rectifier by invoking it with the -S and -f options.  For example:
+##### jsonlint 
+
+The `jsonlint` script provided by the python *demjson* package (`pip install demjson`)
+can be used as a JSON rectifier by invoking it with the -S and -f
+options.  For example:
 
 ```
 $ jsonlint -Sf 
@@ -793,7 +803,7 @@ produces:
 
 For further information, see http://deron.meranda.us/python/demjson/
 
-#### json5
+##### json5
 
 json5 is a command-line tool for converting JSON5 (a superset of JSON that is also a subset of Javascript) to JSON.  In brief:
 
@@ -807,7 +817,7 @@ Note that `json5 -c FILENAME.SUFFIX` will generate FILENAME.SUFFIX.json if "SUFF
 
 Documentation on JSON5 and json5 is at http://json5.org/
 
-#### any-json
+##### any-json
 
 [any-json](https://www.npmjs.com/package/any-json) purports to support the transmogrification of the following formats to JSON:
 cson, csv, hjson, ini, json5, xls, xlsx, xml, yaml.
@@ -832,7 +842,7 @@ Output:
 ]
 ```
 
-#### hjson
+##### hjson
 
 The [hjson](http://hjson.org) website describes a tool, also called hjson, for converting from hjson to JSON.  In brief:
 
