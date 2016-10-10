@@ -37,11 +37,11 @@
 
 **Q**: What are the pre-requisites for compiling and installing jq from GitHub?
 
-**A**: To create a jq executable from source requires a C development environment with a recent version of bison (3.0 or newer), but if you can't get a recent-enough bison you can use the `--disable-maintainer-mode` option to ./configure.  See <http://stedolan.github.io/jq/download> for details.  To get regexp support you'll also need to have Oniguruma installed.
+**A**: To create a jq executable from source requires a C development environment with a recent version of bison (3.0 or newer), but if you can't get a recent-enough bison you can use the `--disable-maintainer-mode` option to `./configure`.  See <http://stedolan.github.io/jq/download> for details.  To get regexp support you'll also need to have Oniguruma installed.
 
 **Q**: How do I install oniguruma?
 
-**A**: On a Mac, we recommend `brew install oniguruma`. For Linux, use your package manager to find  oniguruma-dev or oniguruma-devel.  (See also the next FAQ regarding the location of the libonig library.)  All else failing, download oniguruma from <https://github.com/kkos/oniguruma/archive/master.zip> or <https://web.archive.org/web/http://www.geocities.jp/kosako3/oniguruma/> and consult the INSTALL file.
+**A**: On a Mac, we recommend `brew install oniguruma`. For Linux, use your package manager to find oniguruma-dev or oniguruma-devel.  (See also the next FAQ regarding the location of the libonig library.)  All else failing, download oniguruma from <https://github.com/kkos/oniguruma/archive/master.zip> or <https://web.archive.org/web/http://www.geocities.jp/kosako3/oniguruma/> and consult the INSTALL file.
 If you have a recipe to share, please add it to the [[Installation]] page on this wiki.  
 
 **Q**: When I run `make`, I get error messages such as "undefined reference to OnigSyntaxPerl\_NG".
@@ -110,7 +110,7 @@ This approach is applicable so long as none of the values contains "\0".  The su
 
 **Q**: How can a stream of JSON entities be collected together in an array?
 
-**A**: For streams generated within a jq program, one approach is simply to wrap the generator within square brackets, e.g. `[range(0,10)]`.   Another option is to use `reduce`, e.g. `reduce range(0;10) as $i ([]; . + [$i])`.
+**A**: For streams generated within a jq program, one approach is simply to wrap the generator within square brackets, e.g. `[range(0,10)]`.  Another option is to use `reduce`, e.g. `reduce range(0;10) as $i ([]; . + [$i])`.
 
 For an external stream of JSON entities (e.g. in a file or from an invocation of `curl`), use the -s (--slurp) command-line option if you are using jq 1.4.  For example, the following jq command will emit an array consisting of the input entities:
 
@@ -159,7 +159,7 @@ $ echo "${data[0]}"
 
 **Q**: How can environment variables be passed to a jq program?  How can a jq program be parameterized?
 
-**A**: (1) In jq version 1.4, the primary mechanisms for passing in parameters and/or environment variables are the --arg and --argfile command-line options, e.g. at a Mac or Linux prompt:
+**A**: (1) In jq version 1.4, the primary mechanisms for passing in parameters and/or environment variables are the `--arg` and `--argfile` command-line options, e.g. at a Mac or Linux prompt:
 
 ```
 $ jq -n -r --arg x abc '$x, ("def" as $x | $x), $x' 
@@ -375,7 +375,7 @@ There are alternatives that may be (very marginally) more efficient. Assuming th
 
 **Q**: How can I strip off those pesky double-quotation marks?
 
-**A**: To output strings without quotation marks, consider using the "-r" (--raw-output) option of the jq command.  Within a jq program, if s is a string that has outer quotation marks (e.g. "\"abc\"") then using a sufficiently recent version of jq, `s[1:-1]` will do the job; otherwise try `s | s[1:length-1]`.  
+**A**: To output strings without quotation marks, consider using the "-r" (`--raw-output`) option of the jq command.  Within a jq program, if s is a string that has outer quotation marks (e.g. "\"abc\"") then using a sufficiently recent version of jq, `s[1:-1]` will do the job; otherwise try `s | s[1:length-1]`.  
 
 To check whether `s[1:-1]` is supported in your version of jq, try this at the command-line prompt (_$_ for Mac/Linux, _>_ for Windows):
 
@@ -461,7 +461,7 @@ yields:
 {"a":1,"b":[{"C":2}]}
 ```
 
-***Q**:* How can I sort an inner array of an object?  How can I sort all the arrays in a JSON entity?  How can I modify a deeply nested array?
+**Q**: How can I sort an inner array of an object?  How can I sort all the arrays in a JSON entity?  How can I modify a deeply nested array?
 
 **A**: If the path to the inner entity is known, one can use `|=` as illustrated here:
 
@@ -686,11 +686,11 @@ If you're feeling at all adventurous, try this at the command-line prompt ($):
 
     $ jq -n '[1][-1]'
 
-**Q**: How can I "slurp" from a secondary file?  Is there way to "slurp" a file using the --argfile option?  What is the --slurpfile option introduced in jq 1.5?
+**Q**: How can I "slurp" from a secondary file?  Is there way to "slurp" a file using the `--argfile` option?  What is the `--slurpfile` option introduced in jq 1.5?
 
-**A**: jq normally reads data from "stdin" or the file specified on the command line, e.g. `jq . PRIMARY.json`.  In jq 1.4, the --argfile option allows one to read data from one or more secondary files: the contents of the file will be slurped if and only if it contains more than one JSON entity.
+**A**: jq normally reads data from "stdin" or the file specified on the command line, e.g. `jq . PRIMARY.json`.  In jq 1.4, the `--argfile` option allows one to read data from one or more secondary files: the contents of the file will be slurped if and only if it contains more than one JSON entity.
 
-In jq 1.5, the --slurpfile option has been added to allow one to read the contents of an entire file of JSON entities as an array, e.g. `jq -n --slurpfile a SECONDARY.json '$a | length'` will report how many JSON items were read from the file named SECONDARY.json.  The --slurpfile option always slurps the contents of the specified file, even if it is empty.
+In jq 1.5, the `--slurpfile` option has been added to allow one to read the contents of an entire file of JSON entities as an array, e.g. `jq -n `--slurpfile` a SECONDARY.json '$a | length'` will report how many JSON items were read from the file named SECONDARY.json.  The `--slurpfile` option always slurps the contents of the specified file, even if it is empty.
 
 ### Support for Regular Expressions
 
