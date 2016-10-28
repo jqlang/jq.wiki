@@ -789,7 +789,7 @@ $ jq -n '{a: 1}'
 
 Thus you may be able to use `jq -n -f FILENAME` to convert nearly-valid JSON to JSON.
 
-**Q**: How can I convert not quiet valid JSON to JSON?
+**Q**: How can I convert not-quite-valid JSON to JSON?  How can I read a file which consists of JSON and comments?
 
 **A**: Here are brief descriptions of some command-line tools that can be used to
 convert not-quite-valid JSON to JSON. Some of these can be used to remove
