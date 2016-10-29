@@ -705,6 +705,16 @@ $ jq -n '"Is 1 a digit?" | test("\\d")'
 true
 ```
 
+**Q**: How can I eliminate all control characters in all strings, wherever they occur?
+
+**A**: 
+
+    walk(if type == "string" then gsub("\\p{Cc}"; "") else . end)
+
+This will excise ASCII and Latin-1 control characters, and illustrates that some Unicode character classes can be specified.
+
+If your jq does not have `walk/1`, simply include its definition (easily available on the web) before its invocation.
+
 **Q**: Where is the regex (regular expression) documentation?
 
 **A**: jq uses the PCRE mode of the Oniguruma regex engine.  A copy of the relevant authoritative documentation is at [[Docs-for-Oniguruma-Regular-Expressions-(RE.txt)]]; the "master" version is at [RE](https://raw.githubusercontent.com/kkos/oniguruma/master/doc/RE).
