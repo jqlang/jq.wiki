@@ -711,7 +711,7 @@ true
 
     walk(if type == "string" then gsub("\\p{Cc}"; "") else . end)
 
-This will excise ASCII and Latin-1 control characters, and illustrates that some Unicode character classes can be specified.
+This will excise ASCII and Latin-1 control characters, and illustrates that Unicode character classes can be specified using the abbreviated forms (here "Cc" rather than "Control").
 
 If your jq does not have `walk/1`, simply include its definition (easily available on the web) before its invocation.
 
