@@ -603,6 +603,9 @@ If you want to compare the performance of a builtin with an alternative definiti
 
 **A**: A jq extension for PHP is available from https://github.com/kjdev/php-ext-jq
 
+**Q**: What language bindings are available for node.js?
+
+**A**: https://github.com/sanack/node-jq
 #### Forums
 
 **Q**: Where can I get additional help?
