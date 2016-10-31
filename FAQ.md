@@ -88,16 +88,16 @@ For example:
 **A**: Here is an example showing how embedded spaces in the values can be handled in the context of a bash shell:
 
     $ x=(1 "a b" 2)
-    $ jq -nR  --arg words "$(printf '%s\\0' "${x[@]}")" '$words[0:-2] | split("\\0")'
+    $ jq -n --argjson args "$(printf '\"%s\"\n' "${x[@]}" | jq -s)" '$args'
     [
       "1",
       "a b",
       "2"
     ]
 
-This approach is applicable so long as none of the values contains "\0".  The subexpression `[0:-2]` removes the trailing "\0".  To use NUL as the separator, consider:
+This approach is applicable so long as none of the values contains a newline character.  To use NUL as the separator, consider:
 
-    $ jq -n --argjson words "$(printf '%s\0' "${x[@]}" | jq -Rc 'split("\u0000")')" '$words'
+    $ jq -n --argjson args "$(printf '%s\0' "${x[@]}" | jq -Rc 'split("\u0000")')" '$args'
     [
       "1",
       "a b",
