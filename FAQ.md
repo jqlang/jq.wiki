@@ -54,6 +54,14 @@ If you have a recipe to share, please add it to the [[Installation]] page on thi
 
 ### General Questions
 
+**Q**: Where can I get additional help?
+
+**A**:
+* For usage questions, try stackoverflow.com, where the `jq` tag is used for for jq-related questions.
+You can browse jq questions at http://stackoverflow.com/questions/tagged/jq or google using the terms site:stackoverflow.com jq
+* Here at github, you can browse this wiki or use the github search engine to search "Issues".  If you believe you have found a bug that has not previously been reported, or if you have an enhancement request that has not already been made, then please open an issue at https://github.com/stedolan/jq/issues.
+* You can also try the #jq chatroom (http://irc.lc/freenode/%23jq/ and https://webchat.freenode.net/) on freenode IRC http://freenode.net/ 
+
 **Q**: How can "in-place" editing of a JSON file be accomplished? What is jq's equivalent of `sed -i`?
 
 **A**: Currently, jq does not have an option to edit a file "in-place" in the manner of the -i option of sed or ruby. There are several alternatives,
@@ -611,14 +619,6 @@ If you want to compare the performance of a builtin with an alternative definiti
 **Q**: What language bindings are available for node.js?
 
 **A**: https://github.com/sanack/node-jq
-#### Forums
-
-**Q**: Where can I get additional help?
-
-**A**:
-* Here at github, just browse the FAQ/wiki and issues, then open an issue at https://github.com/stedolan/jq/issues if you still need help.
-* Stack Overflow uses the `jq` tag for for jq-related questions, see: http://stackoverflow.com/questions/tagged/jq and you might get help there.
-* You can also try the #jq chatroom (http://irc.lc/freenode/%23jq/ and https://webchat.freenode.net/) on freenode IRC http://freenode.net/ 
 
 #### Projects
 
