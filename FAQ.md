@@ -548,6 +548,11 @@ process
 
 ### Definition of builtins
 
+**Q**: How can I view the definition of a jq builtin function?
+
+**A**: https://github.com/stedolan/jq/blob/master/src/builtin.jq
+
+
 **Q**: How can I circumvent the limitation that `paths/1` does not generate paths to `null`?
 
 **A**: As of July 14 2016, the builtin version of `paths/1` does not generate paths to `null`.
@@ -565,6 +570,7 @@ This definition is written so that anyone who wants to define `conditional_recur
 * `conditional_recurse(f)` is defined in terms of: `def r: (select | f | r);`
 
 See also [#1163](https://github.com/stedolan/jq/issues/1163)
+
 
 **Q**: Is it possible to redefine jq builtins?
 
