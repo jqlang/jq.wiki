@@ -251,6 +251,8 @@ A basic "bigint" library is available at [Bigint.jq](https://gist.github.com/pko
 
 **A**: `acos`, `acosh`, `asin`, `asinh`, `atan`, `atanh`, `cbrt`, `cos`, `cosh`, `exp2`, `exp`, `floor`, `j0`, `j1`, `log10`, `log2`, `log`, `sin`, `sinh`, `sqrt`, `tan`, `tanh`, `tgamma`, `y0`, `y1` – these are the standard mathematical functions available in C.  They are all 0-arity filters.
 
+In addition, the 0-arity filter `length` is defined so that if its input is numeric, its output will be the absolute value of that input; for example: `-1.1 | length` yields `1.1`
+
 As of June 28, 2015, the following are also provided on most platforms and have their standard "libm" definitions:
 `atan2/2`, `hypot/2`, `pow`,/2 `remainder/2`.
 
