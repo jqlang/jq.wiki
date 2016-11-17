@@ -467,7 +467,7 @@ def translate_keys(f):
   walk( if type == "object" then with_entries( .key |= f ) else . end);
 ```
 
-Examples:
+Example 1:
 
 ```
 {"a": 1, "b": [{"c":2}] } | translate_keys( "@" + . )
@@ -478,6 +478,8 @@ yields:
 ```
 {"@a": 1,"@b": [ {"@c":2} ]}
 ```
+
+Example 2:
 
 ```
 {"a": 1, "b": [{"c":2}] } | translate_keys( if . == "c" then "C" else . end )
