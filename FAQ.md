@@ -254,7 +254,7 @@ A basic "bigint" library is available at [Bigint.jq](https://gist.github.com/pko
 In addition, the 0-arity filter `length` is defined so that if its input is numeric, its output will be the absolute value of that input; for example: `-1.1 | length` yields `1.1`
 
 As of June 28, 2015, the following are also provided on most platforms and have their standard "libm" definitions:
-`atan2/2`, `hypot/2`, `pow`,/2 `remainder/2`.
+`atan2/2`, `hypot/2`, `pow`/2, `remainder/2`.
 
 Examples: `atan2(1;1), hypot(3;4), pow(2;3), remainder(5; -2)` yields:
 
@@ -264,6 +264,9 @@ Examples: `atan2(1;1), hypot(3;4), pow(2;3), remainder(5; -2)` yields:
 8
 1
 ```
+
+`nan/0` and `infinite/0` are also defined so that `nan | isnan` and `infinite | isinfinite` evaluate to `true`.
+
 **Q**: How can I recursively eliminate null-valued keys?
 
 **A**: `walk(if type == "object" then with_entries(select(.value != null)) else . end)`
