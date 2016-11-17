@@ -165,6 +165,20 @@ $ echo "${data[0]}"
 "'a\tb'"
 ```
 
+See also the next Q.
+**Q:** How can a stream of JSON texts produced by jq be converted into a bash array of corresponding values?
+
+**A:**
+The following script can be used as a template for populating a bash array, x, with JSON texts.  The key points are the use of the -c option, and the use of the bash idiom `while read -r value; do ... done < <(jq .......)`: 
+
+    #!/bin/bash
+    x=()
+    while read -r value
+    do
+      x+=("$value")
+    done < <(jq -c '.[]' input.json)
+
+
 **Q**: How can environment variables be passed to a jq program?  How can a jq program be parameterized?
 
 **A**: (1) In jq version 1.4, the primary mechanisms for passing in parameters and/or environment variables are the `--arg` and `--argfile` command-line options, e.g. at a Mac or Linux prompt:
