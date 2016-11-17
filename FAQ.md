@@ -166,6 +166,7 @@ $ echo "${data[0]}"
 ```
 
 See also the next Q.
+
 **Q:** How can a stream of JSON texts produced by jq be converted into a bash array of corresponding values?
 
 **A:**
