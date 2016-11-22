@@ -24,10 +24,7 @@ $ brew install bison
 # Ensure that this bison has priority, e.g. by running:
 # ln -s /usr/local/bin/bison ~/bin/bison
 $ brew install oniguruma
-$ mkdir github
-$ cd github
-$ git clone https://github.com/stedolan/jq.git
-$ cd jq; autoreconf -i ; ./configure ; make 
+$ brew install jq
 ```
 
 ### With MacPorts
