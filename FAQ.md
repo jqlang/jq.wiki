@@ -288,7 +288,19 @@ Examples: `atan2(1;1), hypot(3;4), pow(2;3), remainder(5; -2)` yields:
 
 For example, using the above filter, `{"a": {"b": 1, "c": null}}` would be transformed to `{"a": {"b": 1}}` 
 
-Note that `walk` was only introduced as a builtin after jq 1.5 was released.  If your jq does not include `walk`, see below.
+Note that `walk` was only introduced as a builtin after jq 1.5 was released.  If your jq does not include `walk`, simply include its definition before invoking it, or add it to your ~/.jq initialization file:
+
+````
+# Apply f to composite entities recursively, and to atoms
+def walk(f):
+  . as $in
+  | if type == "object" then
+      reduce keys[] as $key
+        ( {}; . + { ($key):  ($in[$key] | walk(f)) } ) | f
+  elif type == "array" then map( walk(f) ) | f
+  else f
+  end;
+````
 
 **Q**: How can I select a specific set of key-value pairs from a JSON object?  How can I use one object as a template for querying another? How can I delete keys from an embedded object?
 
