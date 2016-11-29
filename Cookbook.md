@@ -34,7 +34,7 @@ Example:
 ```
 emits the objects with "id" equal to 2 and 3.
 
-The above can also be used to find the maximal elements of a stream, but if the stream has a very large number of items, then an approach that requires less space would might be warranted.  Here is a stream-oriented function that avoids constructing any arrays:
+The above can also be used to find the maximal elements of a stream, but if the stream has a very large number of items, then an approach that requires less space might be warranted.  Here is a stream-oriented function that avoids constructing any arrays:
 
     def maximals_by(stream; f):
        (reduce stream as $x (null;  ($x|f) as $y | if . == null or . < $y then $y else . end)) as $mx
