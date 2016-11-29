@@ -1,7 +1,7 @@
 For delicacies too choice for the manual. 
 
 TOC
-* [Find the maximal elements of an array](#find-the-maximal-elements-of-an-array)
+* [Find the maximal elements of an array or stream](#find-the-maximal-elements-of-an-array-or-stream)
 * [Emit the ids of JSON objects in a Riak database](#emit-the-ids-of-json-objects-in-a-riak-database)
 * [Filter objects based on the contents of a key](#filter-objects-based-on-the-contents-of-a-key)
 * [Find the most recent object in an S3 bucket](#find-the-most-recent-object-in-an-s3-bucket)
@@ -15,7 +15,7 @@ TOC
 * [Processing a huge JSON array of items](#processing-a-huge-json-array-of-items)
 * [List keys used in any object in a list](#list-keys-used-in-any-object-in-a-list)
 
-### Find the maximal elements of an array ###
+### Find the maximal elements of an array or stream ###
 ```
 # Given an array of values as input, generate a stream of values of the 
 # maximal elements as determined by f.
@@ -33,6 +33,13 @@ Example:
 [ {"a":1, "id":1},  {"a":2, "id":2}, {"a":2, "id":3}, {"a":1, "id":4} ] | maximal_by(.a)
 ```
 emits the objects with "id" equal to 2 and 3.
+
+The above can also be used to find the maximal elements of a stream, but if the stream has a very large number of items, then an approach that requires less space would might be warranted.  Here is a stream-oriented function that avoids constructing any arrays:
+
+    def maximals_by(stream; f):
+       (reduce stream as $x (null;  ($x|f) as $y | if . == null or . < $y then $y else . end)) as $mx
+       | stream
+       | select(f == $mx);
 
 ### Emit the ids of JSON objects in a Riak database ###
 
