@@ -126,11 +126,13 @@ For an external stream of JSON entities (e.g. in a file or from an invocation of
 jq -s .
 ```
 
-jq 1.5 includes the streaming filter `inputs`, which would normally be used in conjunction with the -n option, as in this example:
+jq 1.5 includes the streaming filter `inputs`, which would normally be used in conjunction with the -n option, as in these examples, which produce the same result, namely `[1,2]`:
 
 ```
+$ (echo 1; echo 2) | jq -nc '[inputs]'
+
 $ (echo 1; echo 2) | jq -nc 'reduce inputs as $row ([]; . + [$row])'
-[1,2]
+
 ```
 
 **Q**: What is the equivalent of XPath's `//` expression?  How can I find the value of a given key, no matter how deeply nested the object is? How can I find the path to a slot?
