@@ -727,7 +727,7 @@ See also https://github.com/stedolan/jq/releases
 
 **A**: If a is an array, then the most robust way of accessing the last element is: `a| .[length-1]`.
 To set the last element, either of the following should work in all versions:
-*  `a | .[(a|length) - 1] = value`
+*  `a | .[length - 1] = value`
 *  `a | setpath([length - 1]; value)`
 
 If you're feeling at all adventurous, try this at the command-line prompt ($):
