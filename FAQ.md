@@ -472,7 +472,7 @@ Then the value of `$x` in the jq program would be the string "123".
 
 **Q**:: How can I modify some or all of the keys in a JSON entity, no matter how deeply nested? How can I rename keys programmatically?
 
-**A**: If your jq has `walk/1` as a builtin, then it can be used as described below; otherwise, you can simply include its definition (available e.g. from https://github.com/stedolan/jq/blob/master/src/builtin.jq) in your jq script.
+**A**: If your jq has `walk/1` as a builtin, then it can be used as described below; otherwise, you can simply include its definition (available on this page or, for example, from https://github.com/stedolan/jq/blob/master/src/builtin.jq) in your jq script.
 
 The following filter recursively walks the input JSON entity, changing each encountered key, k, to (`k|filter`), where "filter" is the specified filter, which may be any jq expression. The usual clobbering rules regarding duplicate object keys apply.
 
@@ -588,6 +588,10 @@ def handle: inputs | [., "length is \(length)"] ;
 def process: try handle catch ("Failed", process) ;
 process
 ```
+**Q**: How can one efficiently determine whether a stream is empty or not?
+
+**A**: 
+    def isempty(s): 0 == ((label $l | s | 1, break $go) // 0);
 
 ### Definition of builtins
 
