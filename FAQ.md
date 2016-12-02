@@ -591,7 +591,7 @@ process
 **Q**: How can one efficiently determine whether a stream is empty or not?
 
 **A**: 
-    def isempty(s): 0 == ((label $l | s | 1, break $go) // 0);
+    def isempty(s): 0 == ((label $go | s | 1, break $go) // 0);
 
 ### Definition of builtins
 
