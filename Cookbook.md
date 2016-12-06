@@ -14,6 +14,7 @@ TOC
 * [Processing a large number of lines or JSON entities](#processing-a-large-number-of-lines-or-json-entities)
 * [Processing a huge JSON array of items](#processing-a-huge-json-array-of-items)
 * [List keys used in any object in a list](#list-keys-used-in-any-object-in-a-list)
+* [Import a module and call its functions](#import-a-module-and-call-its-functions)
 
 ### Find the maximal elements of an array or stream ###
 ```
@@ -508,3 +509,13 @@ If you want to obtain a listing of all the keys in all the objects, no matter ho
 For example, given the array: `[{"a": {"b":1}}, {"a": {"c":2}}]`
 
 the previous filter will produce: `["a", "b", "c"]`
+
+### Import a module and call its functions ###
+- Specify search path with `-L <path>` **the path must not be absolute**
+- `import "string" as symbol;` where string is file name of module without an extension
+- `::` is the scope resolution operator, e.g. `builtin::walk`
+
+Example (see [Delete elements from objects recursively]):
+```
+jq -L ./.jq 'import "builtin" as builtin; builtin::walk(if type == "object" then del(.foo) else . end)'
+```
