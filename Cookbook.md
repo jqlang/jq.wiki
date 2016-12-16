@@ -511,11 +511,17 @@ For example, given the array: `[{"a": {"b":1}}, {"a": {"c":2}}]`
 the previous filter will produce: `["a", "b", "c"]`
 
 ### Import a module and call its functions ###
-- Specify search path with `-L <path>` **the path must not be absolute**
-- `import "string" as symbol;` where string is file name of module without an extension
+- Specify search path with `-L <path>` #  the path may be absolute
+- `import "string" as symbol;` # where `string` is file name of the module without the .jq extension
 - `::` is the scope resolution operator, e.g. `builtin::walk`
 
-Example (see [Delete elements from objects recursively]):
+Example:
+
+1. Copy the definition of `walk/1` to $HOME/jq/library.jq (see e.g. https://github.com/stedolan/jq/blob/master/src/builtin.jq)
+
+2. Invoke jq with the -L option:
 ```
-jq -L ./.jq 'import "builtin" as builtin; builtin::walk(if type == "object" then del(.foo) else . end)'
+jq -L $HOME/jq 'import "library" as lib;
+   lib::walk(if type == "object" then del(.foo) else . end)' <<< '{"a":1, "foo": 2}'
 ```
+
