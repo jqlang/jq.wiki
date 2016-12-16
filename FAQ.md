@@ -88,7 +88,7 @@ For example:
 
 For example:
 
-*  http://linux.die.net/man/1/sponge
+*  http://linux.die.net/man/1/sponge (`sponge` is part of GNU `moreutils`)
 *  https://github.com/nicowilliams/inplace
 
 **Q**: How can a variable number of arguments be passed to jq?  How can a bash array of values be passed in to jq as a single argument?
