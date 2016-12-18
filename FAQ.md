@@ -171,8 +171,11 @@ See also the next Q.
 
 **Q:** How can a stream of JSON texts produced by jq be converted into a bash array of corresponding values?
 
-**A:**
-The following script can be used as a template for populating a bash array, x, with JSON texts.  The key points are the use of the -c option, and the use of the bash idiom `while read -r value; do ... done < <(jq .......)`: 
+**A:**  One option would be to use `mapfile`, for example:
+
+    mapfile -t array <<< $(jq -c '.[]' input.json)
+
+An alternative that might be indicative of what to do in other shells is to use `read -r` within a `while` loop. The following bash script populates an array, x, with JSON texts.  The key points are the use of the -c option, and the use of the bash idiom `while read -r value; do ... done < <(jq .......)`: 
 
     #!/bin/bash
     x=()
