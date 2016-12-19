@@ -596,6 +596,17 @@ process
 **A**: 
     def isempty(s): 0 == ((label $go | s | 1, break $go) // 0);
 
+**Q**: How can one set the exit code of jq to signal an error in the event that an attempt is made to access an undefined key? Can the return code be set to 1 on an "out-of-bounds" error? Is there a flag to alter the semantics of array access?
+
+**A**: jq does not have a global flag to alter the behavior of the fundamental operations for accessing the contents of JSON arrays or objects.  If you want an "out-of-bounds" or "key-does-not-exist" error condition to be raised when an attempt to access the value at a non-existent index or key is made, then simply define a function with the desired semantics.  The following function can be used for both arrays and objects:
+
+   # f should be a JSON string (a key name) or integer (an index)
+   def get(f): if def get(f): if has(f) then .[f] else error("\(type) is not defined at \(f)") end;
+
+A similar function can be defined for "put" operations.
+
+If you do not want to be bothered with the error message that would be sent to STDERR if the error condition is raised, you can redirect it to /dev/null (or NUL or perhaps null in a Windows environment), e.g. along the lines of:  jq .... 2> /dev/null
+
 ### Definition of builtins
 
 **Q**: How can I view the definition of a jq builtin function?
