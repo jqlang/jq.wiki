@@ -703,7 +703,7 @@ If you want to compare the performance of a builtin with an alternative definiti
 
 **A**:
 [y2j](https://github.com/wildducktheories/y2j) provides a wrapper called `yq` that uses Python to convert YAML to JSON, runs a jq filter on the JSON, and converts the result JSON back to YAML.
-(any-json)[https://www.npmjs.com/package/any-json] simply converts YAML to JSON.
+[any-json](https://www.npmjs.com/package/any-json) simply converts YAML to JSON.
 
 **Q**:: What other jq-related projects are there?
 
@@ -879,8 +879,10 @@ Thus you may be able to use `jq -n -f FILENAME` to convert nearly-valid JSON to 
 
 **Q**: How can I convert not-quite-valid JSON to JSON?  How can I read a file which consists of JSON and comments?
 
-**A**: Here are brief descriptions of some command-line tools that can be used to
-convert not-quite-valid JSON to JSON. Some of these can be used to remove
+**A**: As noted in the previous _Q_, jq itself can be used to transform nearly-valid JSON to JSON in many instances.  For example, "#" comments can be removed using jq.
+
+Here are brief descriptions of some other command-line tools that can be used to
+convert not-quite-valid JSON to JSON. Some of these can also be used to remove
 comments.  
 
 ##### jsonlint 
