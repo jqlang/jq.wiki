@@ -21,13 +21,16 @@
 
 **A**: Anyone with a GitHub account.
 
+
 **Q**: Who wrote this FAQ?
 
 **A**: Various contributors, see the page's history.  Any user is welcomed to add their FAQ, even without an answer.
 
+
 **Q**: Who wrote the rest of this wiki?
 
 **A**: Mostly the authors/maintainers.
+
 
 **Q**: Can I add to the [jq Cookbook](Cookbook)?
 
@@ -39,14 +42,17 @@
 
 **A**: To create a jq executable from source requires a C development environment with a recent version of bison (3.0 or newer), but if you can't get a recent-enough bison you can use the `--disable-maintainer-mode` option to `./configure`.  See <http://stedolan.github.io/jq/download> for details.  To get regexp support you'll also need to have Oniguruma installed.
 
+
 **Q**: How do I install oniguruma?
 
 **A**: On a Mac, we recommend `brew install oniguruma`. For Linux, use your package manager to find oniguruma-dev or oniguruma-devel.  (See also the next FAQ regarding the location of the libonig library.)  All else failing, download oniguruma from <https://github.com/kkos/oniguruma/archive/master.zip> or <https://web.archive.org/web/http://www.geocities.jp/kosako3/oniguruma/> and consult the INSTALL file.
 If you have a recipe to share, please add it to the [[Installation]] page on this wiki.  
 
+
 **Q**: When I run `make`, I get error messages such as "undefined reference to OnigSyntaxPerl\_NG".
 
 **A**: The Oniguruma library may have been installed in a directory that the standard jq installation process does not know about.  For example, jq may be expecting the libonig library to be /usr/local/lib64/libonig.so.2 but it might instead be located in /usr/local/lib/.  If this is the case, a simple workaround is to create symbolic links for all the libonig\* files and then run ./configure again. 
+
 
 **Q**: Are there any complete recipes for installing jq from source?
 
@@ -600,8 +606,8 @@ process
 
 **A**: jq does not have a global flag to alter the behavior of the fundamental operations for accessing the contents of JSON arrays or objects.  If you want an "out-of-bounds" or "key-does-not-exist" error condition to be raised when an attempt to access the value at a non-existent index or key is made, then simply define a function with the desired semantics.  The following function can be used for both arrays and objects:
 
-   # f should be a JSON string (a key name) or integer (an index)
-   def get(f): if def get(f): if has(f) then .[f] else error("\(type) is not defined at \(f)") end;
+    # f should be a JSON string (a key name) or integer (an index)
+    def get(f): if def get(f): if has(f) then .[f] else error("\(type) is not defined at \(f)") end;
 
 A similar function can be defined for "put" operations.
 
