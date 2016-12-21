@@ -3,6 +3,7 @@
 * [FAQ and Wiki Authors](#faq-and-wiki-authors)
 * [Installation](#installation)
 * [General Questions](#general-questions)
+* [Numbers](#numbers)
 * [Definition of builtins](#definition-of-builtins)
 * [Related Resources](#related-resources)
     + [Editor Bindings](#editor-bindings)
@@ -265,33 +266,6 @@ curl ..... | jq -s -R '.[1+index("("): rindex(")")] | fromjson' | jq .....
 
 **A**: The expression `.[]` emits a stream of the input object's values; if necessary they can be wrapped into an array by writing `[ .[] ]`.  See also `map_values/1` in the manual.
 
-**Q**: What are the largest (smallest) numbers that jq can handle?  Does "overflow" cause an error?
-
-**A**: Currently, jq does not include "bigint" support.  Very large integers will be converted to a floating point approximation.  The largest number that can be reliably used as an integer is 2^53 (9,007,199,254,740,992).  The largest floating point value is about 1.79e+308 and the smallest is about 1e-323. 
-
-In general, arithmetic operations do not raise errors, except that in jq 1.5, division by 0 does result in an error.  In jq 1.4, 1/0 prints out as 1.7976931348623157e+308, and `0 * (1/0)` evaluates to `null`. 
-
-A basic "bigint" library is available at [Bigint.jq](https://gist.github.com/pkoppstein/d06a123f30c033195841).
-
-**Q**: What mathematical functions are supported?
-
-**A**: `acos`, `acosh`, `asin`, `asinh`, `atan`, `atanh`, `cbrt`, `cos`, `cosh`, `exp2`, `exp`, `floor`, `j0`, `j1`, `log10`, `log2`, `log`, `sin`, `sinh`, `sqrt`, `tan`, `tanh`, `tgamma`, `y0`, `y1` – these are the standard mathematical functions available in C.  They are all 0-arity filters.
-
-In addition, the 0-arity filter `length` is defined so that if its input is numeric, its output will be the absolute value of that input; for example: `-1.1 | length` yields `1.1`
-
-As of June 28, 2015, the following are also provided on most platforms and have their standard "libm" definitions:
-`atan2/2`, `hypot/2`, `pow`/2, `remainder/2`.
-
-Examples: `atan2(1;1), hypot(3;4), pow(2;3), remainder(5; -2)` yields:
-
-```
-0.7853981633974483
-5
-8
-1
-```
-
-`nan/0` and `infinite/0` are also defined so that `nan | isnan` and `infinite | isinfinite` evaluate to `true`.
 
 **Q**: How can I recursively eliminate null-valued keys?
 
@@ -622,6 +596,46 @@ If you do not want to be bothered with the error message that would be sent to S
 Another is to use `to_entries`, e.g.
 
     ["a","b"] | to_entries[] | [.key, .value]
+
+### Numbers
+
+**Q**: Why does jq convert floating-point integers (such as 2.0) to plain integers (2)? Why isn't the precision of numbers preserved?  
+
+**A**: The jq parser converts JSON numbers to IEEE 754 64-bit values.  The original JSON representation is lost. For numbers that are very large or very small in magnitude, the loss of precision will be significant.
+
+**Q**: Why do 1E1000 and `infinite` both print as 1.7976931348623157e+308 ? Why does `nan` print as `null`?
+
+**A**: The JSON number 1E1000 is represented internally as the IEEE 754 value for infinity, which prints as shown.  However, the jq expression `infinite == 1.7976931348623157e+308` returns `false`.  To test whether a jq numeric value is equal to `infinite`, you can use the filter `isinfinite`.  The jq filter `nan` evaluates to the IEEE value for NaN, which prints as `null`.
+
+
+
+**Q**: What are the largest (smallest) numbers that jq can handle?  Does "overflow" cause an error?
+
+**A**: Currently, jq does not include "bigint" support.  Very large integers will be converted to a floating point approximation.  The largest number that can be reliably used as an integer is 2^53 (9,007,199,254,740,992).  The largest floating point value is about 1.79e+308 and the smallest is about 1e-323. 
+
+In general, arithmetic operations do not raise errors, except that in jq 1.5, division by 0 does result in an error.  In jq 1.4, 1/0 prints out as 1.7976931348623157e+308, and `0 * (1/0)` evaluates to `null`. 
+
+A basic "bigint" library is available at [Bigint.jq](https://gist.github.com/pkoppstein/d06a123f30c033195841).
+
+**Q**: What mathematical functions are supported?
+
+**A**: `acos`, `acosh`, `asin`, `asinh`, `atan`, `atanh`, `cbrt`, `cos`, `cosh`, `exp2`, `exp`, `floor`, `j0`, `j1`, `log10`, `log2`, `log`, `sin`, `sinh`, `sqrt`, `tan`, `tanh`, `tgamma`, `y0`, `y1` – these are the standard mathematical functions available in C.  They are all 0-arity filters.
+
+In addition, the 0-arity filter `length` is defined so that if its input is numeric, its output will be the absolute value of that input; for example: `-1.1 | length` yields `1.1`
+
+As of June 28, 2015, the following are also provided on most platforms and have their standard "libm" definitions:
+`atan2/2`, `hypot/2`, `pow`/2, `remainder/2`.
+
+Examples: `atan2(1;1), hypot(3;4), pow(2;3), remainder(5; -2)` yields:
+
+```
+0.7853981633974483
+5
+8
+1
+```
+
+`nan/0` and `infinite/0` are also defined so that `nan | isnan` and `infinite | isinfinite` evaluate to `true`.
 
 ### Definition of builtins
 
