@@ -5,7 +5,7 @@ TOC
 * [Generator Expressions in Assignment Right-Hand Sides](#generator-expressions-in-assignment-right-hand-sides)
 * [Backtracking (`empty`) in Assignment RHS Expressions and Reductions](#backtracking-empty-in-assignment-rhs-expressions-and-reductions)
 * [Multi-arity Functions and Comma/Semi-colon Confusability](#multi-arity-functions-and-commasemi-colon-confusability)
-* [index/1 is byte-oriented but match/1 is codepoint-oriented](#index1-is-byte-oriented-but-match1-is-codepoint-oriented)
+* [`index/1` is byte-oriented but `match/1` is codepoint-oriented](#index1-is-byte-oriented-but-match1-is-codepoint-oriented)
 
 ### foo.bar vs. .foo.bar
 
@@ -47,8 +47,17 @@ Ditto.  `.a=empty` and `.a|=empty` behave differently.  `1 | reduce 2 as $stuff 
 
 One character, big difference.
 
-### index/1 is byte-oriented but match/1 is codepoint-oriented
+### `index/1` is byte-oriented but `match/1` is codepoint-oriented
 
-Given strings as input, the index family of filters (index, rindex,
-indices) return byte-oriented offsets.  For codepoint-oriented
-offsets, use match/1 or match/2.
+Given strings as input, the `index` family of filters (`index`, `rindex`,
+`indices`) return byte-oriented offsets.  For codepoint-oriented
+offsets, use `match/1` or `match/2`.  
+
+For example:
+
+    $ jq -cn '"aéb" | [., index("b")]'
+    ["aéb",3]
+    $ jq -cn '"a\u00e9b" | [., index("b")]'
+    ["aéb",3]
+    $ jq -cn '"a\u00e9b" | match("b").offset'
+    2 
