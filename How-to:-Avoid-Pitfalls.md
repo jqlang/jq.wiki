@@ -5,12 +5,13 @@ TOC
 * [Generator Expressions in Assignment Right-Hand Sides](#generator-expressions-in-assignment-right-hand-sides)
 * [Backtracking (`empty`) in Assignment RHS Expressions and Reductions](#backtracking-empty-in-assignment-rhs-expressions-and-reductions)
 * [Multi-arity Functions and Comma/Semi-colon Confusability](#multi-arity-functions-and-commasemi-colon-confusability)
+* [index/1 is byte-oriented but match/1 is codepoint-oriented](#index1-is-byte-oriented-but-match1-is-codepoint-oriented)
 
 ### foo.bar vs. .foo.bar
 
-`foo.bar` means: call `foo` and then get the value at the `"bar"` key of the output(s) of `foo`.
+`foo.bar` is short for `foo | .bar` and means: call `foo` and then get the value at the `"bar"` key of the output(s) of `foo`.
 
-`.foo.bar` means: get the value at the `"foo"` key of `.` and then get the value at the `"bar"` key of that.
+`.foo.bar` is short for `.foo | .bar` and means: get the value at the `"foo"` key of `.` and then get the value at the `"bar"` key of that.
 
 One character, big difference.
 
@@ -45,3 +46,9 @@ Ditto.  `.a=empty` and `.a|=empty` behave differently.  `1 | reduce 2 as $stuff 
 `foo(a,b)` is NOT the same as `foo(a;b)`.  If `foo/1` and `foo/2` are defined then you'll silently get the wrong behavior.  For example, `foo(1,2)` is a call to `foo/1` with a single argument consisting of the expression `1,2`, while `foo(1;2)` is a call to `foo/2` with two arguments: the expressions `1`, and `2`.
 
 One character, big difference.
+
+### index/1 is byte-oriented but match/1 is codepoint-oriented
+
+Given strings as input, the index family of filters (index, rindex,
+indices) return byte-oriented offsets.  For codepoint-oriented
+offsets, use match/1 or match/2.
