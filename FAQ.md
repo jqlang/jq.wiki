@@ -805,6 +805,12 @@ true
 
 This will excise ASCII and Latin-1 control characters from all strings (other than key names), and illustrates that Unicode character classes can be specified using the abbreviated forms (here "Cc" rather than "Control").
 
+The following filter will excise all control characters from all strings, including key names:
+
+    walk(if type == "string" then gsub("\\p{Cc}"; "")
+         elif type == "object" then with_entries( .key |= gsub("\\p{Cc}"; "") )
+         else . end)
+
 If your jq does not have `walk/1`, simply include its definition (easily available on the web) before its invocation.
 
 **Q**: Where is the regex (regular expression) documentation?
