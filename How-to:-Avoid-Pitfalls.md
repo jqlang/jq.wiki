@@ -1,3 +1,11 @@
+TOC
+
+* [foo.bar vs. .foo.bar](#foobar-vs-foobar)
+* [Cartesian Products](#cartesian-products)
+* [Generator Expressions in Assignment Right-Hand Sides](#generator-expressions-in-assignment-right-hand-sides)
+* [Backtracking (`empty`) in Assignment RHS Expressions and Reductions](#backtracking-empty-in-assignment-rhs-expressions-and-reductions)
+* [Multi-arity Functions and Comma/Semi-colon Confusability](#multi-arity-functions-and-commasemi-colon-confusability)
+
 ### foo.bar vs. .foo.bar
 
 `foo.bar` means: call `foo` and then get the value at the `"bar"` key of the output(s) of `foo`.
