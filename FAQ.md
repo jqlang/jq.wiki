@@ -882,7 +882,7 @@ Thus you may be able to use `jq -n -f FILENAME` to convert nearly-valid JSON to 
 **A**: As noted in the previous _Q_, jq itself can be used to transform nearly-valid JSON to JSON in many instances.  For example, "#" comments can be removed using jq.
 
 Here are brief descriptions of some other command-line tools that can be used to
-convert not-quite-valid JSON to JSON. Some of these can also be used to remove
+convert "not-quite JSON" to JSON. Some of these can also be used to remove
 comments.  
 
 ##### jsonlint 
