@@ -587,15 +587,21 @@ A similar function can be defined for "put" operations.
 
 If you do not want to be bothered with the error message that would be sent to STDERR if the error condition is raised, you can redirect it to /dev/null (or NUL or perhaps null in a Windows environment), e.g. along the lines of:  jq .... 2> /dev/null
 
-**Q**: How can I print the items in an array together with their indices? Given an array, a, of elements a[i], how can I generate the array with elements [i, a[i]]?
+**Q**: How can I print the items in an array together with their indices? Given an array, a, of elements a[i], how can I generate the array with elements [i, a[i]]?  How can I add a counter to a stream of items?
 
 **A**: One approach is to use `range`, e.g.
 
-    ["a","b"] |range(0; length) as $i | [$i, .[$i]]`
+    ["a","b"] | range(0; length) as $i | [$i, .[$i]]`
 
 Another is to use `to_entries`, e.g.
 
     ["a","b"] | to_entries[] | [.key, .value]
+
+Assuming your jq has `foreach`, you can adopt a stream-oriented approach using the technique illustrated by this generic filter:
+
+    # Given a stream, s, of values, emit a stream of [id, value] pairs,
+    # where id is a counter starting with the given number
+    def counts(s; start): foreach s as $value (start-1; .+1; [., $value]);
 
 ### Numbers
 
