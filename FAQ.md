@@ -64,7 +64,7 @@ If you have a recipe to share, please add it to the [[Installation]] page on thi
 **Q**: Where can I get additional help?
 
 **A**:
-* For usage questions, try stackoverflow.com, where the `jq` tag is used for for jq-related questions.
+* For usage questions, try stackoverflow.com, where the `jq` tag is used for jq-related questions.
 You can browse jq questions at http://stackoverflow.com/questions/tagged/jq or google using the terms site:stackoverflow.com jq
 * Here at github, you can browse this wiki or use the github search engine to search "Issues".  If you believe you have found a bug that has not previously been reported, or if you have an enhancement request that has not already been made, then please open an issue at https://github.com/stedolan/jq/issues.
 * You can also try the #jq chatroom (http://irc.lc/freenode/%23jq/ and https://webchat.freenode.net/) on freenode IRC http://freenode.net/ 
