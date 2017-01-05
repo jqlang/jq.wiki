@@ -597,7 +597,7 @@ Another is to use `to_entries`, e.g.
 
     ["a","b"] | to_entries[] | [.key, .value]
 
-Assuming your jq has `foreach`, you can adopt a stream-oriented approach using the technique illustrated by this generic filter:
+If your `jq` has `foreach`, then for streams, you can adopt the technique illustrated by this generic filter:
 
     # Given a stream, s, of values, emit a stream of [id, value] pairs,
     # where id is a counter starting with the given number
@@ -817,7 +817,7 @@ The following filter will excise all control characters from all strings, includ
          elif type == "object" then with_entries( .key |= gsub("\\p{Cc}"; "") )
          else . end)
 
-If your jq does not have `walk/1`, simply include its definition (easily available on the web) before its invocation.
+If your jq does not have `walk/1`, simply include its definition (search for 'def walk' on this page) before its invocation.
 
 **Q**: Where is the regex (regular expression) documentation?
 
