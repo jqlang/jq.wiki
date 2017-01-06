@@ -5,6 +5,7 @@
 * [General Questions](#general-questions)
 * [Numbers](#numbers)
 * [Definition of builtins](#definition-of-builtins)
+* ["or" versus "//"](#or-versus-)
 * [Related Resources](#related-resources)
     + [Editor Bindings](#editor-bindings)
     + [Language Bindings](#language-bindings)
@@ -678,6 +679,51 @@ For example, if you wanted to redefine `paths` in accordance with the definition
 If you want to compare the performance of a builtin with an alternative definition, you can simply redefine it.  For example, you could compare the following definition with the definition of `first/1` in the [builtin.jq](https://github.com/stedolan/jq/blob/master/src/builtin.jq) file:
 
     def first(g): label $pipe | g | ., break $pipe;
+
+### "or" versus "//"
+
+**Q**: What is the difference between the binary operators "or" and "//" ?
+
+**A**: Both have a short-circuit behavioral semantics, but the two
+operators are otherwise very different.  In a nutshell, given two expressions, A and B:
+
+    "A // B" either produces the truthy elements of A if there are any, or else the entire stream B.
+
+    "A or B" produces a (possibly empty) stream of boolean values that is computed in an entirely different way,
+    namely as the concatenation of the streams a1 or B, a2 or B ...
+
+(A JSON value is said to be "falsey" if it is null or false, and "truthy" otherwise.)
+
+Here are the details regarding "A or B":
+
+(i) If a and b are expressions each producing a single JSON value, then
+
+    "a or b" evaluates to true if a is truthy or if b is truthy, and false otherwise. 
+
+(ii) If A is a (possibly empty) stream then:
+
+    A or empty evaluates to A
+    empty or A evaluates to empty
+
+(iii) If A and B are expressions producing non-empty streams of values, (a1, ...) and (b1 ...) respectively, then:
+
+    'A or B' produces the concatenation of the streams: a1 or B, a2 or B, ...,
+    
+where `ai or B` evaluates to true if ai is truthy, and otherwise to the boolean stream: 
+
+    false or b1, false or b2, ...
+
+#### Example 1:
+
+    (null,1) or (2,3)
+ 
+produces (true, true, true) - the first two values come from evaluating `null or (2,3)`, and the third comes from evaluating `1 or (2,3)`.
+
+#### Example 2:
+
+    (null, 1, null,2) // (10, 20)
+
+produces (1, 2)
 
 ### Related Resources
 
