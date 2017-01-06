@@ -687,10 +687,12 @@ If you want to compare the performance of a builtin with an alternative definiti
 **A**: Both have a short-circuit behavioral semantics, but the two
 operators are otherwise very different.  In a nutshell, given two expressions, A and B:
 
-    "A // B" either produces the truthy elements of A if there are any, or else the entire stream B.
+    "A // B" either produces the truthy elements of A if there are any,
+    or else the entire stream B.
 
-    "A or B" produces a (possibly empty) stream of boolean values that is computed in an entirely different way,
-    namely as the concatenation of the streams a1 or B, a2 or B ...
+    "A or B" produces a (possibly empty) stream of boolean values that 
+    is computed in an entirely different way, namely as the concatenation
+    of the streams a1 or B, a2 or B ...
 
 (A JSON value is said to be "falsey" if it is null or false, and "truthy" otherwise.)
 
