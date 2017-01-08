@@ -811,7 +811,7 @@ See also https://github.com/stedolan/jq/releases
 
 **Q**: What alternatives are there to `.["key"]` for accessing the value of a key?
 
-**A**: If `"KEY"` is an object key without special characters, then all versions of jq allow `.KEY` as an alternative to `.["KEY"]`. In addition, `."KEY"` is supported in 1.4+.
+**A**: If `"KEY"` is an object key beginning with an alphabetic character and composed entirely of alphanumeric characters (it being understood that `_` counts here as an alphabetic character), then all versions of jq allow `.KEY` as an alternative to `.["KEY"]`. In addition, `."KEY"` is supported in 1.4+.
 
 **Q**: In which version are regular expressions available?
 
