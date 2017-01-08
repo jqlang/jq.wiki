@@ -11,20 +11,30 @@ Below are some "recipes", such as using Homebrew, or building from source.
 ## Mac OSX
 
 ### With Homebrew
-These instructions assume you want to install jq from the "master" branch.
 
 First, check that homebrew is available, e.g. by typing: `which brew`
-For details about installing homebrew, see http://brew.sh
 
-Next:
+(For details about installing homebrew, see http://brew.sh)
+
+Next, ensure `homebrew` itself is uptodate:
+
+    $ brew update
+
+If you just want to install the homebrew version of jq:
+
+    $ brew install jq
+
+The following instructions assume you want to install jq from the "master" branch.
 
 ```
-$ brew update
 $ brew install bison
 # Ensure that this bison has priority, e.g. by running:
 # ln -s /usr/local/bin/bison ~/bin/bison
 $ brew install oniguruma
-$ brew install jq
+$ mkdir github		
+$ cd github		
+$ git clone https://github.com/stedolan/jq.git		
+$ cd jq; autoreconf -i ; ./configure ; make 
 ```
 
 ### With MacPorts
