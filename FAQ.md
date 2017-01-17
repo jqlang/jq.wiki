@@ -774,6 +774,7 @@ produces (1, 2)
 
 **A**: 
 * https://jqplay.org - an online "playground" for interacting with a jq interpreter
+* [jqplay](https://gist.github.com/pkoppstein/b9d4085703944114e72fbe4afcd7d0d1) - a bash script that facilitates exploring JSON documents interactively
 * https://github.com/bmatsuo/jqsh - "an interactive wrapper"
 * https://github.com/ljos/jq-mode - emacs major mode that also provides interactive editing of JSON files.
 
