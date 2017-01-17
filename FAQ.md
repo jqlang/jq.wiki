@@ -598,11 +598,15 @@ If you do not want to be bothered with the error message that would be sent to S
 
 **A**: One approach is to use `range`, e.g.
 
-    ["a","b"] | range(0; length) as $i | [$i, .[$i]]`
+    ["a","b"] | range(0; length) as $i | [$i, .[$i]]
 
 Another is to use `to_entries`, e.g.
 
     ["a","b"] | to_entries[] | [.key, .value]
+
+Yet another is to use `transpose`, e.g.
+
+    ["a","b"] | [[range(0; length)], .] | transpose[]
 
 If your `jq` has `foreach`, then for streams, you can adopt the technique illustrated by this generic filter:
 
