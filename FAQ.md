@@ -690,6 +690,17 @@ If you want to compare the performance of a builtin with an alternative definiti
 
     def first(g): label $pipe | g | ., break $pipe;
 
+**Q**: Why does map_values(select(...)) produce the wrong result in my program? How can I use map_values/1 to delete keys?
+
+**A**: `map_values(f)` is currently defined as `.[] |= f`, and therefore `map_values(select(g))` will emit the empty stream if select(g) is empty. This is generally not what is intended.
+
+If you want to use `map_values/1` to delete keys, then the following alternative definition has much to recommend it:
+
+    def map_values(f):
+      with_entries( [.value|f] as $v | select( $v|length == 1) | .value = $v[0] ) ;
+
+You may wish to include this in your ~/.jq file or standard jq library.
+
 ### "or" versus "//"
 
 **Q**: What is the difference between the binary operators "or" and "//" ?
