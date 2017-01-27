@@ -37,6 +37,12 @@ $ git clone https://github.com/stedolan/jq.git
 $ cd jq; autoreconf -i ; ./configure ; make 
 ```
 
+If the `autoreconf -i` command fails with error messages such as the following:
+
+> /usr/local/bin/glibtoolize: line 401: /usr/local/Library/ENV/4.3/sed: No such file or directory
+
+then either try running `brew upgrade libtool`, or create a link from the directory in the error messages to /usr/bin/sed
+ 
 ### With MacPorts
 
 jq version 1.5 has been available from [MacPorts](https://www.macports.org/) since August 21, 2015.  Once MacPorts has been installed, run: `sudo port install jq`
