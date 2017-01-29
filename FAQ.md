@@ -353,6 +353,9 @@ $ jq -cn '[0,10,20] | delpaths([[1]])'
 
 $ jq -cn '[0,10,20] | .[1] = null | map(select(.!=null))'
 [0,20]
+
+$ jq -cn '[0,10,20] | [.[0,2]]'
+[0,20]
 ```
 
 **Q**: How can I merge two JSON objects?
