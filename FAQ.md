@@ -360,7 +360,21 @@ $ jq -cn '[0,10,20] | [.[0,2]]'
 
 **Q**: How can I merge two JSON objects?
 
-**A**: The `+` operator can always be used to merge two objects, but `+` resolves conflicts simply by ignoring the conflicting values in the left-hand-side operand.  The `*` operator is also available (see the jq Manual for details).  To resolve conflicting values, say v1 and v2, by combining the two values into an array, see [this gist](https://gist.github.com/pkoppstein/5eac78d3e9618cfabd7d).  The "combine" filter defined there achieves commutativity and associativity by using "unique".
+**A**: The `+` operator can always be used to merge two objects, but `+` resolves conflicts simply by ignoring the conflicting values in the left-hand-side operand.  The `*` operator is also available (see the jq Manual for details).  To resolve conflicting values, say v1 and v2, by combining the two values into an array, see [this gist](https://gist.github.com/pkoppstein/5eac78d3e9618cfabd7d).  The "combine" filter defined there achieves commutativity and associativity by using "unique".  See also the next Q&A.
+
+**Q**: How can I convert an array of objects into an object of corresponding arrays? How can I meld an array of objects, $a, into a single object with keys, $k, such that .[$k][$i] is $a[$i][$k]?
+
+    def meld: . as $in | reduce (add|keys[]) as $k ({}; .[$k] = ($in | [map(.[$k])]));
+
+Example:
+
+    [{a:1,b:10}, {a:2,c:3}] | meld
+
+produces:
+
+    {"a":[[1,2]],"b":[[10,null]],"c":[[null,3]]}
+
+**A**:
 
 **Q**: How can I create and initialize an array of a specific size? An _m_ by _n_ matrix?
 
