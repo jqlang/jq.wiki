@@ -364,9 +364,9 @@ $ jq -cn '[0,10,20] | [.[0,2]]'
 
 **Q**: How can I convert an array of objects into an object of corresponding arrays? How can I meld an array of objects, $a, into a single object with keys, $k, such that .[$k][$i] is $a[$i][$k]?
 
-    def meld: . as $in | reduce (add|keys[]) as $k ({}; .[$k] = ($in | [map(.[$k])]));
-
 **A**:
+
+    def meld: . as $in | reduce (add|keys[]) as $k ({}; .[$k] = ($in | [map(.[$k])]));
 
 Example:
 
