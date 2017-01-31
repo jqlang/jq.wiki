@@ -5,6 +5,7 @@ TOC
 * [Emit the ids of JSON objects in a Riak database](#emit-the-ids-of-json-objects-in-a-riak-database)
 * [Filter objects based on the contents of a key](#filter-objects-based-on-the-contents-of-a-key)
 * [Find the most recent object in an S3 bucket](#find-the-most-recent-object-in-an-s3-bucket)
+* [Sort by numeric values extracted from text](#sort-by-numeric-values-extracted-from-text)
 * [Add an element to an object array](#add-an-element-to-an-object-array)
 * [Zip column headers with their rows](#zip-column-headers-with-their-rows)
 * [Delete elements from objects recursively](#delete-elements-from-objects-recursively)
@@ -105,6 +106,14 @@ Note: use a semi-colon (";") to separate the arguments of `test`.
 $ json=`aws s3api list-objects --bucket my-bucket-name`
 $ echo "$json" | jq '.Contents | max_by(.LastModified) | {Key}' 
 ```
+### Sort by numeric values extracted from text ###
+
+Say you have an array of objects with an "id" key and a text value that embeds a numeric ID among other text, and you want to sort by that numeric ID:
+
+```
+sort_by(.id|scan("[0-9]*$")|tonumber)
+```
+
 ### Add an element to an object array  ###
 
 Given an array of objects, I want to add another key to all elements in each of those objects based on existing keys:
