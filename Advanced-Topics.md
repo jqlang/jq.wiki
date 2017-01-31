@@ -1,7 +1,9 @@
 * [Scope of Symbols](#scope-of-symbols)
 * [Closures](#closures)
 * [Local functions](#local-functions)
+* [Tail-Call Optimization](#tail-call-optimization)
 * [Generators](#generators)
+* [Lazy Evaluation](#lazy-evaluation)
 * [Streams](#streams)
 * [Recursion and Tail Recursion Optimization](#recursion-and-tail-recursion-optimization)
 
