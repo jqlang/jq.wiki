@@ -179,7 +179,7 @@ See also the next Q.
 
 **Q:** How can a stream of JSON texts produced by jq be converted into a bash array of corresponding values?
 
-**A:**  One option would be to use `mapfile`, for example:
+**A:**  One option would be to use `mapfile` (aka `readarray`), for example:
 
     mapfile -t array <<< $(jq -c '.[]' input.json)
 
@@ -333,7 +333,7 @@ See also the preceding question regarding the recursive removal of key-value pai
 
 **A**: One way to rename the keys of an object is to use `with_entries`, e.g.
 
-    with_entries( if .key | contains("-") then .key |= sub("-";".") else . end)'
+    with_entries( if .key | contains("-") then .key |= sub("-";".") else . end)
 
 To rename keys recursively, see the Q defining `translate_keys(f)` below.
 
