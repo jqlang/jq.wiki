@@ -653,7 +653,11 @@ A basic "bigint" library is available at [Bigint.jq](https://gist.github.com/pko
 
 **Q**: What mathematical functions are supported?
 
-**A**: `acos`, `acosh`, `asin`, `asinh`, `atan`, `atanh`, `cbrt`, `cos`, `cosh`, `exp2`, `exp`, `floor`, `j0`, `j1`, `log10`, `log2`, `log`, `sin`, `sinh`, `sqrt`, `tan`, `tanh`, `tgamma`, `y0`, `y1` – these are the standard mathematical functions available in C.  They are all 0-arity filters.
+**A**: The answer varies from version to version, and by platform.  As of Feb 13, 2017 (revision 1c806b), jq has a builtin function, `builtins/0`, that produces an array of strings of the form "FUNCTION/ARITY", one for each builtin function.
+
+The following functions should be generally available:
+
+`acos`, `acosh`, `asin`, `asinh`, `atan`, `atanh`, `cbrt`, `cos`, `cosh`, `exp2`, `exp`, `floor`, `j0`, `j1`, `log10`, `log2`, `log`, `sin`, `sinh`, `sqrt`, `tan`, `tanh`, `tgamma`, `y0`, `y1` – these are the standard mathematical functions available in C.  They are all 0-arity filters.
 
 In addition, the 0-arity filter `length` is defined so that if its input is numeric, its output will be the absolute value of that input; for example: `-1.1 | length` yields `1.1`
 
@@ -672,6 +676,8 @@ Examples: `atan2(1;1), hypot(3;4), pow(2;3), remainder(5; -2)` yields:
 `nan/0` and `infinite/0` are also defined so that `nan | isnan` and `infinite | isinfinite` evaluate to `true`.
 
 ### Definition of builtins
+
+Note: As of Feb 13, 2017 (revision 1c806b), jq has a builtin function, `builtins/0`, that produces an array of strings of the form "NAME/ARITY", one for each builtin function.
 
 **Q**: How can I view the definition of a jq builtin function?
 
