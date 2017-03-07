@@ -366,7 +366,8 @@ $ jq -cn '[0,10,20] | [.[0,2]]'
 
 **A**:
 
-    def meld: . as $in | reduce (add|keys[]) as $k ({}; .[$k] = ($in | [map(.[$k])]));
+    def meld: . as $in | reduce (add|keys[]) as $k ({}; .[$k] = [$in[] | .[$k]]);
+
 
 Example:
 
@@ -374,7 +375,7 @@ Example:
 
 produces:
 
-    {"a":[[1,2]],"b":[[10,null]],"c":[[null,3]]}
+    {"a":[1,2],"b":[10,null],"c":[null,3]}
 
 **Q**: How can I create and initialize an array of a specific size? An _m_ by _n_ matrix?
 
