@@ -8,11 +8,11 @@ Builtins written in jq are just that, with all the power of jq.  Builtins writte
 
 ## Builtins written in jq
 
-Add new jq-coded builtins to (`src/builtin.jq`)[https://github.com/stedolan/jq/blob/master/src/builtin.jq].
+Add new jq-coded builtins to [`src/builtin.jq`](https://github.com/stedolan/jq/blob/master/src/builtin.jq).
 
 That's it. If you've never seen the `def` syntax before, you can check it out in the [jq manual](http://stedolan.github.io/jq/manual).
 
-Of course, after you do this you need to write [[docs and tests]], which in practice means adding a paragraph to the (manual source)[https://github.com/stedolan/jq/blob/master/docs/content/3.manual/manual.yml], which is a YAML file.  Examples from the manual are extracted and used for testing when you run `make check`.
+Of course, after you do this you need to write [[docs and tests]], which in practice means adding a paragraph to the [manual source](https://github.com/stedolan/jq/blob/master/docs/content/3.manual/manual.yml), which is a YAML file.  Examples from the manual are extracted and used for testing when you run `make check`.
 
 ## Builtins written in C
 
