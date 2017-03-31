@@ -986,6 +986,8 @@ jq's streaming parser, however, can be used to convert a JSON object with duplic
 
 **A**: If you want jq to ignore *an error in the input file*, see the **Q** above (search for the italicized text).
 
+jq cannot be instructed to ignore Javascript-style comments, but see the next **Q** about using other tools to filter out such comments.
+
 Apart from the possibility of skipping over invalid input, jq generally expects JSON input to be strictly valid, but JSON literals can be specified in a jq program more flexibly.  For example:
 
 ```
