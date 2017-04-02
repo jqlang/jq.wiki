@@ -782,7 +782,11 @@ produces (1, 2)
 
 #### Language Bindings
 
-**Q**: What bindings are available for Python?
+**Q**: What language bindings are available for Java?
+
+**A**: Java Native Access wrapper https://github.com/bskaggs/jjq . Supported platform is Linux only.
+
+**Q**: What language bindings are available for Python?
 
 **A**:
 
