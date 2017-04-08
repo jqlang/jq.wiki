@@ -484,7 +484,7 @@ foreach (inputs, null) as $line
    if $line == null then . else $line.n // empty end)
 ```
 
-###Processing a huge JSON array of items ###
+### Processing a huge JSON array of items ###
 
 In jq 1.5 there is a `--stream` option that enables a streaming JSON parser.  Streaming can process huge JSON texts incrementally without having to wait until the whole input is parsed. 
 
