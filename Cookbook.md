@@ -357,6 +357,8 @@ To share multiple values without using `eval`, consider setting a bash array var
     2
 ```
 
+This approac will only work for integer values as otherwise the value will contain a single quote in it.
+
 For Windows, here is a .bat file that illustrates two approaches using jq.  In the first example, the name of the variable is determined in the .bat file; in the second example, the name is determined by the jq program:
 ```
 @echo off
