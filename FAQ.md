@@ -7,6 +7,7 @@
 * [Definition of builtins](#definition-of-builtins)
 * ["or" versus "//"](#or-versus-)
 * [Related Resources](#related-resources)
+    + [Tutorials](#tutorials)
     + [Editor Bindings](#editor-bindings)
     + [Language Bindings](#language-bindings)
     + [Forums](#forums)
@@ -773,6 +774,15 @@ produces (true, true, true) - the first two values come from evaluating `null or
 produces (1, 2)
 
 ### Related Resources
+
+#### Tutorials
+
+**Q**: What tutorials are available for jq?
+
+* The "official" tutorial: https://stedolan.github.io/jq/tutorial/
+* "Reshaping JSON with jq": http://programminghistorian.org/lessons/json-and-jq
+
+See also the jq [[Cookbook]].
 
 #### Editor Bindings
 
