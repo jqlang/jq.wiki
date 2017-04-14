@@ -351,13 +351,15 @@ $ jq -r '@sh "a=\(.a) b=\(.b)"' | while read -r line; do eval "$line"; ...; done
 
 To share multiple values without using `eval`, consider setting a bash array variable, e.g.
 ```
-    vars=( $(jq -n -r '[1,2] | .[] | @sh' ) )
+    vars=( $(jq -n -r '[1,2.3, null, "abc"] | .[] | @sh' ) )
     for f in "${vars[@]}"; do echo "$f" ; done
     1
-    2
+    2.3
+    null
+    'abc'
 ```
 
-This approac will only work for integer values as otherwise the value will contain a single quote in it.
+This approach will only work if the values are all single tokens, as in the example.  In general, it is better to use `jq -c` to emit each value on a line separately; they can then be read using `mapfile` or one at a time.
 
 For Windows, here is a .bat file that illustrates two approaches using jq.  In the first example, the name of the variable is determined in the .bat file; in the second example, the name is determined by the jq program:
 ```
