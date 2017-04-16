@@ -11,7 +11,7 @@ TOC
 ### `nan`, `NaN` and null
 `nan` is a jq value representing IEEE NaN, but it prints as `null`.  
 
-`NaN` is recognized in JSON text and is also understood to represented IEEE NaN.
+`NaN` is recognized in JSON text and is also understood to represent IEEE NaN.
 
 Use `isnan` to test whether a jq value is identical to IEEE NaN.
 
