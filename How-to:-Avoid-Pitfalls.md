@@ -1,6 +1,6 @@
 TOC
 
-* [`nan`, `NaN`, `inf`, `Inf`, `infinite` and null](#nan-NaN-inf-Inf-infinite-and-null)
+* [`nan`, `NaN`, `inf`, `Inf`, `infinite` and null](#nan-nan-inf-inf-infinite-and-null)
 * [`foo.bar` vs `.foo.bar`](#foobar-vs-foobar)
 * [Cartesian Products](#cartesian-products)
 * [Generator Expressions in Assignment Right-Hand Sides](#generator-expressions-in-assignment-right-hand-sides)
