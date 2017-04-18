@@ -72,7 +72,7 @@ Generator expressions in assignment RHS expressions are likely to surprise users
 
 ### Backtracking (`empty`) in Assignment RHS Expressions and Reductions.
 
-Ditto.  `.a=empty` and `.a|=empty` behave differently.  `1 | reduce 2 as $stuff (3; empty)` produces null, which might be surprising.  These behaviors are not well-defined and may change in a future release.
+Ditto.  `.a=empty` and `.a|=empty` behave differently.  In jq 1.5 and earlier, `1 | reduce 2 as $stuff (3; empty)` produces null, which might be surprising.  Since jq 1.5, this has changed -- the result is now 3.
 
 ### Multi-arity Functions and Comma/Semi-colon Confusability
 
