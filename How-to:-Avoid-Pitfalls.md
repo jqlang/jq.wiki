@@ -1,6 +1,6 @@
 TOC
 
-* [`nan`, `NaN` and null](#nan-NaN-and-null)
+* [`nan`, `NaN`, `inf`, `Inf`, `infinite` and null](#nan-NaN-inf-Inf-infinite-and-null)
 * [`foo.bar` vs `.foo.bar`](#foobar-vs-foobar)
 * [Cartesian Products](#cartesian-products)
 * [Generator Expressions in Assignment Right-Hand Sides](#generator-expressions-in-assignment-right-hand-sides)
@@ -8,7 +8,7 @@ TOC
 * [Multi-arity Functions and Comma/Semi-colon Confusability](#multi-arity-functions-and-commasemi-colon-confusability)
 * [`index/1` is byte-oriented but `match/1` is codepoint-oriented](#index1-is-byte-oriented-but-match1-is-codepoint-oriented)
 
-### `nan`, `NaN` and null
+### `nan`, `NaN`, `inf`, `Inf`, `infinite` and null
 `nan` is a jq value representing IEEE NaN, but it prints as `null`.  
 
 `NaN` is recognized in JSON text and is also understood to represent IEEE NaN.
@@ -27,6 +27,17 @@ Here are some illustrative examples:
     true
 
     $ jq -n 'nan | isnan'
+    true
+
+Similar comments apply to the jq value `infinite`, and the admissible values `inf` and `Inf`:
+
+    $ echo Inf | jq isinfinite
+    true
+
+    $ echo inf | jq isinfinite
+    true
+
+    $ jq -n 'infinite | isinfinite'
     true
 
 ### `foo.bar` vs `.foo.bar`
