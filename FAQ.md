@@ -898,6 +898,29 @@ If you're feeling at all adventurous, try this at the command-line prompt ($):
 
 In jq 1.5, the `--slurpfile` option has been added to allow one to read the contents of an entire file of JSON entities as an array, e.g. `jq -n `--slurpfile` a SECONDARY.json '$a | length'` will report how many JSON items were read from the file named SECONDARY.json.  The `--slurpfile` option always slurps the contents of the specified file, even if it is empty.
 
+
+**Q**: What backwards-incompatible changes have been made since the release of jq 1.5?
+
+**A**: The following listing may be incomplete.
+
+* `empty` on RHS of `|=` and in `reduce`
+
+In jq 1.5 and earlier, expressions such as
+
+    {a:1} | .a |= empty
+    reduce 2 as $x (3; empty)
+
+produced `null`. This was surprising and not very useful.
+
+As the result of a change introduced on January 30, 2017:
+
+     $ jq -n '{a:1} | .a |= empty'
+     {}
+
+     $ jq -n 'reduce 2 as $x (3; empty)'
+     3
+
+
 ### Support for Regular Expressions
 
 Regex support was added soon after the release of jq 1.4.
