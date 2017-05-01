@@ -67,7 +67,7 @@ can be retrieved using:
 
 or even more succinctly:
 ```
-.store | .[ keys[] ]
+.store[]
 ```
 
 ### Illustrative Object
