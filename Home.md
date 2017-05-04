@@ -11,7 +11,7 @@ The supplementary documentation on this wiki is currently structured as follows:
 
 * [FAQ](FAQ)
 * [jq Cookbook](Cookbook)
-* [Advanced Topics](Advanced Topics)
+* [Advanced Topics](Advanced-Topics)
 * [jq Internals](./Internals:-introduction)
 
 Users should also peruse the [Pitfalls](./How-to:-Avoid-Pitfalls) page.
