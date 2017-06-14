@@ -65,7 +65,7 @@ If you have a recipe to share, please add it to the [[Installation]] page on thi
 ### Caveats
 **Q**: Is . really a JSON pretty-printer?
 
-**A**: Yes and no.  jq will by default pretty-print the JSON it holds in memory, but numbers in the the result may differ significantly from the corresponding numbers presented as input. Specifically, the jq parser interprets JSON numbers as IEEE 754 64-bit numbers, so loss of precision and other changes can result. 
+**A**: Yes and no.  jq will by default pretty-print the JSON it holds in memory, but numbers in the result may differ significantly from the corresponding numbers presented as input. Specifically, the jq parser interprets JSON numbers as IEEE 754 64-bit numbers, so loss of precision and other changes can result. 
 
 **Q**: Can jq be used as a JSON validator?
 
