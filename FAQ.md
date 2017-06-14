@@ -2,6 +2,7 @@
 
 * [FAQ and Wiki Authors](#faq-and-wiki-authors)
 * [Installation](#installation)
+* [Caveats](#caveats)
 * [General Questions](#general-questions)
 * [Numbers](#numbers)
 * [Definition of builtins](#definition-of-builtins)
@@ -60,6 +61,15 @@ If you have a recipe to share, please add it to the [[Installation]] page on thi
 **Q**: Are there any complete recipes for installing jq from source?
 
 **A**: See the main README for jq, and the [[Installation]] wiki page.
+
+### Caveats
+**Q**: Is . really a JSON pretty-printer?
+
+**A**: Yes and no.  jq will by default pretty-print the JSON it holds in memory, but numbers in the the result may differ significantly from the corresponding numbers presented as input. Specifically, the jq parser interprets JSON numbers as IEEE 754 64-bit numbers, so loss of precision and other changes can result. 
+
+**Q**: Can jq be used as a JSON validator?
+
+**A**: Strictly speaking, no. Although jq is fairly strict about what it accepts, there is currently no "strict" mode, and jq will quietly accept some not-strictly-valid JSON texts, e.g. `00` is mapped to `0`.  See also the subsection on [numbers](https://github.com/stedolan/jq/wiki/FAQ#numbers) below.  However jq can be very helpful in pinpointing discrepancies from JSON.
 
 ### General Questions
 
