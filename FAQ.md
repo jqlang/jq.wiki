@@ -617,7 +617,7 @@ process
 **A**: jq does not have a global flag to alter the behavior of the fundamental operations for accessing the contents of JSON arrays or objects.  If you want an "out-of-bounds" or "key-does-not-exist" error condition to be raised when an attempt to access the value at a non-existent index or key is made, then simply define a function with the desired semantics.  The following function can be used for both arrays and objects:
 
     # f should be a JSON string (a key name) or integer (an index)
-    def get(f): if def get(f): if has(f) then .[f] else error("\(type) is not defined at \(f)") end;
+    def get(f): if has(f) then .[f] else error("\(type) is not defined at \(f)") end;
 
 A similar function can be defined for "put" operations.
 
