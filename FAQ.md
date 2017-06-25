@@ -133,7 +133,7 @@ This approach is applicable so long as none of the values contains a newline cha
 
 **Q**: Is jq's `sort` stable?
 
-**A**: As of January 18, 2016 (7835a72), the builtin `sort` filter is stable; prior to that, stability was platform-dependent.
+**A**: As of January 18, 2016 (7835a72), the builtin `sort` filter is stable; prior to that, stability was platform-dependent. This means that stability is NOT guaranteed in jq 1.5 or earlier.  
 
 **Q**: How can a stream of JSON entities be collected together in an array?
 
