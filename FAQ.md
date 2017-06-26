@@ -851,7 +851,7 @@ See also the jq [[Cookbook]].
 
 **A**: It may be possible to convert the objects to JSON using `json5` (https://github.com/json5/json5), about which some further details are given below.
 
-**
+
 **Q**:: What other jq-related projects are there?
 
 **A**:
