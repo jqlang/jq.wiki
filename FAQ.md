@@ -423,9 +423,9 @@ The "else" clause cannot be omitted, but you can write your own "if-then-else" f
 
 **Q**: How does one append an element to an array?
 
-**A**: If a is an array, then `a + [e]` will result in a copy of `a` with `e` appended to it.  This is often seen in the expressions such as `. + [e]`.
+**A**: If a is an array, then `a + [e]` will result in a copy of `a` with `e` appended to it.  This is often seen in expressions such as `. + [e]`.
 
-There are alternatives that may be (very marginally) more efficient. Assuming that a is an array, these expressions will also produce `a + [e]`:
+There are alternatives that may be (very marginally) more efficient. Assuming that `a` is an array, these expressions will also produce `a + [e]`:
 
      a | setpath( [length] ; e )
     
