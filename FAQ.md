@@ -843,6 +843,15 @@ See also the jq [[Cookbook]].
 [y2j](https://github.com/wildducktheories/y2j) provides a wrapper called `yq` that uses Python to convert YAML to JSON, runs a jq filter on the JSON, and converts the result JSON back to YAML.
 [any-json](https://www.npmjs.com/package/any-json) simply converts YAML to JSON.
 
+**Q**: How can I use jq to process HTML?
+
+**A**: First convert the HTML to JSON, e.g. using `pup` (https://github.com/ericchiang/pup).
+
+**Q**: How can I use jq to process JavaScript objects that are not JSON but are specified in accordance with the ECMAScript standard?
+
+**A**: It may be possible to convert the objects to JSON using `json5` (https://github.com/json5/json5), about which some further details are given below.
+
+**
 **Q**:: What other jq-related projects are there?
 
 **A**:
