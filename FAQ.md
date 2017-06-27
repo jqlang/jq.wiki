@@ -851,7 +851,7 @@ See also the jq [[Cookbook]].
 
 **Q**: How can I use jq to process JavaScript objects that are not JSON but are specified in accordance with the ECMAScript standard?
 
-**A**: It may be possible to convert the objects to JSON using `json5` (https://github.com/json5/json5), about which some further details are given below.
+**A**: It may be possible to convert the objects to JSON using `json5` (https://github.com/json5/json5), about which some further details are given below. Consider also using the `JSON.stringify()` function of your favorite JavaScript interpreter.
 
 
 **Q**:: What other jq-related projects are there?
