@@ -164,9 +164,9 @@ The corresponding expression in jq is `..`, which yields a stream; it is typical
     $ jq -nc '[{},{"book":10}] | .. | .book? // empty'
     10
 
-Similarly, the jq expression for finding all the paths to "book" nodes is `path(..|book?//empty)`; for example:
+Similarly, the jq expression for finding all the paths to "book" nodes is `path(..|book? // empty)`; for example:
 
-    $ jq -nc '[{},{"book":1}] | path(..| .book?//empty)'
+    $ jq -nc '[{},{"book":1}] | path(..| .book? // empty)'
     [1,"book"]
 
 
@@ -418,8 +418,9 @@ Or you could just write `select(TEST) | VALUE`.
 
 The "else" clause cannot be omitted, but you can write your own "if-then-else" filter.  A particularly useful complement to `select` is `when/2` defined as follows:
 
-    def when(COND; ACTION): if COND?//null then ACTION else . end;
+    def when(COND; ACTION): if COND? // null then ACTION else . end;
 
+Thus, for example, `0 | when(empty; 1)` emits 0.
 
 **Q**: How does one append an element to an array?
 
