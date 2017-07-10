@@ -166,9 +166,12 @@ The corresponding expression in jq is `..`, which yields a stream; it is typical
 
 Similarly, the jq expression for finding all the paths to "book" nodes is `path(..|book? // empty)`; for example:
 
-    $ jq -nc '[{},{"book":1}] | path(..| .book? // empty)'
+    $ jq -nc '[{},{"book":1}] | path(.. | .book? // empty)'
     [1,"book"]
 
+To find all the paths to objects which have a key named "book":
+    $ jq -nc '[{},{"book":1}] | path(.. | select(type == "object" and has("book")))'
+    [1]
 
 **Q**: How to extract parts of JSON into shell variables?
 
