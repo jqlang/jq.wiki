@@ -649,6 +649,15 @@ If your `jq` has `foreach`, then for streams, you can adopt the technique illust
     # where id is a counter starting with the given number
     def counts(s; start): foreach s as $value (start-1; .+1; [., $value]);
 
+**Q**: Does jq support JSONL (JSON Lines)? How can I sort a stream of JSON objects by some key?
+
+**A**: Yes.  One way to read a stream of JSON entities is to use the -s ("slurp") option.  The key to producing JSON Lines is the -c ("compact") option.  
+
+To convert a JSON array into a stream of its elements, simple pipe it into `.[]`. In some cases, one can simplify " exp | .[]" to "exp[]" as in the following example, which shows how to sort a stream of JSON objects by some key:
+
+    jq -s -c 'sort_by(.id)[]'
+
+**A**:
 ### Numbers
 
 **Q**: Why does jq convert floating-point integers (such as 2.0) to plain integers (2)? Why isn't the precision of numbers preserved?  
