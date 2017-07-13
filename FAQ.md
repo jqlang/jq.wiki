@@ -653,7 +653,7 @@ If your `jq` has `foreach`, then for streams, you can adopt the technique illust
 
 **A**: Yes.  One way to read a stream of JSON entities is to use the -s ("slurp") option.  The key to producing JSON Lines is the -c ("compact") option.  
 
-To convert a JSON array into a stream of its elements, simple pipe it into `.[]`. In some cases, one can simplify " exp | .[]" to "exp[]" as in the following example, which shows how to sort a stream of JSON objects by some key:
+To convert a JSON array into a stream of its elements, simply pipe it into `.[]`. In many cases, one can simplify " _ | .[]" to just "_[]" as in the following example, which shows how to sort a stream of JSON objects by some key:
 
     jq -s -c 'sort_by(.id)[]'
 
