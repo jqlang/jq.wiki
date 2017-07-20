@@ -131,6 +131,8 @@ This approach is applicable so long as none of the values contains a newline cha
       "2"
     ]
 
+As of February 25, 2017, a variable number of JSON arguments can be passed to jq on the command line using the -"-args" and/or "--jsonargs" command-line options.  See the [manual](https://stedolan.github.io/jq/manual/) for details.
+
 **Q**: Is jq's `sort` stable?
 
 **A**: As of January 18, 2016 (7835a72), the builtin `sort` filter is stable; prior to that, stability was platform-dependent. This means that stability is NOT guaranteed in jq 1.5 or earlier.  
