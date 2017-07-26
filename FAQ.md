@@ -821,7 +821,9 @@ See also the jq [[Cookbook]].
 
 **Q**: What language bindings are available for Java?
 
-**A**: Java Native Access wrapper https://github.com/bskaggs/jjq . Supported platform is Linux only.
+**A**: 
+* https://github.com/eiiches/jackson-jq
+* Java Native Access wrapper https://github.com/bskaggs/jjq . Supported platform is Linux only.
 
 **Q**: What language bindings are available for Python?
 
