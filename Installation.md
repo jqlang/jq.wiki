@@ -7,6 +7,8 @@ Below are some "recipes", such as using Homebrew, or building from source.
 * [Mac OSX](#mac-osx)
 * [Build from source](#or-build-from-source)
 * [Windows with choco](#windows-with-choco)
+* [Windows using Appveyor](#windows-usingappveyor)
+* [With Docker](#with-docker)
 
 ## Mac OSX
 
@@ -98,6 +100,14 @@ choco install jq
 ```
 On one machine, the above command installed jq at /cygdrive/c/ProgramData/chocolatey/bin/jq
 
+## Windows using Appveyor
+A wide range of versions of jq are available as jq.exe files from Appveyor. 
+First visit the following page to determine which version you want:
+https://ci.appveyor.com/project/stedolan/jq/history
+
+Then click on the link immediately below the "Pull request" link corresponding to the version you want.
+
+Next, click on the first link under "JOB NAME", and then click on the "ARTIFACTS" link. 
 ## With Docker
 ### Directly install the release binary with Dockerfile:
 
