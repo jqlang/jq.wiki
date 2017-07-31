@@ -998,7 +998,7 @@ If your jq does not have `walk/1`, simply include its definition (search for 'de
 
 **Q**: How are named capture variables used?
 
-**A**: Here are two examples. In both, it is assumed that the shell allows single quotation marks to be used for quoting a string.
+**A**: Here are three examples. It is assumed in all cases that the shell allows single quotation marks to be used for quoting a string.
 
 In the first example, we want to extract the numeric prefix of a "semantic version" specification:
 ```
@@ -1009,7 +1009,16 @@ The result:
 ```
 "0.2.1"
 ```
-In the second example, notice the use of the form `\(.NAME)` in the "to-string":
+
+To capture the variables as a JSON object, use `capture/1`:
+
+    echo '{"VERSION": "0.2.1-alpha+abxc23"}' |
+      jq '.VERSION | capture("(?<vers>[0-9]+\\.[0-9]+\\.[0-9]+).*")'
+    {
+      "vers": "0.2.1" 
+    }
+
+In the last example, notice the use of the form `\(.NAME)` in the "to-string":
 
 ```
 $ jq -n '"abc" | sub( "(?<head>^.)(?<tail>.*)"; "\(.head)-\(.tail)")'
