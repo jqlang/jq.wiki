@@ -7,7 +7,7 @@ Below are some "recipes", such as using Homebrew, or building from source.
 * [Mac OSX](#mac-osx)
 * [Build from source](#or-build-from-source)
 * [Windows with choco](#windows-with-choco)
-* [Windows using Appveyor](#windows-usingappveyor)
+* [Windows using Appveyor](#windows-using-appveyor)
 * [With Docker](#with-docker)
 
 ## Mac OSX
