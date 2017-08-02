@@ -44,7 +44,7 @@
 
 **Q**: On Windows, how can I install a more recent version of jq than is available using choco, without having to build from source?
 
-**A**: A wide range of versions of jq are available as jq.exe files from Appveyor.  See the [Installation](Installation) page for further details.
+**A**: A wide range of versions of jq are available as jq.exe files from Appveyor.  See the [Installation](Installation#windows-using-appveyor) page for further details.
 
 **Q**: What are the pre-requisites for compiling and installing jq from GitHub?
 
