@@ -945,6 +945,8 @@ In jq 1.5, the `--slurpfile` option has been added to allow one to read the cont
 
 **A**: The following listing may be incomplete.
 
+* The idiom `.foo?//empty` must now be written with a space immediately following the question mark, e.g. `.foo? //empty`
+
 * `empty` on RHS of `|=` and in `reduce`
 
 In jq 1.5 and earlier, expressions such as
