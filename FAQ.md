@@ -911,6 +911,14 @@ In the following:
 
 See also https://github.com/stedolan/jq/releases
 
+**Q**: In which versions of jq is the ordering of the keys of an object preserved?
+
+**A**: In jq 1.3, the keys are sorted, e.g. 
+
+    jq -n '{b:1, a:2} | to_entries[].key'
+
+produces the stream: "a" "b". In jq 1.4 and later, the ordering is preserved.  Note that `keys/0` sorts the keys; to avoid this, `keys_unsorted` was introduced in jq 1.5.
+
 **Q**: What alternatives are there to `.["key"]` for accessing the value of a key?
 
 **A**: If `"KEY"` is an object key beginning with an alphabetic character and composed entirely of alphanumeric characters (it being understood that `_` counts here as an alphabetic character), then all versions of jq allow `.KEY` as an alternative to `.["KEY"]`. In addition, in jq 1.4+, the form `."KEYNAME"` is supported for any valid key name.
