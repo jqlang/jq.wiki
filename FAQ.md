@@ -992,7 +992,7 @@ true
 
     walk(if type == "string" then gsub("\\p{Cc}"; "") else . end)
 
-This will excise ASCII and Latin-1 control characters from all strings (other than key names), and illustrates that Unicode character classes can be specified using the abbreviated forms (here "Cc" rather than "Control").
+This will excise ASCII and Latin-1 control characters from all strings (other than key names), and illustrates that [Unicode character categories](http://www.fileformat.info/info/unicode/category/index.htm) can be specified using the abbreviated forms (here "Cc" rather than "Control").
 
 The following filter will excise all control characters from all strings, including key names:
 
