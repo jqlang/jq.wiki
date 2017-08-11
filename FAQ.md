@@ -605,9 +605,9 @@ Example output:
 
 **A**: Yes, though in general, preprocessing (e.g. using hjson or any-json) would be preferable.  Also, there are more options if you have jq 1.5.
 
-If you do not have jq 1.5, then consider using the -R option to read each line as text.  If each JSON entity is on a separate line (as is often the case with log files, for example), then you can use a filter such as `fromjson? // "sorry"` to ensure that each line will always yield a JSON entity.
+If you do not have jq 1.5 or later, then consider using the -R option to read each line as text.  If each JSON entity is on a separate line (as is often the case with log files, for example), then you can use a filter such as `fromjson? // "sorry"` to ensure that each line will always yield a JSON entity.
 
-If you have jq 1.5, there are two additional techniques. 
+If you have jq 1.5 or later, there are two additional techniques. 
 
 The first uses the `--seq` option, documented in the manual.  Here is an illustration:
 
