@@ -661,13 +661,15 @@ If your `jq` has `foreach`, then for streams, you can adopt the technique illust
 
 **Q**: Does jq support JSONL (JSON Lines)? How can I sort a stream of JSON objects by some key?
 
-**A**: Yes.  One way to read a stream of JSON entities is to use the -s ("slurp") option.  The key to producing JSON Lines is the -c ("compact") option.  
+**A**: Yes, because jq is stream-oriented.
 
-To convert a JSON array into a stream of its elements, simply pipe it into `.[]`. In many cases, one can simplify " _ | .[]" to just "_[]" as in the following example, which shows how to sort a stream of JSON objects by some key:
+One way to convert JSONL input to a JSON array is to use the -s ("slurp") option.  If your jq has `inputs`, then that may also be helpful in processing JSONL input.
+
+The key to producing JSON Lines is the -c ("compact") option.  To convert a JSON array into a stream of its elements, simply pipe it into `.[]`. In many cases, one can simplify " _ | .[]" to just "_[]" as in the following example, which shows how to sort a stream of JSON objects by some key:
 
     jq -s -c 'sort_by(.id)[]'
 
-**A**:
+
 ### Numbers
 
 **Q**: Why does jq convert floating-point integers (such as 2.0) to plain integers (2)? Why isn't the precision of numbers preserved?  
