@@ -114,6 +114,10 @@ For example:
 *  http://linux.die.net/man/1/sponge (`sponge` is part of GNU `moreutils`)
 *  https://github.com/nicowilliams/inplace
 
+**Q**: How can I "zip" two arrays together?  Why doesn't jq have a "zip" function for zipping together two arrays?
+
+**A**: Use `transpose/0`, which has more functionality than the typical "zip" function.
+
 **Q**: How can a variable number of arguments be passed to jq?  How can a bash array of values be passed in to jq as a single argument?
 
 **A**: Here is an example showing how embedded spaces in the values can be handled in the context of a bash shell:
