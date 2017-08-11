@@ -748,9 +748,7 @@ See also [#1163](https://github.com/stedolan/jq/issues/1163)
 
 For example, if you wanted to redefine `paths` in accordance with the definition of `allpaths` in the previous Q, you could simply add the appropriate definition (`def paths: ...`) before any invocation of `paths`.
 
-If you want to compare the performance of a builtin with an alternative definition, you can simply redefine it.  For example, you could compare the following definition with the definition of `first/1` in the [builtin.jq](https://github.com/stedolan/jq/blob/master/src/builtin.jq) file:
-
-    def first(g): label $pipe | g | ., break $pipe;
+If you want to compare the performance of a builtin with an alternative definition, you can simply redefine it.  
 
 **Q**: Why does map_values(select(...)) produce the wrong result in my program? How can I use map_values/1 to delete keys?
 
