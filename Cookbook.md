@@ -4,6 +4,7 @@ TOC
 * [Find the maximal elements of an array or stream](#find-the-maximal-elements-of-an-array-or-stream)
 * [Emit the ids of JSON objects in a Riak database](#emit-the-ids-of-json-objects-in-a-riak-database)
 * [Filter objects based on the contents of a key](#filter-objects-based-on-the-contents-of-a-key)
+* [Filter objects based on tags in an array](#filter-objects-based-on-tags-in-an-array)
 * [Find the most recent object in an S3 bucket](#find-the-most-recent-object-in-an-s3-bucket)
 * [Sort by numeric values extracted from text](#sort-by-numeric-values-extracted-from-text)
 * [Add an element to an object array](#add-an-element-to-an-object-array)
@@ -99,6 +100,43 @@ $ echo "$json" | jq -c 'map( select(.genre | test("HOUSE"; "i")))'
 ```
 
 Note: use a semi-colon (";") to separate the arguments of `test`.
+
+
+### Filter objects based on tags in an array ###
+
+Expanding on [Filter objects based on the contents of a key](#filter-objects-based-on-the-contents-of-a-key), starting with an array of objects each of which contains an array of tags, the purpose of this section is to show how to write clauses to select items based on the presence or absence of a tag in the array and some pitfalls.
+
+
+Selecting all items that have the tag:
+```sh
+$ json='[ { "name": "Item 1", "tags": [ { "name": "TAG" }, { "name": "Not-TAG" } ] }, { "name": "Item 2", "tags": [ { "name": "Not-TAG" } ] } ]'
+$ echo "$json" | jq -c 'map(select([ .tags[] | .name == "TAG" ] | any))'
+[{"name":"Item 1","tags":[{"name":"TAG"},{"name":"Not-TAG"}]}]
+```
+The select clause will evaluate each element in the tags array via `[ .tags[] | .name == "TAG" ]` creating an array of boolean values where a `true` value means a tag matched and then applies the `any` filter meaning any match will get the item selected (effectively, a boolean OR on all the elements of the array).
+
+If the tags are unique, the clause can be written as `select(.tags[] | .name == "TAG")` with the same results but if a matching tag is repeated, the item will appear once per instance of the tag.
+```sh
+$ json='[ { "name": "Item 1", "tags": [ { "name": "TAG" }, { "name": "TAG" }, { "name": "Not-TAG" } ] }, { "name": "Item 2", "tags": [ { "name": "Not-TAG" } ] } ]'
+$ echo "$json" | jq -c 'map(select(.tags[] | .name == "TAG"))'
+[{"name":"Item 1","tags":[{"name":"TAG"},{"name":"TAG"},{"name":"Not-TAG"}]},{"name":"Item 1","tags":[{"name":"TAG"},{"name":"TAG"},{"name":"Not-TAG"}]}]
+```
+
+Selecting all items that DO NOT have the tag:
+```sh
+$ json='[ { "name": "Item 1", "tags": [ { "name": "TAG" }, { "name": "Not-TAG" } ] }, { "name": "Item 2", "tags": [ { "name": "Not-TAG" } ] } ]'
+$ echo "$json" | jq -c 'map(select([ .tags[] | .name != "TAG" ] | all))'
+[{"name":"Item 2","tags":[{"name":"Not-TAG"}]}]
+```
+
+Like in the previous example, `[ .tags[] | .name != "TAG" ]` builds an array of boolean values where `true` means a tag does not match and then applying the filter `all` so that only those with exactly zero matching tags are selected.
+In this case, using the `all` filter and the array creation is necessary because any non-matching tag would get a copy of the item selected.
+```sh
+$ json='[ { "name": "Item 1", "tags": [ { "name": "TAG" }, { "name": "Not-TAG" }, { "name": "Not-TAG" } ] }, { "name": "Item 2", "tags": [ { "name": "Not-TAG" } ] } ]'
+$ echo "$json" | jq -c 'map(select(.tags[] | .name != "TAG"))'
+[{"name":"Item 1","tags":[{"name":"TAG"},{"name":"Not-TAG"},{"name":"Not-TAG"}]},{"name":"Item 1","tags":[{"name":"TAG"},{"name":"Not-TAG"},{"name":"Not-TAG"}]},{"name":"Item 2","tags":[{"name":"Not-TAG"}]}]
+```
+
 
 ### Find the most recent object in an S3 bucket ###
 
