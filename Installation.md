@@ -39,6 +39,10 @@ $ git clone https://github.com/stedolan/jq.git
 $ cd jq; autoreconf -i ; ./configure ; make 
 ```
 
+If you wish to build without oniguruma, then run configure as follows:
+
+    ./configure -with-oniguruma=no
+
 If the `autoreconf -i` command fails with error messages such as the following:
 
 > /usr/local/bin/glibtoolize: line 401: /usr/local/Library/ENV/4.3/sed: No such file or directory
