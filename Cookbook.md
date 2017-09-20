@@ -127,7 +127,7 @@ Using the -c command-line option would result in the following output:
        
 Using `any/2` here is recommended because it allows the search for the matching tag to stop once a match is found.
 
-A less efficient approach would be to use any/0:
+A less efficient approach would be to use ’any/0’:
 
     map(select([ .tags[] | .name == "TAG" ] | any))
 
@@ -149,7 +149,7 @@ To select items that do NOT have have the "TAG" tag, we could use `all/2` or `al
      $ jq -c 'map(select([ .tags[] | .name != "TAG" ] | all))'  input.json
     [{"name":"Item 2","tags":[{"name":"Not-TAG"}]}]
 
-Using `all/2` is slightly more efficient as it avoids the intermediate array.
+Using `all/2` would be more efficient if only because it avoids the intermediate array.
 
 
 ### Find the most recent object in an S3 bucket ###
