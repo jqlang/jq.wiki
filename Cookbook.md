@@ -104,38 +104,52 @@ Note: use a semi-colon (";") to separate the arguments of `test`.
 
 ### Filter objects based on tags in an array ###
 
-Expanding on [Filter objects based on the contents of a key](#filter-objects-based-on-the-contents-of-a-key), starting with an array of objects each of which contains an array of tags, the purpose of this section is to show how to write clauses to select items based on the presence or absence of a tag in the array and some pitfalls.
+In this section, we discuss how to select items from an array of objects each of which has an array of tags, where the selection is based on the presence or absence of a given tag in the array of tags.
 
+For the sake of illustration, suppose the following sample JSON is in a file named input.json:
 
-Selecting all items that have the tag:
-```sh
-$ json='[ { "name": "Item 1", "tags": [ { "name": "TAG" }, { "name": "Not-TAG" } ] }, { "name": "Item 2", "tags": [ { "name": "Not-TAG" } ] } ]'
-$ echo "$json" | jq -c 'map(select([ .tags[] | .name == "TAG" ] | any))'
-[{"name":"Item 1","tags":[{"name":"TAG"},{"name":"Not-TAG"}]}]
-```
-The select clause will evaluate each element in the tags array via `[ .tags[] | .name == "TAG" ]` creating an array of boolean values where a `true` value means a tag matched and then applies the `any` filter meaning any match will get the item selected (effectively, a boolean OR on all the elements of the array).
+    [ { "name": "Item 1",
+        "tags": [{ "name": "TAG" },  { "name": "TAG" }, { "name": "Not-TAG" } ] },
+      { "name": "Item 2",
+        "tags": [ { "name": "Not-TAG" } ] } ]
 
-If the tags are unique, the clause can be written as `select(.tags[] | .name == "TAG")` with the same results but if a matching tag is repeated, the item will appear once per instance of the tag.
-```sh
-$ json='[ { "name": "Item 1", "tags": [ { "name": "TAG" }, { "name": "TAG" }, { "name": "Not-TAG" } ] }, { "name": "Item 2", "tags": [ { "name": "Not-TAG" } ] } ]'
-$ echo "$json" | jq -c 'map(select(.tags[] | .name == "TAG"))'
-[{"name":"Item 1","tags":[{"name":"TAG"},{"name":"TAG"},{"name":"Not-TAG"}]},{"name":"Item 1","tags":[{"name":"TAG"},{"name":"TAG"},{"name":"Not-TAG"}]}]
-```
+Notice that the first item is tagged twice with the tag "TAG".
 
-Selecting all items that DO NOT have the tag:
-```sh
-$ json='[ { "name": "Item 1", "tags": [ { "name": "TAG" }, { "name": "Not-TAG" } ] }, { "name": "Item 2", "tags": [ { "name": "Not-TAG" } ] } ]'
-$ echo "$json" | jq -c 'map(select([ .tags[] | .name != "TAG" ] | all))'
-[{"name":"Item 2","tags":[{"name":"Not-TAG"}]}]
-```
+Here is a jq filter that will select the objects with the tag "TAG":
 
-Like in the previous example, `[ .tags[] | .name != "TAG" ]` builds an array of boolean values where `true` means a tag does not match and then applying the filter `all` so that only those with exactly zero matching tags are selected.
-In this case, using the `all` filter and the array creation is necessary because any non-matching tag would get a copy of the item selected.
-```sh
-$ json='[ { "name": "Item 1", "tags": [ { "name": "TAG" }, { "name": "Not-TAG" }, { "name": "Not-TAG" } ] }, { "name": "Item 2", "tags": [ { "name": "Not-TAG" } ] } ]'
-$ echo "$json" | jq -c 'map(select(.tags[] | .name != "TAG"))'
-[{"name":"Item 1","tags":[{"name":"TAG"},{"name":"Not-TAG"},{"name":"Not-TAG"}]},{"name":"Item 1","tags":[{"name":"TAG"},{"name":"Not-TAG"},{"name":"Not-TAG"}]},{"name":"Item 2","tags":[{"name":"Not-TAG"}]}]
-```
+    map(select( any(.tags[]; .name == "TAG" )))
+
+In words: select an item if any of its tags matches "TAG".
+
+Using the -c command-line option would result in the following output:
+
+    [{"name":"Item 1","tags":[{"name":"TAG"},{"name":"TAG"},{"name":"Not-TAG"}]}]
+       
+Using `any/2` here is recommended because it allows the search for the matching tag to stop once a match is found.
+
+A less efficient approach would be to use any/0:
+
+    map(select([ .tags[] | .name == "TAG" ] | any))
+
+The subexpression `[ .tags[] | .name == "TAG" ]` creates an array of boolean values, where `true` means the corresponding tag matched; this array is then passed as input to the `any` filter to determine whether there is a match.
+
+If the tags are distinct, the subexpression could be written as `select(.tags[] | .name == "TAG")` with the same results; however if this subexpression is used, then the same item will appear as many times as there is a matching tag, as illustrated here:
+
+    $ jq 'map(select(.tags[] | .name == "TAG"))[] | .name'  input.json
+    "Item 1"
+    "Item 1"
+
+**Selecting all items that do NOT have a specific tag**
+
+To select items that do NOT have have the "TAG" tag, we could use `all/2` or `all/0` with the same results:
+
+     $ jq -c 'map(select( all( .tags[]; .name != "TAG") ))'  input.json
+    [{"name":"Item 2","tags":[{"name":"Not-TAG"}]}]
+
+     $ jq -c 'map(select([ .tags[] | .name != "TAG" ] | all))'  input.json
+    [{"name":"Item 2","tags":[{"name":"Not-TAG"}]}]
+
+Using `all/2` is slightly more efficient as it avoids the intermediate array.
 
 
 ### Find the most recent object in an S3 bucket ###
