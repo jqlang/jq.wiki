@@ -26,12 +26,35 @@ If you just want to install the homebrew version of jq:
 
     $ brew install jq
 
-The following instructions assume you want to install jq from the "master" branch.
+The following instructions assume you want to install jq from the "master" branch,
+and that you wish to include regex support. If you do not wish to include regex support
+(that is, if you wish to build jq without oniguruma), then add the "-with-oniguruma=no" option
+to the `configure` command.
+
+(a) If you do not need to install jq in "maintainer mode", then you could proceed as follows:
+
+```
+$ brew install oniguruma
+$ mkdir github		
+$ cd github		
+$ git clone https://github.com/stedolan/jq.git		
+$ cd jq
+$ autoreconf -i --disable-maintainer-mode
+$ ./configure
+$ make 
+```
+
+(b) If you want to install jq in "maintainer mode", then you will need bison version 3, which 
+can be made available by running:
 
 ```
 $ brew install bison
-# Ensure that this bison has priority, e.g. by running:
+# Ensure that this bison has priority, e.g. perhaps by running:
 # ln -s /usr/local/bin/bison ~/bin/bison
+```
+
+Next:
+```
 $ brew install oniguruma
 $ mkdir github		
 $ cd github		
@@ -39,9 +62,7 @@ $ git clone https://github.com/stedolan/jq.git
 $ cd jq; autoreconf -i ; ./configure ; make 
 ```
 
-If you wish to build without oniguruma, then run configure as follows:
-
-    ./configure -with-oniguruma=no
+Notes:
 
 If the `autoreconf -i` command fails with error messages such as the following:
 
