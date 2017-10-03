@@ -48,7 +48,7 @@
 
 **Q**: What are the pre-requisites for compiling and installing jq from GitHub?
 
-**A**: To create a jq executable from source requires a C development environment with a recent version of bison (3.0 or newer), but if you can't get a recent-enough bison you can use the `--disable-maintainer-mode` option to `./configure`.  See <http://stedolan.github.io/jq/download> for details.  To get regexp support you'll also need to have Oniguruma installed.
+**A**: To create a jq executable from source requires a C development environment, preferably with a recent version of bison (3.0 or newer), but if you can't get a recent-enough bison you can use the `--disable-maintainer-mode` option to `./configure`.  See <http://stedolan.github.io/jq/download> for details.  To get regexp support you'll also need to have Oniguruma installed.
 
 
 **Q**: How do I install oniguruma?
