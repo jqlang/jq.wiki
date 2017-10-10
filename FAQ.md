@@ -64,7 +64,7 @@ If you have a recipe to share, please add it to the [[Installation]] page on thi
 
 **Q**: Are there any complete recipes for installing jq from source?
 
-**A**: See the main README for jq, and the [[Installation]] wiki page.
+**A**: See the main [README](https://github.com/stedolan/jq/blob/master/README.md) for jq, and the [[Installation]] wiki page.
 
 ### Caveats
 **Q**: Is . really a JSON pretty-printer?
