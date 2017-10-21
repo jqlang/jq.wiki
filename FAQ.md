@@ -615,14 +615,20 @@ The first uses the `--seq` option, documented in the manual.  Here is an illustr
     1
     3
 
-The second additional technique that is available with jq 1.5 or later uses the try/catch feature, as illustrated here using the `inputs` filter. Note that **jq should in general be invoked with the
--n option for this to work**.
+The second additional technique that is available with jq 1.5 or later uses the try/catch feature. For example, if each line of a file is either a self-contained JSON text or a non-JSON string, we could pretty-print the JSON and convert the non-JSON strings to JSON strings as follows:
+
+    jq -R '. as $line | try fromjson catch $line'
+
+Here is an example using the `inputs` filter, which allows the JSON text to be spread over multiple lines:
 
 ```
 def handle: inputs | [., "length is \(length)"] ;
 def process: try handle catch ("Failed", process) ;
 process
 ```
+
+Note that **when `inputs` is used to read a file, jq should normally be invoked with the -n command-line option**.
+
 **Q**: How can one efficiently determine whether a stream is empty or not?
 
 **A**: 
