@@ -52,7 +52,7 @@ Here we describe two approaches:
 
 * the first uses jq "$-variables" as template variables; it might be suitable if there are only a small number of template variables, and if it is a requirement that all template variables be given values.
 
-* the second approach uses a JSON dictionary to define the template variables; it scales well but does not impose the requirement that all template variables be given values.
+* the second approach uses a JSON dictionary to define the template variables; it scales well but presupposes that the JSON dictionary is accurate.
 
 #### Using jq variables as template variables
 
