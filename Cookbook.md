@@ -113,9 +113,9 @@ produces:
     
 ##### Summary
 
-   dictionary.json is a JSON object defining the mapping
-   template.json is a JSON document defining the template
-   fillin.jq is the jq program for instantiating the template
+* dictionary.json is a JSON object defining the mapping
+* template.json is a JSON document defining the template
+* fillin.jq is the jq program for instantiating the template
 
 The main disadvantage of this approach is that care must be taken to ensure that template variable names do not "collide" with string values that are intended to be fixed. 
 
