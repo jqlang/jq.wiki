@@ -2,6 +2,7 @@ For delicacies too choice for the manual.
 
 TOC
 * [Find the maximal elements of an array or stream](#find-the-maximal-elements-of-an-array-or-stream)
+* [Using jq as as a template engine](#using-jq-as-as-a-template-engine)
 * [Emit the ids of JSON objects in a Riak database](#emit-the-ids-of-json-objects-in-a-riak-database)
 * [Filter objects based on the contents of a key](#filter-objects-based-on-the-contents-of-a-key)
 * [Filter objects based on tags in an array](#filter-objects-based-on-tags-in-an-array)
@@ -43,6 +44,80 @@ The above can also be used to find the maximal elements of a stream, but if the 
        (reduce stream as $x (null;  ($x|f) as $y | if . == null or . < $y then $y else . end)) as $mx
        | stream
        | select(f == $mx);
+
+
+### Using jq as as a template engine
+
+Here we describe two approaches:
+
+* the first uses jq "$-variables" as template variables; it might be suitable if there are only a small number of template variables, and if it is a requirement that all template variables be given values.
+
+* the second approach uses a JSON dictionary to define the template variables; it scales well but does not impose the requirement that all template variables be given values.
+
+#### Using jq variables as template variables
+
+One straightforward approach is to use a jq object as a template, with jq variables as the template variables.
+The template can then be instatiated at the command line.
+
+For example, suppose we start with the following template in a file named ab.jq:
+
+    {a: $a, b: $a}
+
+One way to instantiate it would be by invoking jq as follows:
+
+    jq -n --argjson a 0 -f ab.jq
+
+Notice that the contents of ab.jq need not be valid JSON; in fact, any valid jq program will do,
+so long as JSON values are provided for all the global "$-variables".
+
+Notice also that if a key name is itself to be a template variable, it would have to be specified in parentheses, as for example:
+
+    {($a) : 0}
+
+The disadvantage of this approach is that it does not scale so well for a large number of template variables.
+
+#### Arbitrary strings as template variables
+
+An alternative and scalable approach would be to use special JSON string values as template variables, and a JSON object for mapping these strings to JSON values.
+
+For example, suppose that the file template.json contains the template:
+
+  {a: "<A>", b: ["<A>"]}
+
+Here, the intent is that "<A>" is a template variable.
+
+Now suppose that dictionary.json contains the dictionary as a JSON object:
+
+     { "<A>": 0 }
+
+and that fillin.jq contains the following jq program for instantiating templates:
+
+     # $dict should be the dictionary for mapping template variables to JSON entities.
+     # WARNING: this definition does not support template-variables being used as key names.
+      reduce paths as $p (.;
+        getpath($p) as $v
+	| if $v|type == "string" and $dict[$v] then setpath($p; $dict[$v]) else . end)
+
+Then the invocation:
+
+    jq --argfile dict dictionary.json -f fillin.jq template.json
+
+produces:
+
+    {
+      "a": 0,
+      "b": [
+        0
+      ]
+    }
+    
+##### Summary
+
+   dictionary.json is a JSON object defining the mapping
+   template.json is a JSON document defining the template
+   fillin.jq is the jq program for instantiating the template
+
+The main disadvantage of this approach is that care must be taken to ensure that template variable names do not "collide" with string values that are intended to be fixed. 
 
 ### Emit the ids of JSON objects in a Riak database ###
 
