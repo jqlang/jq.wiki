@@ -82,9 +82,9 @@ An alternative and scalable approach would be to use special JSON string values 
 
 For example, suppose that the file template.json contains the template:
 
-  {a: "<A>", b: ["<A>"]}
+    {a: "<A>", b: ["<A>"]}
 
-Here, the intent is that "<A>" is a template variable.
+Here, the intent is that "\<A>" is a template variable.
 
 Now suppose that dictionary.json contains the dictionary as a JSON object:
 
