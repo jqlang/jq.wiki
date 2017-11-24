@@ -365,7 +365,7 @@ See also the preceding question regarding the recursive removal of key-value pai
 
 To rename keys recursively, see the Q defining `translate_keys(f)` below.
 
-**Q**: How can I delete an element from an array by index?
+**Q**: How can I delete an element from an array by index? How can I delete all elements by value?
 
 **A**: To delete an element from an array at index (offset) 1, consider these examples:
 
@@ -385,6 +385,11 @@ $ jq -cn '[0,10,20] | .[1] = null | map(select(.!=null))'
 $ jq -cn '[0,10,20] | [.[0,2]]'
 [0,20]
 ```
+
+To delete all occurrences of a particular value, use array subtraction as it retains the ordering:
+
+    $ jq -cn '[0,10,20,10,30] - [10]'
+    [0,20,30]
 
 **Q**: How can I merge two JSON objects?
 
