@@ -130,7 +130,7 @@ A wide range of versions of jq are available as jq.exe files from Appveyor. If i
 first visit the following page to determine which version you want:
 https://ci.appveyor.com/project/stedolan/jq/history
 
-Then click on the link immediately below the "Pull request" link corresponding to the version you want.
+Then click on the version you want, or click on “LATEST BUILD”.
 
 Next, depending on whether you want a 32-bit or 64-bit version, click on one of the links under "JOB NAME", and then click on the "ARTIFACTS" link. 
 
