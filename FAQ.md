@@ -593,7 +593,7 @@ This simply produces an array of arrays, each representing one row.  If the firs
 
 CSV files are trickier, firstly because there are several "standards", and secondly because of certain intrinsic potential complexities.  
 
-Consider using [tools](https://fadado.github.io/jqt/data.html#querying-data-files) for querying data files. The `cq` wrapper applies jq to CSV input files and the wrapper `yq` applies jq to YAML input files.  For more about YAML, see the Question about YAML below.
+Consider using the `cq` and `yq` [tools](https://fadado.github.io/jqt/data.html#querying-data-files) for querying CSV or YAML files. The `cq` wrapper applies jq to CSV input files and the wrapper `yq` applies jq to YAML input files.  For more about YAML, see the Question about YAML below.
 
 See also the previously mentioned [recipe](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json).
 
