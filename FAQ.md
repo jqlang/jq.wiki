@@ -116,7 +116,7 @@ For example:
 
 **Q**: My file contains valid JSON, so why does jq give the error message: "parse error: Invalid numeric literal at EOF at line 1 ..."
 
-**A**: The encoding of the file might not be valid for JSON text. JSON documents can be encoded in UTF-8, UTF-16 or UTF-32. If you are using Windows, try pasting your JSON into Notepad and saving the file as a UTF-8 file.
+**A**: The encoding of the file might not be valid for JSON text, which is defined as a sequence of Unicode code points. jq currently requires the text be encoded as UTF-8 (and therefore allows ASCII). If you need to convert from one encoding to another, consider using `iconv`, or if you are using Windows, try pasting your JSON into Notepad and saving the file as a UTF-8 file. 
 
 **Q**: How can I "zip" two arrays together?  Why doesn't jq have a "zip" function for zipping together two arrays?
 
