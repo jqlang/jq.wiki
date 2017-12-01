@@ -2,7 +2,7 @@ For delicacies too choice for the manual.
 
 TOC
 * [Find the maximal elements of an array or stream](#find-the-maximal-elements-of-an-array-or-stream)
-* [Using jq as as a template engine](#using-jq-as-as-a-template-engine)
+* [Using jq as a template engine](#using-jq-as-a-template-engine)
 * [Emit the ids of JSON objects in a Riak database](#emit-the-ids-of-json-objects-in-a-riak-database)
 * [Filter objects based on the contents of a key](#filter-objects-based-on-the-contents-of-a-key)
 * [Filter objects based on tags in an array](#filter-objects-based-on-tags-in-an-array)
@@ -46,7 +46,7 @@ The above can also be used to find the maximal elements of a stream, but if the 
        | select(f == $mx);
 
 
-### Using jq as as a template engine
+### Using jq as a template engine
 
 Here we describe two approaches:
 
