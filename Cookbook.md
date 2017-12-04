@@ -17,7 +17,7 @@ TOC
 * [Processing a large number of lines or JSON entities](#processing-a-large-number-of-lines-or-json-entities)
 * [Processing a huge JSON array of items](#processing-a-huge-json-array-of-items)
 * [List keys used in any object in a list](#list-keys-used-in-any-object-in-a-list)
-* [Import a module and call its functions](#import-a-module-and-call-its-functions)
+* [Include or import a module and call its functions](#import-or-include-a-module-and-call-its-functions)
 
 ### Find the maximal elements of an array or stream ###
 ```
@@ -650,12 +650,21 @@ For example, given the array: `[{"a": {"b":1}}, {"a": {"c":2}}]`
 
 the previous filter will produce: `["a", "b", "c"]`
 
-### Import a module and call its functions ###
-- Specify search path with `-L <path>` #  the path may be absolute
-- `import "string" as symbol;` # where `string` is file name of the module without the .jq extension
+### Include or import a module and call its functions ###
+Key points:
+- If the module is located in ~/.jq there should be no need to invoke jq with the -L option.
+- The search path can be specified using the command-line option: `-L <path>` #  the path may be absolute
+- `include "filename";` # a reference to filename.jq
+- `import "filename" as symbol;` # a reference to filename.jq
 - `::` is the scope resolution operator, e.g. `builtin::walk`
 
-Example:
+Example 1: ~/.jq/library/library.jq
+
+1. Copy the definition of `walk/1` to $HOME/.jq/library/library.jq (see e.g. https://github.com/stedolan/jq/blob/master/src/builtin.jq)
+
+2. jq 'include "library"; walk(if type == "object" then del(.foo) else . end)' <<< '{"a":1, "foo": 2}'
+
+Example 2: ~/jq/library.jq
 
 1. Copy the definition of `walk/1` to $HOME/jq/library.jq (see e.g. https://github.com/stedolan/jq/blob/master/src/builtin.jq)
 
