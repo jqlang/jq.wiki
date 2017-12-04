@@ -17,7 +17,7 @@ TOC
 * [Processing a large number of lines or JSON entities](#processing-a-large-number-of-lines-or-json-entities)
 * [Processing a huge JSON array of items](#processing-a-huge-json-array-of-items)
 * [List keys used in any object in a list](#list-keys-used-in-any-object-in-a-list)
-* [Include or import a module and call its functions](#import-or-include-a-module-and-call-its-functions)
+* [Include or import a module and call its functions](#include-or-import-a-module-and-call-its-functions)
 
 ### Find the maximal elements of an array or stream ###
 ```
