@@ -1097,20 +1097,18 @@ Here is another example.  Suppose we want to extract some information from certa
 An alternative solution using jq's streaming parser would be as follows:
 
 ```
-def firstbutlast: .[0][0:-1];
-
 foreach inputs as $in (null;
-  . as $x
+  if has("id") and has("class") then null
+  else . as $x
   | $in
   | if length != 2 then null
-    elif .[0][-1] == "id" then [firstbutlast, .[1]]
+    elif .[0][-1] == "id" then ($x + {id: .[-1]})
+    elif .[0][-1] == "class"
+         and .[-1] == "FINDME" then  ($x + {class: .[-1]})
     else $x
-    end;
-  if . and (.[0] == ($in|firstbutlast))
-       and ($in | (.[0][-1] == "class" and .[-1] == "FINDME"))
-  then .[-1]
-  else empty
-  end)
+    end
+  end;
+  select(has("id") and has("class")) | .id )
 ```
 
 Invocation:
