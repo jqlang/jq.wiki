@@ -1090,6 +1090,33 @@ $
 
 Notice the final `null` when `0` is used as the input to `truncate_stream/1`.
 
+Here is another example.  Suppose we want to extract some information from certain JSON objects in a very large JSON document.  For the sake of specificity, let's consider the case where the following would be appropriate except for the size of the JSON document:
+
+    .. | objects | select(.class=="FINDME"?) | .id
+
+An alternative solution using jq's streaming parser would be as follows:
+
+```
+def firstbutlast: .[0][0:-1];
+
+foreach inputs as $in (null;
+  . as $x
+  | $in
+  | if length != 2 then null
+    elif .[0][-1] == "id" then [firstbutlast, .[1]]
+    else $x
+    end;
+  if . and (.[0] == ($in|firstbutlast))
+       and ($in | (.[0][-1] == "class" and .[-1] == "FINDME"))
+  then .[-1]
+  else empty
+  end)
+```
+
+Invocation:
+
+    jq -n --stream -f program.jq input.json
+
 See the jq manual for further details.
 
 ### Processing not-quite-valid JSON
