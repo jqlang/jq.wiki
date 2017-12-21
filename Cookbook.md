@@ -652,7 +652,7 @@ the previous filter will produce: `["a", "b", "c"]`
 
 ### Include or import a module and call its functions ###
 Key points:
-- If the module is located in ~/.jq there should be no need to invoke jq with the -L option.
+- If the module, say M.jq, is located in ~/.jq/ or ~/.jq/M/ then there should be no need to invoke jq with the -L option;
 - The search path can be specified using the command-line option: `-L <path>` #  the path may be absolute
 - `include "filename";` # a reference to filename.jq
 - `import "filename" as symbol;` # a reference to filename.jq
