@@ -1150,6 +1150,10 @@ Here are brief descriptions of some other command-line tools that can be used to
 convert "not-quite JSON" to JSON. Some of these can also be used to remove
 comments.  
 
+##### strip-json-comments
+
+     npm install --global strip-json-comments-cli
+
 ##### jsonlint 
 
 The `jsonlint` script provided by the python *demjson* package (`pip install demjson`)
