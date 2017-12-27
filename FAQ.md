@@ -883,8 +883,11 @@ See also the jq [[Cookbook]].
 𝑸: How can I use jq for YAML instead of JSON?
 
 **A**:
-[y2j](https://github.com/wildducktheories/y2j) provides a wrapper called `yq` that uses Python to convert YAML to JSON, runs a jq filter on the JSON, and converts the result JSON back to YAML.
-[any-json](https://www.npmjs.com/package/any-json) simply converts YAML to JSON.
+* [yq](https://github.com/kislyuk/yq) transcodes YAML on standard input to JSON and pipes it to jq; yq can also translate JSON back to YAML. 
+
+* [y2j](https://github.com/wildducktheories/y2j) provides a wrapper called `yq` that uses Python to convert YAML to JSON, runs a jq filter on the JSON, and converts the result JSON back to YAML.
+
+* [any-json](https://www.npmjs.com/package/any-json) simply converts YAML to JSON.
 
 𝑸: How can I use jq to process HTML?
 
