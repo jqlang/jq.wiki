@@ -582,7 +582,7 @@ yields:
 
     {"a":[2,3,[10,20,30]],"b":[1,2,3]}
 
-𝑸: Can jq process CSV or TSV files? What about YAML?
+𝑸: Can jq process CSV or TSV files? What about YAML? TOML?
 
 **A**: Tab-separated files can be read naively using the following incantation:
 
@@ -593,7 +593,7 @@ This simply produces an array of arrays, each representing one row.  If the firs
 
 CSV files are trickier, firstly because there are several "standards", and secondly because of certain intrinsic potential complexities.  
 
-Consider using the `cq` and `yq` [tools](https://fadado.github.io/jqt/data.html#querying-data-files) for querying CSV or YAML files. The `cq` wrapper applies jq to CSV input files and the wrapper `yq` applies jq to YAML input files.  For more about YAML, see the Question about YAML below.
+Consider using the `cq` and `yq` [tools](https://fadado.github.io/jqt/data.html#querying-data-files) for querying CSV or YAML files. The `cq` wrapper applies jq to CSV input files and the wrapper `yq` applies jq to YAML input files.  For more about YAML, see the Question about YAML below, and similarly for TOML.
 
 See also the previously mentioned [recipe](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json).
 
@@ -888,6 +888,10 @@ See also the jq [[Cookbook]].
 * [y2j](https://github.com/wildducktheories/y2j) provides a wrapper called `yq` that uses Python to convert YAML to JSON, runs a jq filter on the JSON, and converts the result JSON back to YAML.
 
 * [any-json](https://www.npmjs.com/package/any-json) simply converts YAML to JSON.
+
+𝑸: How can I use jq for TOML instead of JSON?
+
+**A**: `npm install --global toml2json; npm install --global json2toml`
 
 𝑸: How can I use jq to process HTML?
 
