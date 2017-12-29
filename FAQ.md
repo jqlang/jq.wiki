@@ -889,9 +889,16 @@ See also the jq [[Cookbook]].
 
 * [any-json](https://www.npmjs.com/package/any-json) simply converts YAML to JSON.
 
+* [remarshal](https://github.com/dbohdan/remarshal) provides yaml2json and json2yaml scripts, amongst others.
+
 𝑸: How can I use jq for TOML instead of JSON?
 
-**A**: `npm install --global toml2json; npm install --global json2toml`
+**A**: 
+
+* [remarshal](https://github.com/dbohdan/remarshal) provides toml2json and json2toml scripts, amongst others.
+    - `brew install remarshal`
+
+* `npm install --global toml2json` installs a toml2json script
 
 𝑸: How can I use jq to process HTML?
 
