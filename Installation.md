@@ -125,6 +125,8 @@ choco install jq
 ```
 On one machine, the above command installed jq at /cygdrive/c/ProgramData/chocolatey/bin/jq
 
+Note that jq version 1.5 has a bug on Windows that causes it to crash when given file names over 38 characters in length. Later builds with a fix for this bug can be obtained from Appveyor.
+
 ## Windows using Appveyor
 A wide range of versions of jq are available as jq.exe files from Appveyor. If interested,
 first visit the following page to determine which version you want:
