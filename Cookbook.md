@@ -38,12 +38,23 @@ Example:
 ```
 emits the objects with "id" equal to 2 and 3.
 
-The above can also be used to find the maximal elements of a stream, but if the stream has a very large number of items, then an approach that requires less space might be warranted.  Here is a stream-oriented function that avoids constructing any arrays:
+The above can also be used to find the maximal elements of a stream, but if the stream has a very large number of items, then an approach that requires less space might be warranted.  Here are two alternative stream-oriented functions. The first simply iterates through the given stream, s, twice, and therefore assumes that `s==s`, which is not the case, for example, for `inputs`  :
 
-    def maximals_by(stream; f):
+    # Emit a stream of the f-maximal elements of the given stream on the assumption
+    # that `stream==stream`
+    def maximals_by_(stream; f):
        (reduce stream as $x (null;  ($x|f) as $y | if . == null or . < $y then $y else . end)) as $mx
        | stream
        | select(f == $mx);
+
+Here is a one-pass implementation that maintains a candidate list of maximal elements:
+
+    # Emit a stream of the f-maximal elements of the stream, s:
+    def maximals_by(s; f):
+      reduce s as $x ({v:null, a:[]};
+        ($x|f) as $y
+        | if $y == .v then .a += [$x] elif $y > .v then {v:$y, a: [$x]} else . end)
+      | .a[] ;
 
 
 ### Using jq as a template engine
