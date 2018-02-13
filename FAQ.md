@@ -1158,13 +1158,25 @@ $ jq -n '{a: 1}'
 
 Thus you may be able to use `jq -n -f FILENAME` to convert nearly-valid JSON to JSON.
 
-𝑸: How can I convert not-quite-valid JSON to JSON?  How can I rectify a JSON text? How can I read a file which consists of JSON and comments?
+𝑸: How can I convert JavaScript objects to JSON? How can I rectify a not-quite-valid-JSON text? How can I read a file which consists of JSON and comments?
 
 **A**: As noted in the previous _Q_, jq itself can be used to transform nearly-valid JSON to JSON in many instances.  For example, "#" comments can be removed using jq.
 
 Here are brief descriptions of some other command-line tools that can be used to
 convert "not-quite JSON" to JSON. Some of these can also be used to remove
 comments.  
+
+##### relaxed-json
+
+For "Plain Old JavaScript objects", consider https://github.com/phadej/relaxed-json
+
+The relaxed-json command, rjson, can be installed by running: 
+
+    yarn global add relaxed-json
+
+or:
+
+    sudo npm install -g relaxed-json
 
 ##### strip-json-comments
 
