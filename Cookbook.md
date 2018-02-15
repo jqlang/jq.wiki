@@ -227,7 +227,7 @@ If the tags are distinct, the subexpression could be written as `select(.tags[] 
 
 **Selecting all items that do NOT have a specific tag**
 
-To select items that do NOT have have the "TAG" tag, we could use `all/2` or `all/0` with the same results:
+To select items that do NOT have the "TAG" tag, we could use `all/2` or `all/0` with the same results:
 
      $ jq -c 'map(select( all( .tags[]; .name != "TAG") ))'  input.json
     [{"name":"Item 2","tags":[{"name":"Not-TAG"}]}]
