@@ -582,9 +582,9 @@ yields:
 
     {"a":[2,3,[10,20,30]],"b":[1,2,3]}
 
-𝑸: Can jq process CSV or TSV files? What about YAML? TOML?
+𝑸: Can jq process CSV or TSV files? What about YAML? TOML? HTML? BCOR? msgpack? ...
 
-**A**: Tab-separated files can be read naively using the following incantation:
+**A**: TSV files (that is, files in which each line has tab-separated values) can be read naively using the following incantation:
 
     $ jq -R -s 'split("\n") | map( split("\t") )'
 
@@ -596,6 +596,8 @@ CSV files are trickier, firstly because there are several "standards", and secon
 Consider using the `cq` and `yq` [tools](https://fadado.github.io/jqt/data.html#querying-data-files) for querying CSV or YAML files. The `cq` wrapper applies jq to CSV input files and the wrapper `yq` applies jq to YAML input files.  For more about YAML, see the Question about YAML below, and similarly for TOML.
 
 See also the previously mentioned [recipe](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json).
+
+To process other formats, please use the appropriate transmogrification tools.  Often a Google search, such as bcor2json or msgpack2json, will yield some nuggets.
 
 𝑸: How can I view all the paths leading to a particular key, together with its value, no matter how deeply nested the corresponding object is?
 
