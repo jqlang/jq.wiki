@@ -567,7 +567,7 @@ Alternatively, you could use a recursive procedure such as the following:
 # Apply f to arrays no matter where they occur
 def recursively(f):
   . as $in
-  | if type == "object" then reduce keys[] as $key
+  | if type == "object" then reduce keys_unsorted[] as $key
       ( {}; . + { ($key):  ($in[$key] | recursively(f)) } )
   elif type == "array" then map( recursively(f) ) | f
   else .
@@ -597,7 +597,7 @@ Consider using the `cq` and `yq` [tools](https://fadado.github.io/jqt/data.html#
 
 See also the previously mentioned [recipe](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json).
 
-To process other formats, please use the appropriate transmogrification tools.  Often a Google search, such as bcor2json or msgpack2json, will yield some nuggets.
+To process other formats, please use the appropriate transmogrification tools.  Often a Google search using terms such as bcor2json or msgpack2json will yield some nuggets.
 
 𝑸: How can I view all the paths leading to a particular key, together with its value, no matter how deeply nested the corresponding object is?
 
