@@ -879,7 +879,7 @@ See also the jq [[Cookbook]].
 
 **A**: 
 * https://jqplay.org - an online "playground" for interacting with a jq interpreter
-* [jqplay](https://gist.github.com/pkoppstein/b9d4085703944114e72fbe4afcd7d0d1) - a bash script that facilitates exploring JSON documents interactively
+* [jqplay](https://gist.github.com/pkopps&tein/b9d4085703944114e72fbe4afcd7d0d1) - a bash script that facilitates exploring JSON documents interactively
 * https://github.com/bmatsuo/jqsh - "an interactive wrapper"
 * https://github.com/ljos/jq-mode - emacs major mode that also provides interactive editing of JSON files.
 * https://tio.run#jq - “Try it online”
@@ -916,6 +916,7 @@ See also the jq [[Cookbook]].
 𝑸:: What other jq-related projects are there?
 
 **A**:
+* https://github.com/fiatjaf/awesome-jq - a curated list of awesome jq tools and resources.
 * https://github.com/ljos/jq-mode - an emacs major mode for editing jq code.
 * https://github.com/jq-shell/jqsh - "jqsh is a shell with a scripting language based on jq and sh."
 * [`jqnpm`](https://github.com/joelpurra/jqnpm), a proof-of-concept package manager for jq; see also [packages implemented for jqnpm](https://github.com/joelpurra/jqnpm/wiki).
