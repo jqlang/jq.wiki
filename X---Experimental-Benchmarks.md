@@ -105,7 +105,7 @@ user        4.69s
 sys         0.12s
 maxrss 223350784
 ```
-(6) . jeopardy.json
+(6) 'select(length==2)' jeopardy.json # --stream
 ```
 jq-1.5 --stream 'select(length==2)' jeopardy.json | wc -l
 10629570
