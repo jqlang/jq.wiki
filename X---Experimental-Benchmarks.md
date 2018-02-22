@@ -33,6 +33,9 @@ e.g. jq-1.5, jq-1.6rc1
 * https://web.archive.org/web/20180222052746/https://raw.githubusercontent.com/alicemaz/super_jeopardy/master/JEOPARDY_QUESTIONS1.json
 * https://drive.google.com/file/d/0BwT5wj_P7BKXb2hfM3d2RHU1ckE/ 
 
+Gzipped:
+* http://skeeto.s3.amazonaws.com/share/JEOPARDY_QUESTIONS1.json.gz 
+
 ### SOURCES: PROGRAMS
 
 #### "schema.jq"
