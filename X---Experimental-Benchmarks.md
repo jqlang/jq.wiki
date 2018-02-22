@@ -97,6 +97,22 @@ sys  0.35s
 maxrss 711286784
 ```
 
+(5) . jeopardy.json
+```
+jq-1.5 . jeopardy.json | wc -l
+1952372
+user        4.69s
+sys         0.12s
+maxrss 223350784
+```
+(6) . jeopardy.json
+```
+jq-1.5 --stream 'select(length==2)' jeopardy.json | wc -l
+10629570
+user	0m8.901s
+sys	0m0.087s
+maxrss 1359872
+```
 APPENDIX 1: Output
 
 "jeopardy.schema.json"
