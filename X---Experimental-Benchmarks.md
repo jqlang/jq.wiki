@@ -39,7 +39,8 @@ Gzipped:
 ### SOURCES: PROGRAMS
 
 #### "schema.jq"
-* https://gist.github.com/pkoppstein/a5abb4ebef3b0f72a6ed
+* https://gist.github.com/pkoppstein/a5abb4ebef3b0f72a6ed (also available at archive.org)
+
 Note: in the tests, the last line of "schema.jq" has been uncommented, but see footnote [*1] below for alternatives.
 
 #### "testzip.jq"
