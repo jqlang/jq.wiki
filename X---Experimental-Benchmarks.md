@@ -40,15 +40,15 @@ e.g. jq-1.5, jq-1.6rc1
 Note: in the tests, the last line of "schema.jq" has been uncommented, but see footnote [*1] below for alternatives.
 
 #### "testzip.jq"
-`def zip(headers):`
-  `headers as $headers`
-  `| [$headers, .] | transpose | map({(.[0]): .[1]}) | add ;`
+    def zip(headers):
+      . headers as $headers
+      | [$headers, .] | transpose | map({(.[0]): .[1]}) | add ;
 
-`def testzip(n):`
-  `[range(0;n)] as $row`
-  `| $row | zip( $row|map(tostring) ) ;`
+    def testzip(n):
+      [range(0;n)] as $row
+      | $row | zip( $row|map(tostring) ) ;
 
-`testzip(1000000) | length`
+    testzip(1000000) | length
 
 
 ## RESULTS
@@ -56,41 +56,48 @@ Note: in the tests, the last line of "schema.jq" has been uncommented, but see f
 ### GROUP: "Mac OS X (High Sierra) 3GHz 16GB RAM"
 
 (1) md5 jeopardy.json
-`MD5 (jeopardy.json) = 2075398fa049b1c00223b2279ca5281d`
-`user	0m0.126s`
-`sys	0m0.025s`
-`maxrss  11341824`
+```
+MD5 (jeopardy.json) = 2075398fa049b1c00223b2279ca5281d
+user	0m0.126s
+sys	0m0.025s
+maxrss  11341824
+```
 
 (2) length jeopardy.json
-`jq-1.5 length jeopardy.json`
-`216930`
-`user	0m1.144s`
-`sys	0m0.112s`
-`maxrss  223440896`
-
+```
+jq-1.5 length jeopardy.json
+216930
+user	0m1.144s
+sys	0m0.112s
+maxrss  223440896
+```
 (3) schema.jq jeopardy.json
-`jq-1.5 -f schema.jq jeopardy.json > jeopardy.schema.json`
-`user 7.10s`
-`sys  0.13s`
-`maxrss 223457280  `
-
+```
+jq-1.5 -f schema.jq jeopardy.json > jeopardy.schema.json
+user 7.10s
+sys  0.13s
+maxrss 223457280
+```
 (3) schema.jq jeopardy.json
-`jq-1.6rc1 -f schema.jq jeopardy.json > jeopardy.schema.json`
-`user   8.26s`
-`sys    0.13s`
-`maxrss 223526912`
-
+```
+jq-1.6rc1 -f schema.jq jeopardy.json > jeopardy.schema.json
+user   8.26s
+sys    0.13s
+maxrss 223526912
+```
 (4) null testzip.jq
-`jq-1.5 -n testzip.jq`
-`1000000`
-`user 6.11s`
-`sys  0.35s`
-`maxrss 711286784`
-
+```
+jq-1.5 -n testzip.jq
+1000000
+user 6.11s
+sys  0.35s
+maxrss 711286784
+```
 
 APPENDIX 1: Output
 
 "jeopardy.schema.json"
+```
 {
   "air_date": "string",
   "answer": "string",
@@ -100,6 +107,7 @@ APPENDIX 1: Output
   "show_number": "string",
   "value": "string"
 }
+```
 
 ## FOOTNOTES
 [*1] If you prefer to use schema.jq as it exists on the web,
