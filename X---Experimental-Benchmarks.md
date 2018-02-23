@@ -1,6 +1,6 @@
 ## Experimental Benchmarks Page
 
-This page describes some benchmarks and gives some representative
+This page describes some benchmarks and gives representative
 timings and "maxrss" (maximum resident set size) statistics.  
 
 Each "test" consists of a combination of input data (possibly null)
@@ -114,6 +114,18 @@ user	0m8.901s
 sys	0m0.087s
 maxrss 1359872
 ```
+
+(7) null 0
+```
+jq1.5 -n 0
+user   0.002924s
+sys    0.001339s
+maxrss 1204224 
+```
+Times are based on 1000 iterations using a bash loop, after adjusting for the times of the looping itself.
+
+
+
 APPENDIX 1: Output
 
 "jeopardy.schema.json"
