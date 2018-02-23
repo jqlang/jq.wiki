@@ -117,7 +117,7 @@ maxrss 1359872
 
 (7) null 0
 ```
-jq1.5 -n 0
+jq-1.5 -n 0
 user   0.002924s
 sys    0.001339s
 maxrss 1204224 
