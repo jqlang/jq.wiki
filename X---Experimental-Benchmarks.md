@@ -36,9 +36,10 @@ e.g. jq-1.5, jq-1.6rc1
 Gzipped:
 * http://skeeto.s3.amazonaws.com/share/JEOPARDY_QUESTIONS1.json.gz 
 
-"citylots.json" (181MB)
+"citylots.json" [181MB]
 * https://raw.githubusercontent.com/zemirco/sf-city-lots-json/master/citylots.json
 * https://drive.google.com/open?id=1dy6PNgsCBol5xBfLUpXXJ6sOnrUZ-QM_
+
 Description: https://github.com/zemirco/sf-city-lots-json
 
 
@@ -130,7 +131,38 @@ maxrss 1204224
 ```
 Times are based on 1000 iterations using a bash loop, after adjusting for the times of the looping itself.
 
+(8) md5 citylots.json
+```
+md5 citylots.json
+MD5 (citylots.json) = 158346af5a90253d8b4390bd671eb5c5
+user 0.43s
+sys  0.06s 
+maxrss  11333632
+```
+(9) length citylots.json
+```
+jq-1.5 length citylots.json
+2
+user	0m6.887s
+sys	0m0.772s
+maxrss 1375858688
+```
+(10) '.features|length' citylots.json
+```
+jq-1.5 '.features|length' citylots.json
+206560
+user 6.23s
+sys  0.78s 
+maxrss 1375899648
+```
 
+(11) schema.jq citylots.json
+```
+jq-1.5 -f schema.jq citylots.json > citylots.schema.json
+user       67.05s
+sys         1.10s
+maxrss 1375961088
+```
 
 APPENDIX 1: Output
 
