@@ -27,7 +27,7 @@ e.g. jq-1.5, jq-1.6rc1
 ## SOURCES
 
 ### SOURCES: DATA
-"jeopardy.json" (aka JEOPARDY_QUESTIONS1.json)
+"jeopardy.json" (aka JEOPARDY_QUESTIONS1.json) [54MB]
 
 * https://github.com/alicemaz/super_jeopardy/blob/master/JEOPARDY_QUESTIONS1.json
 * https://web.archive.org/web/20180222052746/https://raw.githubusercontent.com/alicemaz/super_jeopardy/master/JEOPARDY_QUESTIONS1.json
@@ -35,6 +35,12 @@ e.g. jq-1.5, jq-1.6rc1
 
 Gzipped:
 * http://skeeto.s3.amazonaws.com/share/JEOPARDY_QUESTIONS1.json.gz 
+
+"citylots.json" (181MB)
+* https://raw.githubusercontent.com/zemirco/sf-city-lots-json/master/citylots.json
+* https://drive.google.com/open?id=1dy6PNgsCBol5xBfLUpXXJ6sOnrUZ-QM_
+Description: https://github.com/zemirco/sf-city-lots-json
+
 
 ### SOURCES: PROGRAMS
 
