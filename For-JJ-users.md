@@ -1,7 +1,7 @@
 "[JJ](https://github.com/tidwall/jj) is a command line utility that provides a fast and simple way to retrieve or update values from JSON documents. ... It's fast because it avoids parsing irrelevant sections of json, skipping over values that do not apply, and aborts as soon as the target value has been found or updated."
 
 ### Path Syntax
-JJ uses a ["Path Syntax"](https://github.com/tidwall/gjson#path-syntax) that has some similarity to jq but there are significant differences.  Here are some JJ queries together with equivalent jq expressions. In some cases, additional translations are shown or indicated following a "#".
+JJ uses a ["Path Syntax"](https://github.com/tidwall/gjson#path-syntax) that has some similarity to jq but there are significant differences.  Here are some JJ queries together with equivalent jq expressions, assuming the input is a single JSON object. In some cases, additional translations are shown or indicated following a "#".
 
 ```
 name.last          >>  .name.last
