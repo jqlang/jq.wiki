@@ -127,7 +127,7 @@ maxrss 1359872
 jq-1.5 -n 0
 user   0.002924s
 sys    0.001339s
-maxrss 1204224 
+maxrss 1187840
 ```
 Times are based on 1000 iterations using a bash loop, after adjusting for the times of the looping itself.
 
