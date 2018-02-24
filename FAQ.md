@@ -114,11 +114,15 @@ For example:
 *  http://linux.die.net/man/1/sponge (`sponge` is part of GNU `moreutils`)
 *  https://github.com/nicowilliams/inplace
 
-𝑸: Given an array, A, how can I find the index of X in A? Why does `[[1]] | index([1])` return null rather than 0? Why does `[1,2] | index([1,2])` return 0?
 
-**A**:  The simplest uniform method for finding the index of X in an array is to query for [X] rather than X itself, that is, to use either `.[[X]]` or `index([X])`. 
+𝑸: Given an array, A, containing an item, X, how can I find the least index of X in A? Why does `[[1]] | index([1])` return null rather than 0? Why does `[1,2] | index([1,2])` return 0 rather than null?
+
+**A**:  The simplest uniform method for finding the least index of X in an array is to query for [X] rather than X itself, that is: `index([X])`.  
 
 By contrast, the filter `index([1,2])` attempts to find `[1,2]` as a subsequence of contiguous items in the input array.  This is for uniformity with the behavior of `index(s)` where s is a string.
+
+If X is not an array, then `index([X])` may be abbreviated to `index(X)`.
+
 
 𝑸: My file contains valid JSON, so why does jq give the error message: "parse error: Invalid numeric literal at EOF at line 1 ..."
 
