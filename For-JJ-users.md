@@ -32,6 +32,7 @@ JJ retains the numerical representation of numbers.
 
 ### Some Other Differences
 * Unless specifically instructed to do otherwise, jq will only output a stream of valid JSON entities, whereas JJ sometimes emits not-strictly valid numbers, e.g.
-
+```
     $ jj -p <<< 00000
     00000
+```
