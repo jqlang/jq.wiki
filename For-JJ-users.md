@@ -9,8 +9,8 @@ age                >>  .age
 children           >>  .children
 children.#         >>  .children|length
 children.1         >>  .children[1]
-child*.2           >>  to_entries[] | select(.key|test("^child")) | .[2]
-c?ildren.0         >>  to_entries[] | select(.key|test("^c.ildren$")) | .[0]
+child*.2           >>  to_entries[] | select(.key|test("^child")) | .value[2]
+c?ildren.0         >>  to_entries[] | select(.key|test("^c.ildren$")) | .value[0]
 fav\.movie         >>  .["fav.movie"]  # alternatively: ."fav.movie"
 friends.#.first    >>  [.friends[].first] .  # or: .friends | map(.first)
 friends.1.last     >>  .friends[1].last
