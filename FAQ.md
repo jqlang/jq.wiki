@@ -114,6 +114,12 @@ For example:
 *  http://linux.die.net/man/1/sponge (`sponge` is part of GNU `moreutils`)
 *  https://github.com/nicowilliams/inplace
 
+𝑸: Given an array, A, how can I find the index of X in A? Why does `[[1]] | index([1])` return null rather than 0? Why does `[1,2] | index([1,2])` return 0?
+
+**A**:  The simplest uniform method for finding the index of X in an array is to query for [X] rather than X itself, that is, to use either `.[[X]]` or `index([X])`. 
+
+By contrast, the filter `index([1,2])` attempts to find `[1,2]` as a subsequence of contiguous items in the input array.  This is for uniformity with the behavior of `index(s)` where s is a string.
+
 𝑸: My file contains valid JSON, so why does jq give the error message: "parse error: Invalid numeric literal at EOF at line 1 ..."
 
 **A**: The encoding of the file might not be valid for JSON text, which is defined as a sequence of Unicode code points. jq currently requires the text be encoded as UTF-8 (and therefore allows ASCII). If you need to convert from one encoding to another, consider using `iconv`, or if you are using Windows, try pasting your JSON into Notepad and saving the file as a UTF-8 file. 
