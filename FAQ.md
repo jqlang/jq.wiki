@@ -90,7 +90,7 @@ You can browse jq questions at http://stackoverflow.com/questions/tagged/jq or g
 **A**: Currently, jq does not have an option to edit a file "in-place" in the manner of the -i option of sed or ruby. There are several alternatives,
 but using `tee` or output redirection (`>`) to overwrite the input file is not recommended, even if it seems to work. (See e.g. <http://askubuntu.com/questions/752174>).
 
-Here are some reasonable approaches:
+Here are two reasonable approaches:
 
 (1) Use an explicit temporary file.
 
@@ -101,13 +101,7 @@ For example:
 A more elaborate variation might use `mktemp` and might check
 whether the temporary file is empty or identical to the source file.
 
-(2) Use a standard \*ix utility such as `ex`.
-
-For example:
-
-     jq ... input.json | ex -sc 'wq!input.json' /dev/stdin
-
-(3) Use a non-standard utility.
+(2) Use a command-line utility.
 
 For example:
 
@@ -119,7 +113,7 @@ For example:
 
 **A**:  The simplest uniform method for finding the least index of X in an array is to query for [X] rather than X itself, that is: `index([X])`.  
 
-By contrast, the filter `index([1,2])` attempts to find `[1,2]` as a subsequence of contiguous items in the input array.  This is for uniformity with the behavior of `index(s)` where s is a string.
+By contrast, the filter `index([1,2])` attempts to find `[1,2]` as a subsequence of contiguous items in the input array.  This is for uniformity with the behavior of `t | index(s)` where s and t are strings.
 
 If X is not an array, then `index([X])` may be abbreviated to `index(X)`.
 
