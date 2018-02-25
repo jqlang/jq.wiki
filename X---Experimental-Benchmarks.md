@@ -8,7 +8,7 @@ and a program, normally a jq program.  The first test however
 involves the md5 program, first so that the md5 value of a particular
 JSON file can be shown, and to give a reference point for comparison.
 
-Each combination of input data and program is assigned a number, given in the form (N); 
+Each combination of program and input data is assigned a number, given in the form (N); 
 for example, the first "test" is:
 
 (1) md5 jeopardy.json
