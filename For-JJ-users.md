@@ -27,11 +27,19 @@ friends.#[first%"D*"].last         >> .friends[] | first(select(.first|startswit
 The following listing is probably incomplete.
 * `Repeated Keys` -
 If a key is repeated within a single object, JJ retrieves the first corresponding value whereas the regular jq parser ignores all but the last; however, the streaming jq parser can be used to ascertain all the given values.
-* `Numbers` - 
-JJ retains the numerical representation of numbers.
+* `Numbers` - jq translates JSON numbers into IEEE 754 64-bit numbers, thus ensuring consistency, whereas
+JJ generally retains the numerical representation of numbers, but is sometimes inconsistent, e.g.
+
+
+    $ jj a -p <<< '{"a": 1e2000}'
+    null
+    $ jj a -p <<< 1e2000
+     
+    $
+
 
 ### Some Other Differences
-* Unless specifically instructed to do otherwise, jq will only output a stream of valid JSON entities, whereas JJ sometimes emits not-strictly valid numbers, e.g.
+* Unless specifically instructed to do otherwise, jq will only output a stream of valid JSON entities, whereas JJ sometimes emits not-strictly-valid numbers, e.g.
 ```
     $ jj -p <<< 00000
     00000
