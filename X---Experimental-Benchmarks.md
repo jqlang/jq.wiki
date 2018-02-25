@@ -32,9 +32,9 @@ e.g. jq-1.5, jq-1.6rc1
 * https://github.com/alicemaz/super_jeopardy/blob/master/JEOPARDY_QUESTIONS1.json
 * https://web.archive.org/web/20180222052746/https://raw.githubusercontent.com/alicemaz/super_jeopardy/master/JEOPARDY_QUESTIONS1.json
 * https://drive.google.com/file/d/0BwT5wj_P7BKXb2hfM3d2RHU1ckE/ 
+* gzipped: http://skeeto.s3.amazonaws.com/share/JEOPARDY_QUESTIONS1.json.gz 
 
-Gzipped:
-* http://skeeto.s3.amazonaws.com/share/JEOPARDY_QUESTIONS1.json.gz 
+Description: https://www.reddit.com/r/datasets/comments/1uyd0t/200000_jeopardy_questions_in_a_json_file
 
 "citylots.json" [181MB]
 * https://raw.githubusercontent.com/zemirco/sf-city-lots-json/master/citylots.json
@@ -164,7 +164,7 @@ sys         1.10s
 maxrss 1375961088
 ```
 
-APPENDIX 1: Output
+## APPENDIX 1: Output
 
 "jeopardy.schema.json"
 ```
