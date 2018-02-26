@@ -3,12 +3,12 @@
 This page describes some benchmarks and gives representative
 timings and "maxrss" (maximum resident set size) statistics.  
 
-Each "test" consists of a combination of input data (possibly null)
-and a program, normally a jq program.  The first test however
+Each "test" consists of a combination of a task, often given as a jq program,
+and some input data (possibly null).  The first test however
 involves the md5 program, first so that the md5 value of a particular
 JSON file can be shown, and to give a reference point for comparison.
 
-Each combination of program and input data is assigned a number, given in the form (N); 
+Each combination of task and input data is assigned a number, given in the form (N); 
 for example, the first "test" is:
 
 (1) md5 jeopardy.json
@@ -169,6 +169,15 @@ jq-1.5 -f schema.jq citylots.json > citylots.schema.json
 user       67.05s
 sys         1.10s
 maxrss 1375961088
+```
+
+(12) .features[10000].properties.LOT_NUM citylots.json
+```
+jq-1.5 -n --stream 'first(inputs | select(.[0] == ["features",10000,"properties","LOT_NUM"])) | .[1]' citylots.json
+"091"
+user   0.60s
+sys    0.00s
+maxrss 2084864 
 ```
 
 ## APPENDIX 1: Output
