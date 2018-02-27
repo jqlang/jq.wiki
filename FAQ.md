@@ -117,9 +117,9 @@ By contrast, the filter `index([1,2])` attempts to find `[1,2]` as a subsequence
 
 If X is not an array, then `index([X])` may be abbreviated to `index(X)`.
 
-𝑸: Which date-time functions are sensitive to the locale?
+𝑸: Which date-time functions are sensitive to environment variables?
 
-***A:*** `strflocaltime` and `localtime `in jq 1.6rc1 depend on the TZ environment variable, e.g.:
+***A:*** `strflocaltime` and `localtime `in jq 1.6rc1 depend on the TZ (time-zone) environment variable, e.g.:
 ```
 $ TZ=FR jq1.6 -cn 'now|localtime[:5]'
 [2018,1,27,6,29]
