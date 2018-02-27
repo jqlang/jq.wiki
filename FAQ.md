@@ -117,7 +117,22 @@ By contrast, the filter `index([1,2])` attempts to find `[1,2]` as a subsequence
 
 If X is not an array, then `index([X])` may be abbreviated to `index(X)`.
 
+𝑸: Which date-time functions are sensitive to the locale?
 
+***A:*** `strflocaltime` and `localtime `in jq 1.6rc1 depend on the TZ environment variable, e.g.:
+```
+$ TZ=FR jq1.6 -cn 'now|localtime[:5]'
+[2018,1,27,6,29]
+
+$ TZ=EST jq1.6 -cn 'now|localtime[:5]'
+[2018,1,27,1,29]
+
+TZ=EST jq1.6 -cn 'now|strflocaltime("%Y-%m-%dT%H:%M:%S EST")'
+"2018-02-27T01:34:59 EST"
+
+TZ=PST jq1.6 -cn 'now|strflocaltime("%Y-%m-%dT%H:%M:%S PST")'
+"2018-02-27T06:35:06 PST"
+```
 𝑸: My file contains valid JSON, so why does jq give the error message: "parse error: Invalid numeric literal at EOF at line 1 ..."
 
 **A**: The encoding of the file might not be valid for JSON text, which is defined as a sequence of Unicode code points. jq currently requires the text be encoded as UTF-8 (and therefore allows ASCII). If you need to convert from one encoding to another, consider using `iconv`, or if you are using Windows, try pasting your JSON into Notepad and saving the file as a UTF-8 file. 
