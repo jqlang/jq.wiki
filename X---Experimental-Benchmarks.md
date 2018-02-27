@@ -173,6 +173,20 @@ maxrss 1375961088
 
 (12) .features[10000].properties.LOT_NUM citylots.json
 ```
+jq-1.5 '.features[10000].properties.LOT_NUM' citylots.json
+"091"
+user   6.44s
+sys    0.97s
+maxrss 1371561984
+```
+```
+jq-1.6rc1 '.features[10000].properties.LOT_NUM' citylots.json
+"091"
+user   5.46
+sys    0.73 
+maxrss 1375936512
+```
+```
 jq-1.5 -n --stream 'first(inputs | select(.[0] == ["features",10000,"properties","LOT_NUM"])) | .[1]' citylots.json
 "091"
 user   0.60s
