@@ -30,13 +30,13 @@ If a key is repeated within a single object, JJ retrieves the first correspondin
 * `Numbers` - jq translates JSON numbers into IEEE 754 64-bit numbers, thus ensuring consistency, whereas
 JJ generally retains the numerical representation of numbers, but is sometimes inconsistent, e.g.
 
-
+```
     $ jj a -p <<< '{"a": 1e2000}'
     null
     $ jj a -p <<< 1e2000
      
     $
-
+```
 
 ### Some Other Differences
 * Unless specifically instructed to do otherwise, jq will only output a stream of valid JSON entities, whereas JJ sometimes emits not-strictly-valid numbers, e.g.
