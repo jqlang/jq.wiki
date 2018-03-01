@@ -104,10 +104,11 @@ Now suppose that dictionary.json contains the dictionary as a JSON object:
 and that fillin.jq contains the following jq program for instantiating templates:
 
      # $dict should be the dictionary for mapping template variables to JSON entities.
-     # WARNING: this definition does not support template-variables being used as key names.
+     # WARNING: this definition does not support template-variables being 
+     # recognized as such in key names.
       reduce paths as $p (.;
         getpath($p) as $v
-	| if $v|type == "string" and $dict[$v] then setpath($p; $dict[$v]) else . end)
+        | if $v|type == "string" and $dict[$v] then setpath($p; $dict[$v]) else . end)
 
 Then the invocation:
 
