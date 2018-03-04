@@ -854,6 +854,7 @@ produces (1, 2)
 
 * The "official" tutorial: https://stedolan.github.io/jq/tutorial/
 * "Reshaping JSON with jq": http://programminghistorian.org/lessons/json-and-jq
+* "jq is sed for JSON": https://robots.thoughtbot.com/jq-is-sed-for-json
 
 See also the jq [[Cookbook]].
 
