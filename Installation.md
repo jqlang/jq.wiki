@@ -18,13 +18,13 @@ First, check that homebrew is available, e.g. by typing: `which brew`
 
 (For details about installing homebrew, see http://brew.sh)
 
-Next, ensure `homebrew` itself is uptodate:
-
-    $ brew update
-
 If you just want to install the homebrew version of jq:
 
     $ brew install jq
+
+or for the most recent version:
+
+     brew install --HEAD jq
 
 The following instructions assume you want to install jq from the "master" branch,
 and that you wish to include regex support. If you do not wish to include regex support
