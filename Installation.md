@@ -26,6 +26,7 @@ or for the most recent version:
 
      brew install --HEAD jq
 
+### From github
 The following instructions assume you want to install jq from the "master" branch,
 and that you wish to include regex support. If you do not wish to include regex support
 (that is, if you wish to build jq without oniguruma), then add the "-with-oniguruma=no" option
