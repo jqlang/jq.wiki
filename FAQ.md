@@ -159,7 +159,7 @@ TZ=PST jq1.6 -cn 'now|strflocaltime("%Y-%m-%dT%H:%M:%S PST")'
 
 This approach is applicable so long as none of the values contains a newline character.  To use NUL as the separator, consider:
 
-    $ jq -n --argjson args "$(printf '%s\0' "${x[@]}" | jq -Rc 'split("\u0000")')" '$args'
+    $ jq -n --argjson args "$(printf '%s\0' "${x[@]}" | jq -Rsc 'split("\u0000")')" '$args'
     [
       "1",
       "a b",
