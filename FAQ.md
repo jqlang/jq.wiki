@@ -75,6 +75,10 @@ If you have a recipe to share, please add it to the [[Installation]] page on thi
 
 **A**: Strictly speaking, no. Although jq is fairly strict about what it accepts as JSON, there is currently no "strict" mode, and jq will quietly accept some not-strictly-valid JSON texts, e.g. `00` is mapped to `0`.  See also the subsection on [numbers](https://github.com/stedolan/jq/wiki/FAQ#numbers) below.  However jq can be very helpful in pinpointing discrepancies from JSON.
 
+𝑸: Are there restrictions on variable names? Why does the use of $end result in a “syntax error”?
+
+**A**: Reserved words such as `end` cannot be used as $-variable names.  Sorry😱
+
 ### General Questions
 
 𝑸: Where can I get additional help?
