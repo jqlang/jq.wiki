@@ -299,19 +299,19 @@ $ jq -c -n '[ [3,4,5], [3,4,6], [3.5, 3.5, 5]] | sort_by( [add, max] )'
 **A**: Assuming that the padding takes the form of a function call:
 
 ```
-$ jq -s -R  '.[1+index("("): rindex(")")] | fromjson'
+$ jq -R  'match("\\((?<x>.*)\\)[^)]*$").captures[0].string | fromjson'
 ```
 
 or at a Windows command-line prompt:
 
 ```
-C:\ jq -s -R  ".[1+index(\"(\"): rindex(\")\")] | fromjson"
+C:\ jq -R  "match(\"\\((?<x>.*)\\)[^)]*$\").captures[0].string | fromjson"
 ```
 
 This could be used in a pipeline, along the following lines:
 
 ```
-curl ..... | jq -s -R '.[1+index("("): rindex(")")] | fromjson' | jq .....
+curl ..... | jq -R ..... | jq .....
 ```
 
 𝑸: Why is there no filter like `to_values` for accessing all the values of an object?
