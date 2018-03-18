@@ -301,14 +301,19 @@ $ jq -c -n '[ [3,4,5], [3,4,6], [3.5, 3.5, 5]] | sort_by( [add, max] )'
 ```
 $ jq -R  'match("\\((?<x>.*)\\)[^)]*$").captures[0].string | fromjson'
 ```
+or if your jq does not support regular expressions:
+```
+$ jq -R 'explode | .[1+index("("|explode): rindex(")"|explode)] | implode | fromjson
+```
 
-or at a Windows command-line prompt:
+At a Windows command-line prompt, one could put either of the above jq filters
+into a file and invoke jq with the -f option, or escape the quotation marks, e.g.:
 
 ```
 C:\ jq -R  "match(\"\\((?<x>.*)\\)[^)]*$\").captures[0].string | fromjson"
 ```
 
-This could be used in a pipeline, along the following lines:
+This command could be used in a pipeline, along the following lines:
 
 ```
 curl ..... | jq -R ..... | jq .....
