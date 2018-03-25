@@ -207,6 +207,7 @@ Similarly, the jq expression for finding all the paths to "book" nodes is `path(
     [1,"book"]
 
 To find all the paths to objects which have a key named "book":
+
     $ jq -nc '[{},{"book":1}] | path(.. | select(type == "object" and has("book")))'
     [1]
 
