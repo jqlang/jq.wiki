@@ -84,12 +84,15 @@ One character, big difference.
 
 Given strings as input, the `index` family of filters (`index`, `rindex`,
 `indices`) return byte-oriented offsets.  For codepoint-oriented
-offsets, use `match/1` or `match/2`.  
+offsets, either use the array-oriented versions of these filters, or use `match/1` or `match/2`.  
 
 For example:
 
+ 
     $ jq -cn '"aéb" | [., index("b")]'
     ["aéb",3]
+    $ jq -cn '"aéb" | [., (explode|index("b"|explode))]'
+    ["aéb",2]
     $ jq -cn '"a\u00e9b" | [., index("b")]'
     ["aéb",3]
     $ jq -cn '"a\u00e9b" | match("b").offset'
