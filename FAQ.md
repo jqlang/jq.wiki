@@ -904,14 +904,20 @@ See also the jq [[Cookbook]].
 
 **A**: https://github.com/sanack/node-jq
 
+𝑸: What language bindings are available for browsers?
+
+**A**: https://github.com/fiatjaf/jq-web - actually, a wrapper around a emscripten-compiled jq.
+
 #### Projects
 
 𝑸: How can I use jq interactively?
 
 **A**: 
 * https://jqplay.org - an online "playground" for interacting with a jq interpreter
-* [jqplay](https://gist.github.com/pkopps&tein/b9d4085703944114e72fbe4afcd7d0d1) - a bash script that facilitates exploring JSON documents interactively
+* https://jq.alhur.es/finder/ - a multi-result-column jq explorer and query builder
+* https://jq.alhur.es/jiq/ - an interactive real-time playground based on jq-web
 * https://github.com/bmatsuo/jqsh - "an interactive wrapper"
+* https://github.com/fiatjaf/ijq -  interactive jq, a REPL with `def` and `include` support
 * https://github.com/ljos/jq-mode - emacs major mode that also provides interactive editing of JSON files.
 * https://tio.run#jq - “Try it online”
 
@@ -948,8 +954,6 @@ See also the jq [[Cookbook]].
 
 **A**:
 * https://github.com/fiatjaf/awesome-jq - a curated list of awesome jq tools and resources.
-* https://github.com/ljos/jq-mode - an emacs major mode for editing jq code.
-* https://github.com/jq-shell/jqsh - "jqsh is a shell with a scripting language based on jq and sh."
 * [`jqnpm`](https://github.com/joelpurra/jqnpm), a proof-of-concept package manager for jq; see also [packages implemented for jqnpm](https://github.com/joelpurra/jqnpm/wiki).
 * [jqt](https://fadado.github.io/jqt/) is a template engine based on jq and pandoc.
 
