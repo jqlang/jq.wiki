@@ -72,8 +72,17 @@ Generator expressions in assignment RHS expressions are likely to surprise users
 
 ### Backtracking (`empty`) in Assignment RHS Expressions and Reductions.
 
-Ditto.  `.a=empty` and `.a|=empty` behave differently.  In most versions of jq (including jq 1.5 and earlier, and the current “master” version as of 2018), `1 | reduce 2 as $stuff (3; empty)` produces null, which might be surprising, as one might expect the result to be 3, as it was for a time.
+`.a=empty` and `.a|=empty` behave differently:
 
+    null | .a = empty     #=> the empty stream 
+    null | .a |= empty    $=> null
+
+In reductions, care should be exercised when including `empty` in the body. For example, one might reasonably expect that:
+
+    reduce 1 as $x (2; empty)
+
+would produce `2`, but in fact it produces `null` in most versions of jq, including jq 1.5 and earlier, as well as the current “master” version as of 2018.
+ 
 ### Multi-arity Functions and Comma/Semi-colon Confusability
 
 `foo(a,b)` is NOT the same as `foo(a;b)`.  If `foo/1` and `foo/2` are defined then you'll silently get the wrong behavior.  For example, `foo(1,2)` is a call to `foo/1` with a single argument consisting of the expression `1,2`, while `foo(1;2)` is a call to `foo/2` with two arguments: the expressions `1`, and `2`.
