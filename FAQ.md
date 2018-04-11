@@ -1030,13 +1030,12 @@ In jq 1.5, the `--slurpfile` option has been added to allow one to read the cont
 
 * The idiom `.foo?//empty` must now be written with a space immediately following the question mark, e.g. `.foo? //empty`
 
-* `empty` on RHS of `|=` and in `reduce`
+* `empty` on RHS of `|=`
 
-In jq 1.5 and earlier, expressions such as
+In jq 1.5 and earlier, expressions such as:
 
     {a:1} | .a |= empty
-    reduce 2 as $x (3; empty)
-
+ 
 produced `null`. This was surprising and not very useful.
 
 As the result of a change introduced on January 30, 2017:
@@ -1044,9 +1043,12 @@ As the result of a change introduced on January 30, 2017:
      $ jq -n '{a:1} | .a |= empty'
      {}
 
+Note that the consequences of including `empty` in the body of a `reduce` statement might be surprising, e.g.:
+ 
      $ jq -n 'reduce 2 as $x (3; empty)'
-     3
+     null
 
+This behavior might also change, so caution should be exercised when including `empty` in this manner in the body of a `reduce` statement.
 
 ### Support for Regular Expressions
 
