@@ -914,6 +914,7 @@ See also the jq [[Cookbook]].
 
 **A**: 
 * https://jqplay.org - an online "playground" for interacting with a jq interpreter
+* [jqplay](https://gist.github.com/pkoppstein/b9d4085703944114e72fbe4afcd7d0d1) - a bash script that facilitates exploring JSON documents interactively
 * https://jq.alhur.es/finder/ - a multi-result-column jq explorer and query builder
 * https://jq.alhur.es/jiq/ - an interactive real-time playground based on jq-web
 * https://github.com/bmatsuo/jqsh - "an interactive wrapper"
