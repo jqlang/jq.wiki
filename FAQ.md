@@ -300,11 +300,11 @@ $ jq -c -n '[ [3,4,5], [3,4,6], [3.5, 3.5, 5]] | sort_by( [add, max] )'
 **A**: Assuming that the padding takes the form of a function call:
 
 ```
-$ jq -R  'match("\\((?<x>.*)\\)[^)]*$").captures[0].string | fromjson'
+$ jq -R  'capture("\\((?<x>.*)\\)[^)]*$").x | fromjson'
 ```
 or if your jq does not support regular expressions:
 ```
-$ jq -R 'explode | .[1+index("("|explode): rindex(")"|explode)] | implode | fromjson
+$ jq -R 'explode | .[1+index("("|explode): rindex(")"|explode)] | implode | fromjson'
 ```
 
 At a Windows command-line prompt, one could put either of the above jq filters
