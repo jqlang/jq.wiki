@@ -59,16 +59,18 @@ Here is a one-pass implementation that maintains a candidate list of maximal ele
 
 ### Using jq as a template engine
 
-Here we describe two approaches:
+Here we describe three approaches:
 
 * the first uses jq "$-variables" as template variables; it might be suitable if there are only a small number of template variables, and if it is a requirement that all template variables be given values.
 
-* the second approach uses a JSON dictionary to define the template variables; it scales well but presupposes that the JSON dictionary is accurate.
+* the second approach is similar to the first approach but scales well and does not require that all template variables be explicitly given values. It uses jq accessors (such as `.foo` or `.["foo-bar"]) as template variables instead of "$-variables".
+
+* the third approach uses a JSON dictionary to define the template variables; it scales well but is slightly more complex and presupposes that the JSON dictionary is accurate.
 
 #### Using jq variables as template variables
 
 One straightforward approach is to use a jq object as a template, with jq variables as the template variables.
-The template can then be instatiated at the command line.
+The template can then be instantiated at the command line.
 
 For example, suppose we start with the following template in a file named ab.jq:
 
@@ -78,18 +80,33 @@ One way to instantiate it would be by invoking jq as follows:
 
     jq -n --argjson a 0 -f ab.jq
 
-Notice that the contents of ab.jq need not be valid JSON; in fact, any valid jq program will do,
+Notice that the contents of the file ab.jq need not be valid JSON; in fact, any valid jq program will do,
 so long as JSON values are provided for all the global "$-variables".
 
 Notice also that if a key name is itself to be a template variable, it would have to be specified in parentheses, as for example:
 
     {($a) : 0}
 
-The disadvantage of this approach is that it does not scale so well for a large number of template variables.
+The disadvantage of this approach is that it does not scale so well for a large number of template variables, though jq's support for object destructuring might help.  For example, one might want to set the "$-variables" in the template file using object destructuring, like so:
 
+    . as {a: $a}       # use the incoming data to set the $-variables 
+    | {a: $a, b: $a}   # the template
+
+#### Using jq accessors as template variables
+
+Using this approach, jq accessors are used as template variables.  With the above example in mind, the template file (ab.jq) would be:
+
+    {a: .a, b: .a}
+
+To instantiate the variables, we now only need a JSON object specifying the values, e.g.
+
+    echo '{"a":0}' | jq -f ab.jq
+
+This approach scales well, but in the template, key names cannot be specified as template variables.
+  
 #### Arbitrary strings as template variables
 
-An alternative and scalable approach would be to use special JSON string values as template variables, and a JSON object for mapping these strings to JSON values.
+Another scalable approach would be to use special JSON string values as template variables, and a JSON object for mapping these strings to JSON values.
 
 For example, suppose that the file template.json contains the template:
 
