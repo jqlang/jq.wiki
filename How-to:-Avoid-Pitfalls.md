@@ -75,7 +75,7 @@ Generator expressions in assignment RHS expressions are likely to surprise users
 `.a=empty` and `.a|=empty` behave differently:
 
     null | .a = empty     #=> the empty stream 
-    null | .a |= empty    $=> null
+    null | .a |= empty    #=> null
 
 In reductions, care should be exercised when including `empty` in the body. For example, one might reasonably expect that:
 
