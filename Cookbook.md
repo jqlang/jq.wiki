@@ -63,7 +63,7 @@ Here we describe three approaches:
 
 * the first uses jq "$-variables" as template variables; it might be suitable if there are only a small number of template variables, and if it is a requirement that all template variables be given values.
 
-* the second approach is similar to the first approach but scales well and does not require that all template variables be explicitly given values. It uses jq accessors (such as `.foo` or `.["foo-bar"]) as template variables instead of "$-variables".
+* the second approach is similar to the first approach but scales well and does not require that all template variables be explicitly given values. It uses jq accessors (such as `.foo` or `.["foo-bar"]`) as template variables instead of "$-variables".
 
 * the third approach uses a JSON dictionary to define the template variables; it scales well but is slightly more complex and presupposes that the JSON dictionary is accurate.
 
