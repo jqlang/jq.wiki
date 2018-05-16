@@ -122,6 +122,14 @@ user        4.69s
 sys         0.12s
 maxrss 223350784
 ```
+(5 rq) . jeopardy.json
+```
+rq id < jeopardy.json | wc -l
+1
+user       18.59s
+sys         0.69s
+maxrss 381063168 
+```
 (6) 'select(length==2)' jeopardy.json # --stream
 ```
 jq-1.5 --stream 'select(length==2)' jeopardy.json | wc -l
