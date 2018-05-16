@@ -82,6 +82,15 @@ user	0m1.144s
 sys	0m0.112s
 maxrss  223440896
 ```
+(2 rq) length jeopardy.json
+```
+rq 'map(s)=>{s.length}' < jeopardy.json
+216930
+user	4.76s
+sys	0.27s
+maxrss  372486144 
+```
+
 (3) schema.jq jeopardy.json
 ```
 jq-1.5 -f schema.jq jeopardy.json > jeopardy.schema.json
