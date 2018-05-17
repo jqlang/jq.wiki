@@ -683,9 +683,11 @@ This was added as a built-in after the release of jq 1.5.
     # f should be a JSON string (a key name) or integer (an index)
     def get(f): if has(f) then .[f] else error("\(type) is not defined at \(f)") end;
 
-A similar function can be defined for "put" operations.
+A similar function can be defined for "put" operations.  
 
 If you do not want to be bothered with the error message that would be sent to STDERR if the error condition is raised, you can redirect it to /dev/null (or NUL or perhaps null in a Windows environment), e.g. along the lines of:  jq .... 2> /dev/null
+
+Conversely, if you just want an error message to be written on "stderr" without an error condition being raised, you could use the `stderr` filter.
 
 𝑸: How can I print the items in an array together with their indices? Given an array, a, of elements a[i], how can I generate the array with elements [i, a[i]]?  How can I add a counter to a stream of items?
 
