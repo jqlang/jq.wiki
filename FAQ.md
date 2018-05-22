@@ -641,7 +641,7 @@ Example output:
 
     [["addresses","address_name","address_spec"],"USA"]
 
-𝑸: Is there a way to have jq keep going after it hits an error in the input file?
+𝑸: Is there a way to have jq keep going after it hits an error in the input file? Can jq handle broken JSON?
 
 **A**: Yes, though in general, preprocessing (e.g. using hjson or any-json) would be preferable.  Also, there are more options if you have jq 1.5.
 
@@ -649,7 +649,7 @@ If you do not have jq 1.5 or later, then consider using the -R option to read ea
 
 If you have jq 1.5 or later, there are two additional techniques. 
 
-The first uses the `--seq` option, documented in the manual.  Here is an illustration:
+The first uses the `--seq` option, documented in the manual and discussed in the blog entry at https://blog.jpalardy.com/posts/handling-broken-json-with-jq/.  Here is an illustration:
 
     echo $'1\ntwo\n3' | sed "s/^/$(printf '\36')/" | jq --seq . 2> /dev/null | tr -d '\36'
     1
