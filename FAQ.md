@@ -112,6 +112,7 @@ For example:
 *  http://linux.die.net/man/1/sponge (`sponge` is part of GNU `moreutils`)
 *  https://github.com/nicowilliams/inplace
 
+If concurrency is an issue, you will probably want to use `flock` or `chflags uchg`.
 
 𝑸: Given an array, A, containing an item, X, how can I find the least index of X in A? Why does `[[1]] | index([1])` return null rather than 0? Why does `[1,2] | index([1,2])` return 0 rather than null?
 
