@@ -18,6 +18,7 @@ TOC
 * [Processing a huge JSON array of items](#processing-a-huge-json-array-of-items)
 * [List keys used in any object in a list](#list-keys-used-in-any-object-in-a-list)
 * [Include or import a module and call its functions](#include-or-import-a-module-and-call-its-functions)
+* [Remove adjacent matching elements from a list](#remove-adjacent-matching-elements-from-a-list)
 
 ### Find the maximal elements of an array or stream ###
 ```
@@ -703,3 +704,20 @@ jq -L $HOME/jq 'import "library" as lib;
    lib::walk(if type == "object" then del(.foo) else . end)' <<< '{"a":1, "foo": 2}'
 ```
 
+### Remove adjacent matching elements from a list
+
+The `unique` built in will give you each unique element in a list, but sometimes it's useful to mimic the behavior of the unix `uniq` command. One way to do that is to capture the list in a variable and use `range` to select only elements which differ from their neighbor.
+
+```
+jq '. as $items | [range(0, $items | length)] | map(select(.==0 or $items[.]!=$items[. - 1])) | map($items[.])'
+```
+
+Example input:
+```
+[1,1,3,1,2,2,1]
+```
+
+Produces the following output:
+```
+[1, 3, 1, 2, 1]
+```
