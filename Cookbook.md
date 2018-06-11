@@ -709,7 +709,10 @@ jq -L $HOME/jq 'import "library" as lib;
 The `unique` built-in will give you each unique element in a list, but sometimes it's useful to mimic the behavior of the unix `uniq` command. One way to do that is to use `range` to select only elements which differ from their neighbor:
 
 ```
-def uniq: [range(0;length) as $i | .[$i] as $x | if $i == 0 or $x != .[$i-1] then $x else empty end];
+def uniq: 
+  [range(0;length) as $i
+  | .[$i] as $x
+  | if $i == 0 or $x != .[$i-1] then $x else empty end];
 
 ```
 Example input:
@@ -720,4 +723,12 @@ Example input:
 Applying the `uniq` filter produces:
 ```
 [1,3,1,2,1]
+```
+
+And here is a stream-oriented version:
+```
+    def uniq(s):
+      foreach s as $x ({n:-1, prev: null};
+        .n += 1 | .prev = .this | .this = $x;
+        if .n==0 or .prev != $x then $x else empty end);
 ```
