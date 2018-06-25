@@ -1,5 +1,6 @@
 TOC
 
+* [Keywords](#keywords)
 * [`nan`, `NaN`, `inf`, `Inf`, `infinite` and null](#nan-nan-inf-inf-infinite-and-null)
 * [`foo.bar` vs `.foo.bar`](#foobar-vs-foobar)
 * [Cartesian Products](#cartesian-products)
@@ -7,6 +8,15 @@ TOC
 * [Backtracking (`empty`) in Assignment RHS Expressions and Reductions](#backtracking-empty-in-assignment-rhs-expressions-and-reductions)
 * [Multi-arity Functions and Comma/Semi-colon Confusability](#multi-arity-functions-and-commasemi-colon-confusability)
 * [`index/1` is byte-oriented but `match/1` is codepoint-oriented](#index1-is-byte-oriented-but-match1-is-codepoint-oriented)
+
+### Keywords
+The fact that jq has keywords such as `if` and `end` has various implications, some of which may not be obvious.  In particular:
+* keywords cannot be used in the abbreviated syntax for specifying key-value pairs, e.g. `{foo}` for `{"foo": .foo}`
+* keywords cannot be used to form $-variable names
+
+The full list of keywords is currently:
+
+`__loc__` `and` `as` `break` `catch` `def` `elif` `else` `end` `foreach` `if` `import` `include` `label` `module` `or` `reduce` `then` `try` 
 
 ### `nan`, `NaN`, `inf`, `Inf`, `infinite` and null
 `nan` is a jq value representing IEEE NaN, but it prints as `null`.  
