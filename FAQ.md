@@ -79,6 +79,9 @@ If you have a recipe to share, please add it to the [[Installation]] page on thi
 
 **A**: Reserved words such as `end` cannot be used as $-variable names.  Sorry😱
 
+For a full listing of keywords and other details, see [Keywords](https://github.com/stedolan/jq/wiki/How-to:-Avoid-Pitfalls#keywords).
+
+
 ### General Questions
 
 𝑸: Where can I get additional help?
