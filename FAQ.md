@@ -898,9 +898,7 @@ See also the jq [[Cookbook]].
 
 𝑸: What language bindings are available for R?
 
-**A**:
-
-See https://cran.r-project.org/web/packages/jqr/index.html
+**A**: See https://cran.r-project.org/web/packages/jqr/index.html
 
 𝑸: What language bindings are available for Ruby?
 
