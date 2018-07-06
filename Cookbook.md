@@ -39,10 +39,10 @@ Example:
 ```
 emits the objects with "id" equal to 2 and 3.
 
-The above can also be used to find the maximal elements of a stream, but if the stream has a very large number of items, then an approach that requires less space might be warranted.  Here are two alternative stream-oriented functions. The first simply iterates through the given stream, s, twice, and therefore assumes that `s==s`, which is not the case, for example, for `inputs`  :
+The above can also be used to find the maximal elements of a stream, but if the stream has a very large number of items, then an approach that requires less space might be warranted.  Here are two alternative stream-oriented functions. The first simply iterates through the given stream, s, twice, and therefore assumes that `[s]==[s]`, which is not the case, for example, for `inputs`  :
 
     # Emit a stream of the f-maximal elements of the given stream on the assumption
-    # that `stream==stream`
+    # that `[stream]==[stream]`
     def maximals_by_(stream; f):
        (reduce stream as $x (null;  ($x|f) as $y | if . == null or . < $y then $y else . end)) as $mx
        | stream
