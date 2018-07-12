@@ -887,6 +887,7 @@ See also the jq [[Cookbook]].
 
 **A**: 
 * https://github.com/eiiches/jackson-jq
+* https://github.com/arakelian/java-jq (available from [Maven Central](https://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22com.arakelian%22%20AND%20a%3A%22java-jq%22))
 * Java Native Access wrapper https://github.com/bskaggs/jjq . Supported platform is Linux only.
 
 𝑸: What language bindings are available for Python?
