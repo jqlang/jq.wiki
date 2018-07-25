@@ -626,9 +626,9 @@ This simply produces an array of arrays, each representing one row.  If the firs
 
 CSV files are trickier, firstly because there are several "standards", and secondly because of certain intrinsic potential complexities.  
 
-Consider using the `cq` and `yq` [tools](https://fadado.github.io/jqt/data.html#querying-data-files) for querying CSV or YAML files respectively. The `cq` wrapper applies jq to CSV input files and the wrapper `yq` applies jq to YAML input files.  For more about YAML, see the Question about YAML elsewhere on this page, and similarly for HTML and TOML.
+Consider using [cq](https://fadado.github.io/jqt/data.html#querying-data-files) for querying CSV; this package also supports YAML files. For more about YAML, see the Question about YAML elsewhere on this page, and similarly for HTML and TOML.
 
-The above-mentioned `yq` [package](https://fadado.github.io/jqt/data.html#querying-data-files) also includes an executable, `xq`, for handling XML.
+Note that the kislyuk version of `yq` (https://github.com/kislyuk/yq) also includes an executable, `xq`, for handling XML.
 
 See also the previously mentioned [recipe](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json).
 
