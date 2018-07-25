@@ -615,7 +615,7 @@ yields:
 
     {"a":[2,3,[10,20,30]],"b":[1,2,3]}
 
-𝑸: Can jq process CSV or TSV files? What about YAML? TOML? HTML? BCOR? msgpack? ...
+𝑸: Can jq process CSV or TSV files? What about XML? YAML? TOML? HTML? BCOR? msgpack? ...
 
 **A**: TSV files (that is, files in which each line has tab-separated values) can be read naively using the following incantation:
 
@@ -626,7 +626,9 @@ This simply produces an array of arrays, each representing one row.  If the firs
 
 CSV files are trickier, firstly because there are several "standards", and secondly because of certain intrinsic potential complexities.  
 
-Consider using the `cq` and `yq` [tools](https://fadado.github.io/jqt/data.html#querying-data-files) for querying CSV or YAML files. The `cq` wrapper applies jq to CSV input files and the wrapper `yq` applies jq to YAML input files.  For more about YAML, see the Question about YAML below, and similarly for HTML and TOML.
+Consider using the `cq` and `yq` [tools](https://fadado.github.io/jqt/data.html#querying-data-files) for querying CSV or YAML files respectively. The `cq` wrapper applies jq to CSV input files and the wrapper `yq` applies jq to YAML input files.  For more about YAML, see the Question about YAML below, and similarly for HTML and TOML.
+
+The above-mentioned `yq` [package](https://fadado.github.io/jqt/data.html#querying-data-files) also includes an executable, `xq`, for handling XML.
 
 See also the previously mentioned [recipe](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json).
 
@@ -955,7 +957,7 @@ See also the jq [[Cookbook]].
 
 𝑸: How can I use jq to process HTML?
 
-**A**: First convert the HTML to JSON, e.g. using `pup` (https://github.com/ericchiang/pup).
+**A**: First convert the HTML to JSON, e.g. using `pup` (https://github.com/ericchiang/pup) or `hq` (https://github.com/rbwinslow/hq).
 
 𝑸: How can I use jq to process JavaScript objects that are not JSON but are specified in accordance with the ECMAScript standard?
 
