@@ -15,7 +15,7 @@ TOC
 * [Extract data and set shell variables](#extract-data-and-set-shell-variables)
 * [Convert a CSV file with Headers to JSON](#convert-a-csv-file-with-headers-to-json)
 * [Processing a large number of lines or JSON entities](#processing-a-large-number-of-lines-or-json-entities)
-* [Processing a huge JSON array of items](#processing-a-huge-json-array-of-items)
+* [Processing huge JSON texts](#processing-huge-json-texts)
 * [List keys used in any object in a list](#list-keys-used-in-any-object-in-a-list)
 * [Include or import a module and call its functions](#include-or-import-a-module-and-call-its-functions)
 * [Remove adjacent matching elements from a list](#remove-adjacent-matching-elements-from-a-list)
@@ -645,23 +645,56 @@ foreach (inputs, null) as $line
    if $line == null then . else $line.n // empty end)
 ```
 
-### Processing a huge JSON array of items ###
+### Processing huge JSON texts ###
 
-In jq 1.5 there is a `--stream` option that enables a streaming JSON parser.  Streaming can process huge JSON texts incrementally without having to wait until the whole input is parsed. 
+In jq 1.5 there is a `--stream` option that enables a streaming JSON parser, which allows huge JSON texts to be processed without requiring the entire JSON text to be read into memory.
 
-Here is a simple example that shows how to produce a stream of "leaflets", that is, a stream of JSON entities, one for each "leaf", where each "leaflet" reflects the original structure:
-```
-jq -c --stream '. as $in | select(length == 2) | {}|setpath($in[0]; $in[1])' # stream of leaflets
-```
+The jq FAQ shows how to use the jq streaming parser to convert a top-level JSON array into a stream of its elements.
+
+In the following, we consider two other examples:
+
+(a) a single JSON object with many keys
+
 Input:
 ```
 {"a":1, "b": {"c": 3}}
 ```
+
+Program:
+```
+jq -c --stream '. as $in | select(length == 2) | {}|setpath($in[0]; $in[1])' # stream of leaflets
+```
+
 Output:
 ```
 {"a":1}
 {"b":{"c":3}}
 ```
+
+Notice that the output consists of a stream of "leaflets", that is, a stream of JSON entities, one for each "leaf", where each "leaflet" reflects the original structure:
+
+(b) A JSON object with a single scalar-valued array
+
+Input:
+```
+{"a": [1, 2.2, true, "abc", null]}'
+```
+Program:
+```
+jq -nc --stream '
+    fromstream( 1|truncate_stream(inputs)
+      |  select(length>1)
+      | .[0] |= .[1:] )'
+```
+Output:
+```
+1
+2.2
+true
+"abc"
+null  
+```
+
 For further information about the streaming parser, see the jq Manual and the [FAQ](https:/stedolan/jq/wiki/FAQ#streaming-json-parser).
 
 ### List keys used in any object in a list ###
