@@ -1154,16 +1154,14 @@ Notice the use of the "-n" option.
 More generally: 
 
 ```
-$ jq -n '[{foo:"bar"},99,null,{foo:"baz"}]' | jq -cn --stream 'fromstream(0|truncate_stream(inputs))'
+$ echo '[{"foo":"bar"},99,null,{"foo":"baz"}]' |
+  jq -cn --stream 'fromstream( inputs|(.[0] |= .[1:]) | select(. != [[]]) )'
 {"foo":"bar"}
 99
 null
 {"foo":"baz"}
-null
 $ 
 ```
-
-Notice the final `null` when `0` is used as the input to `truncate_stream/1`.
 
 Here is another example.  Suppose we want to extract some information from certain JSON objects in a very large JSON document.  For the sake of specificity, let's consider the case where the following would be appropriate except for the size of the JSON document:
 
