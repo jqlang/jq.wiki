@@ -92,10 +92,15 @@ You can browse jq questions at http://stackoverflow.com/questions/tagged/jq or g
 * Here at github, you can browse this wiki or use the github search engine to search "Issues".  If you believe you have found a bug that has not previously been reported, or if you have an enhancement request that has not already been made, then please open an issue at https://github.com/stedolan/jq/issues.
 * You can also try the #jq chatroom (http://irc.lc/freenode/%23jq/ and https://webchat.freenode.net/) on freenode IRC http://freenode.net/ 
 
-𝑸: How can I access the value of a key with hyphens or other special characters in it?
+𝑸: How can I access the value of a key with hyphens or `$` or other special characters in it?  Why does `.a.["$"] ` produce a syntax error?
 
-**A**: The basic form for accessing the value of a key is `.["KEYNAME"]` where "KEYNAME" is any valid JSON string, but recent versions of jq also allow `."KEYNAME"`.  Using the basic form may require explicit use of the pipe symbol, e.g. `.["a-b"]|.["x-y"]`.  The abbreviated form .foo can only be used for alphanumeric keys beginning with an alphabetic character, where "alphabetic character" here includes the underscore (`_`).
+**A**: The basic form for accessing the value of a key is `.["KEYNAME"]` where "KEYNAME" is any valid JSON string, but recent versions of jq also allow `."KEYNAME"`.  
 
+Using the basic form might require explicit use of the pipe symbol, as in `.["a-b"]|.["x-y"]`, but this can be abbreviated to `.["a-b"]["x-y"]`.
+
+In fact, if the expression `E | .[F]` is valid, then it can be abbreviated to `(E)[F]`, or even `E[F]` if `E` is sufficiently simple, e.g. if E is a jq identifier or a dot-separated string of such identifiers.  A jq identifier is an alphanumeric string beginning with an alphabetic character, where "alphabetic character" here includes the underscore (`_`).
+
+Applying these rules, it is apparent that `.a | .["$"]` can be abbreviated to `.a["$"]`. However, there is no rule allowing `.a.["$"]`, which is thus syntactically invalid. 
 
 𝑸: How can "in-place" editing of a JSON file be accomplished? What is jq's equivalent of `sed -i`?
 
