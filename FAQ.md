@@ -159,7 +159,7 @@ TZ=PST jq1.6 -cn 'now|strflocaltime("%Y-%m-%dT%H:%M:%S PST")'
 **A**: Here is an example showing how embedded spaces in the values can be handled in the context of a bash shell:
 
     $ x=(1 "a b" 2)
-    $ jq -n --argjson args "$(printf '\"%s\"\n' "${x[@]}" | jq -s)" '$args'
+    $ jq -n --argjson args "$(printf '%s\n' "${x[@]}" | jq -nR '[inputs]')" '$args'
     [
       "1",
       "a b",
