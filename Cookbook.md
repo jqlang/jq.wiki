@@ -651,9 +651,9 @@ In jq 1.5 there is a `--stream` option that enables a streaming JSON parser, whi
 
 The jq FAQ shows how to use the jq streaming parser to convert a top-level JSON array into a stream of its elements.
 
-In the following, we consider two other examples:
+In the following, we consider three other examples:
 
-(a) a single JSON object with many keys
+(a) a single JSON object with many scalar-valued keys
 
 Input:
 ```
@@ -693,6 +693,30 @@ Output:
 true
 "abc"
 null  
+```
+
+(c) An arbitrary JSON object
+
+Input:
+```
+{"a": [1, 2], "b": [3, 4]}'
+```
+Program:
+```
+jq -nc --stream '
+  def atomize(s):
+    fromstream(foreach s as $in ( {previous:null, emit: null};
+      if ($in | length == 2) and ($in|.[0][0]) != .previous and .previous != null
+      then {emit: [.previous], previous: $in|.[0][0]}
+      else { previous: ($in|.[0][0]), emit: null}
+      end;
+      (.emit // empty), $in) ) ;
+  atomize(inputs)
+```
+Output:
+```
+{"a":[1,2]}
+{"b":[3,4]} 
 ```
 
 For further information about the streaming parser, see the jq Manual and the [FAQ](https:/stedolan/jq/wiki/FAQ#streaming-json-parser).
