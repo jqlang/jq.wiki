@@ -1193,7 +1193,7 @@ Invocation:
 
     jq -n --stream -f program.jq input.json
 
-See the jq manual for further details.
+See the [jq Cookbook](https://github.com/stedolan/jq/wiki/Cookbook#processing-huge-json-texts) for further examples, and the jq manual for further details.
 
 ### Processing not-quite-valid JSON
 
