@@ -707,7 +707,7 @@ jq -nc --stream '
   def atomize(s):
     fromstream(foreach s as $in ( {previous:null, emit: null};
       if ($in | length == 2) and ($in|.[0][0]) != .previous and .previous != null
-      then {emit: [.previous], previous: $in|.[0][0]}
+      then {emit: [[.previous]], previous: $in|.[0][0]}
       else { previous: ($in|.[0][0]), emit: null}
       end;
       (.emit // empty), $in) ) ;
