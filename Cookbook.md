@@ -111,7 +111,7 @@ Another scalable approach would be to use special JSON string values as template
 
 For example, suppose that the file template.json contains the template:
 
-    {a: "<A>", b: ["<A>"]}
+    {"a": "<A>", "b": ["<A>"]}
 
 Here, the intent is that "\<A>" is a template variable.
 
