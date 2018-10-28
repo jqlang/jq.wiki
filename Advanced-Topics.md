@@ -194,7 +194,7 @@ In jq1.5rc1 a "regular" function can be defined with convenient new syntax:
 
 **Examples:**
 * Short-circuit semantics: `and` is regular in the first input but irregular in the second.
-* If S is a stream with n items, then `S | (false and .)` is a stream of n values, but (null | (false and S)) simply yields false.
+* If S is a stream with n items, then `S | (false and .)` is a stream of n values, but `null | (false and S)` simply yields false.
 
 #### Conversion between streams and arrays ####
 
