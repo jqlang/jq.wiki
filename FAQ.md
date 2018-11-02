@@ -46,6 +46,14 @@
 
 **A**: A wide range of versions of jq are available as jq.exe files from Appveyor.  See the [Installation](Installation#windows-using-appveyor) page for further details.
 
+𝑸: I have just upgraded jq while retaining a previous version, which was working properly before the upgrade.  Now, however, when running the previous version, I get the error message:
+
+> dyld: Library not loaded: /usr/local/opt/oniguruma/lib/libonig.4.dylib
+
+What can I do?
+
+**A**: ln -s /usr/local/opt/oniguruma/lib/libonig.5.dylib libonig.4.dylib
+
 𝑸: What are the pre-requisites for compiling and installing jq from GitHub?
 
 **A**: To create a jq executable from source requires a C development environment, preferably with a recent version of bison (3.0 or newer), but if you can't get a recent-enough bison you can use the `--disable-maintainer-mode` option to `./configure`.  See <http://stedolan.github.io/jq/download> for details.  To get regexp support you'll also need to have Oniguruma installed.
