@@ -92,7 +92,15 @@ In reductions, care should be exercised when including `empty` in the body. For 
     reduce 1 as $x (2; empty)
 
 would produce `2`, but in fact it produces `null` in most versions of jq, including jq 1.5 and earlier, as well as the current “master” version as of 2018.
- 
+
+**WARNING:** Expressions of the form `A | .[] |= E` where A is an array and E can evaluate to `empty` should in general be avoided. Their behavior is inconsistent between versions of jq, and jq version 1.6 will often evaluate them incorrectly. For example, using jq 1.6:
+
+    jq -n '[0,1,2] | .[] |= if . == 0 then empty else . end'
+
+yields:
+
+    [1,2,null]
+
 ### Multi-arity Functions and Comma/Semi-colon Confusability
 
 `foo(a,b)` is NOT the same as `foo(a;b)`.  If `foo/1` and `foo/2` are defined then you'll silently get the wrong behavior.  For example, `foo(1,2)` is a call to `foo/1` with a single argument consisting of the expression `1,2`, while `foo(1;2)` is a call to `foo/2` with two arguments: the expressions `1`, and `2`.
