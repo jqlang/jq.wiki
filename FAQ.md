@@ -156,8 +156,8 @@ $ TZ=EST jq1.6 -cn 'now|localtime[:5]'
 TZ=EST jq1.6 -cn 'now|strflocaltime("%Y-%m-%dT%H:%M:%S EST")'
 "2018-02-27T01:34:59 EST"
 
-TZ=PST jq1.6 -cn 'now|strflocaltime("%Y-%m-%dT%H:%M:%S PST")'
-"2018-02-27T06:35:06 PST"
+TZ=Asia/Shanghai jq1.6 -nr '1543200371|strflocaltime("%Y-%m-%dT%H:%M:%S %Z")'
+2018-11-26T10:46:11 CST
 ```
 𝑸: My file contains valid JSON, so why does jq give the error message: "parse error: Invalid numeric literal at EOF at line 1 ..."
 
