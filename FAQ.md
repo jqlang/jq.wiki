@@ -893,7 +893,7 @@ produces (1, 2)
 * "jq is sed for JSON": https://robots.thoughtbot.com/jq-is-sed-for-json
 * "jq for parsing JSON": http://www.compciv.org/recipes/cli/jq-for-parsing-json/
 
-See also the jq [[Cookbook]].
+See also the jq [[Cookbook]] and [[How-to:-Avoid-Pitfalls]].
 
 #### Editor Bindings
 
