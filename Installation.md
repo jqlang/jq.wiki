@@ -138,7 +138,7 @@ Then click on the version you want, or click on “LATEST BUILD”.
 
 Next, depending on whether you want a 32-bit or 64-bit version, click on one of the links under "JOB NAME", and then click on the "ARTIFACTS" link. 
 
-## Windows 10 with linuxbrew
+## Windows 10 using linuxbrew
 
 In brief:
 
