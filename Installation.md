@@ -8,6 +8,7 @@ Below are some "recipes", such as using Homebrew, or building from source.
 * [Build from source](#or-build-from-source)
 * [Windows with choco](#windows-with-choco)
 * [Windows using Appveyor](#windows-using-appveyor)
+* [Windows 10 using linuxbrew](#windows-10-using-linuxbrew)
 * [With Docker](#with-docker)
 
 ## Mac OSX
@@ -136,6 +137,14 @@ https://ci.appveyor.com/project/stedolan/jq/history
 Then click on the version you want, or click on “LATEST BUILD”.
 
 Next, depending on whether you want a 32-bit or 64-bit version, click on one of the links under "JOB NAME", and then click on the "ARTIFACTS" link. 
+
+## Windows 10 with linuxbrew
+
+In brief:
+
+1) Install bash for Windows 10
+2) Install linuxbrew (http://linuxbrew.sh)
+3) In a bash window, run: `brew install jq`
 
 ## With Docker
 ### Directly install the release binary with Dockerfile:
