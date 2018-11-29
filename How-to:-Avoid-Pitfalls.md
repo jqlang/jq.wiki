@@ -103,7 +103,9 @@ yields:
 
 ### Multi-arity Functions and Comma/Semi-colon Confusability
 
-`foo(a,b)` is NOT the same as `foo(a;b)`.  If `foo/1` and `foo/2` are defined then you'll silently get the wrong behavior.  For example, `foo(1,2)` is a call to `foo/1` with a single argument consisting of the expression `1,2`, while `foo(1;2)` is a call to `foo/2` with two arguments: the expressions `1`, and `2`.
+`foo(a,b)` is NOT the same as `foo(a;b)`.  If `foo/2``foo/1` and `foo/2` are both defined, then if you write `foo(a,b)`intending to call the two-argument function, you'll silently get the wrong behavior.  
+
+For example, `foo(1,2)` is a call to `foo/1` with a single argument consisting of the expression `1,2`, while `foo(1;2)` is a call to `foo/2` with two arguments: the expressions `1`, and `2`.
 
 One character, big difference.
 
