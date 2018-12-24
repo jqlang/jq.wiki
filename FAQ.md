@@ -497,7 +497,7 @@ Thus, for example, `0 | when(empty; 1)` emits 0.
 
 𝑸: How does one append an element to an array?
 
-**A**: If a is an array, then `a + [e]` will result in a copy of `a` with `e` appended to it.  This is often seen in expressions such as `. + [e]`.
+**A**: If a is an array, then `a + [e]` will result in a copy of `a` with `e` appended to it.  This is often seen in expressions such as `. + [e]` and `a += [e]`.
 
 There are alternatives that may be (very marginally) more efficient. Assuming that `a` is an array, these expressions will also produce `a + [e]`:
 
