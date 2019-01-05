@@ -14,9 +14,12 @@ The fact that jq has keywords such as `if` and `end` has various implications, s
 * keywords cannot be used in the abbreviated syntax for specifying key-value pairs, e.g. `{foo}` for `{"foo": .foo}`
 * keywords cannot be used to form $-variable names
 
-The full list of keywords is currently:
+The full list of reserved keywords is currently:
 
 `__loc__` `and` `as` `break` `catch` `def` `elif` `else` `end` `foreach` `if` `import` `include` `label` `module` `or` `reduce` `then` `try` 
+
+(The list of keywords for any particular version of jq can be derived from the lexer.l file, the “master” version of which is https://github.com/stedolan/jq/blob/master/src/lexer.l)
+
 
 ### `nan`, `NaN`, `inf`, `Inf`, `infinite` and null
 `nan` is a jq value representing IEEE NaN, but it prints as `null`.  
