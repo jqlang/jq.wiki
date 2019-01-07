@@ -1041,14 +1041,13 @@ produces the stream: "a" "b". In jq 1.4 and later, the ordering is preserved.  N
 
 𝑸: How can I access the last element of an array?
 
-**A**: If a is an array, then the most robust way of accessing the last element is: `a| .[length-1]`.
-To set the last element, either of the following should work in all versions:
-*  `a | .[length - 1] = value`
-*  `a | setpath([length - 1]; value)`
+**A**: Assuming you are using jq version 1.5 or later, use -1 as the index, as in `.[-1]` or `a[-1]`; this applies to assignment expressions as well. 
 
-If you're feeling at all adventurous, try this at the command-line prompt ($):
+Assuming `a` is an expression that evaluates to an array, the following techniques can be used with any version of jq:
 
-    $ jq -n '[1][-1]'
+* to access the last element: `a | .[length-1]`
+* to set the last element: `a | .[length - 1] = value` or `a | setpath([length - 1]; value)`
+
 
 𝑸: How can I "slurp" from a secondary file?  Is there way to "slurp" a file using the `--argfile` option?  What is the `--slurpfile` option introduced in jq 1.5?
 
