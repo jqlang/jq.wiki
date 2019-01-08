@@ -784,8 +784,10 @@ Applying the `uniq` filter produces:
 
 And here is a stream-oriented version:
 ```
-    def uniq(s):
-      foreach s as $x ({n:-1, prev: null};
-        .n += 1 | .prev = .this | .this = $x;
-        if .n==0 or .prev != $x then $x else empty end);
+def uniq(s):
+  foreach s as $x (null;
+    if . == null or .emitted != $x then {emit: true, emitted: $x}
+    else .emit = false
+    end;
+    if .emit then $x else empty end);
 ```
