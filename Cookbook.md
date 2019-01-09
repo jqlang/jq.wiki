@@ -673,7 +673,7 @@ Output:
 
 Notice that the output consists of a stream of "leaflets", that is, a stream of JSON entities, one for each "leaf", where each "leaflet" reflects the original structure:
 
-(b) A JSON object with a single scalar-valued array
+(b) A JSON object with a single array-valued array
 
 Input:
 ```
