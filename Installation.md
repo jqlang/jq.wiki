@@ -2,6 +2,8 @@ The "Download" page for jq at http://stedolan.github.io/jq/download/ also includ
 
 The above-mentioned resources should be regarded as the primary points of reference regarding installation of jq.  
 
+See also https://repology.org/metapackage/jq/versions
+
 Below are some "recipes", such as using Homebrew, or building from source.
 
 * [Mac OSX](#mac-osx)
