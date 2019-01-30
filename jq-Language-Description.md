@@ -15,3 +15,5 @@ Functions can be defined, and they too also get applied to a singular input valu
 The output(s) of an expression can be passed to another using the `|` operator.  `expressionA | expressionB` applies `expressionA` to some input, then `expressionB` to all the outputs of `expressionA`.
 
 As far as the jq language is concerned, a complete jq program is applied only to one singular input value, but the jq command-line processor generally evaluates the jq program on all the inputs to the command-line processor by restarting the jq program after each input.
+
+The input to an expression can be referred to explicitly as `.`.  This is useful because jq lacks automatic currying, thus an expression that adds `1` to its input reads like so: `. + 1` (or `1 + .`).
