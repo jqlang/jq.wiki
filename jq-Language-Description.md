@@ -36,3 +36,16 @@ Functions are defined with `def IDENT: BODY;` or `def IDENT(arg0; arg1; ..; argN
 
 Note that `foo`, `foo(expr)`, `foo(expr0; expr1)`, and so on, are all different functions.  The number of arguments passed determines which `foo` is applied.
 
+Data symbol bindings are introduced with `expr as $NAME | ...`.  The `|` is required.  The binding is visible to all expressions to the right of the `|`.
+
+Lexical bindings shadow earlier bindings of the same names.  For example:
+
+```
+def foo:
+  def foo:
+    def foo: .+1;
+    foo*3; # (.+1)*3
+  foo+5;   # ((.+1)*3)+5)
+```
+
+Function symbol bindings are introduced only by `def`s.  The names of the argument thunks are lexical bindings available to the body of the function -- and to the functions defined inside that function.
