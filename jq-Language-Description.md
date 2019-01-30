@@ -6,7 +6,7 @@ The jq documentation is written in a style that hides a lot of important detail 
 
 ## The jq Language
 
-jq is a functional programming language with second-class higher-order functions.
+jq is a functional programming language with second-class higher-order functions.  All values are immutable, but the language can make it seem as though they are mutable.
 
 Every expression is a closure, or "thunk", if you wish, that gets applied to a singular input value.
 
@@ -54,16 +54,48 @@ Function symbol bindings are introduced only by `def`s.  The names of the argume
 
 Recall that every expression gets a singular input value, and that expressions can be chained with `|`.
 
-This means that values flow from left to right.  Each expression can transform/replace a value, or backtrack, and so on.
+This means that values flow from left to right.  Each expression can transform/replace a value with zero, one, or more values, or backtrack, and so on.
 
 ## Generators and Backtracking
 
-...
+Every expression can output zero, one, or more values.
 
-## Examples
+The primitive expression that outputs zero is `empty`.
 
-...
+Note that when an expression in a pipeline produces no further values, then control returns to the expression to the left of it in the pipeline.  E.g., in `range(5) | if .%2==1 then ., .*2 else empty end`, the conditional expression is applied to each output of `range(5)`, but for some such values (even numbers) it will output `empty`, which is to say, nothing, and it backtracks, while for other input values (odd numbers) it will output two numbers then backtrack.  Each time the if statement in that example backtracks, the `range(5)` to its left will resume and output the next value, until it runs out, in which case it will backtack, and being the first expression in the jq program, its backtracking will cause the program to terminate.  Note that if this program is invoked via the jq command-line processor (as opposed to the C API for invoking jq programs), then the command-line processor may read another value from `stdin` and apply the jq program to it all over again.
+
+The array/object value iterator expression, `.[]`, outputs all the values in the array/object.
+
+The comma operator, `,` outputs the value(s) of the expression on the left, then the values of the expression on the right, but both expressions will be applied to the same input.
+
+For example, `range(3;6) | (., . * 2)` outputs `3`, `6`, `4` , `8`, `5` ,`10`.
+
+The `inputs` builtin outputs all the inputs read from the jq command-line processor's `stdin`.
+
+The `range()` builtin outputs a sequence of numbers.  E.g., `range(5)` outputs the numbers 0 through 4, inclusive.
 
 ## Reductions
+
+jq has a couple of reduction primitives:
+
+```
+reduce stream_expression as $name (initial_value; update_expression)
+```
+
+and
+
+```
+foreach stream_expression as $name (initial_value; update_expression; extract_conditional_expression)
+```
+
+These allow the programmer to apply an update expression successively to its own outputs, but with a lexical binding for each of the `stream_expression`'s outputs.
+
+E.g., `reduce range(5) as $n (0; .+$n)` adds the numbers from 0 to four, inclusive.  In this example `$n` in the update expression is bound to each successive input from the stream expression (which here is `range(5)`), and the expression `.+$n` is applied to the reduction's state value, and the output of `.+$n` becomes the next reduction state value.  When the stream expression runs out of inputs, the final reduction state value is output.
+
+The `foreach` reduction operator can output intermediate state values, and will do so whenever the third expression, the conditional, outputs `true` as applied to the current reduction state value.
+
+Note that though a reduction like `reduce range(5) as $n (0; .+$n)` is equivalent to `0 + 0 | . + 1 | . + 2 | . + 3 | . + 4`, jq uses much less state to implement the reduction.
+
+## Assignments
 
 ...
