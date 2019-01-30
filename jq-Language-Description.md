@@ -96,6 +96,10 @@ The `foreach` reduction operator can output intermediate state values, and will 
 
 Note that though a reduction like `reduce range(5) as $n (0; .+$n)` is equivalent to `0 + 0 | . + 1 | . + 2 | . + 3 | . + 4`, jq uses much less state to implement the reduction.
 
+## Path Expressions
+
+...
+
 ## Assignments
 
 ...
