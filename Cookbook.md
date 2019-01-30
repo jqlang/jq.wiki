@@ -121,7 +121,7 @@ To instantiate the variables, we now only need a JSON object specifying the valu
 echo '{"a":0}' | jq -f ab.jq
 ```
 
-This approach scales well, but considerable care may be required to ensure.
+This approach scales well, but considerable care may be required.
   
 ### Arbitrary strings as template variables
 
