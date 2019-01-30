@@ -94,7 +94,8 @@ sudo ln -s /usr/local/bison/bin/bison /usr/bin/bison
 ```
 
 **Install Dependencies (RVM, for docs)**
-Not that `curl | bash` is a best practice...
+
+Note that `curl | bash` is a best practice...
 ```
 cd ~/jq/docs
 curl -L https://get.rvm.io | bash -s stable --ruby=1.9.3
