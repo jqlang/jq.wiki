@@ -49,3 +49,21 @@ def foo:
 ```
 
 Function symbol bindings are introduced only by `def`s.  The names of the argument thunks are lexical bindings available to the body of the function -- and to the functions defined inside that function.
+
+## Data Flow
+
+Recall that every expression gets a singular input value, and that expressions can be chained with `|`.
+
+This means that values flow from left to right.  Each expression can transform/replace a value, or backtrack, and so on.
+
+## Generators and Backtracking
+
+...
+
+## Examples
+
+...
+
+## Reductions
+
+...
