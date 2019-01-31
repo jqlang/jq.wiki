@@ -12,6 +12,7 @@
  - 12 [List of Built-in Functions](#List-of-Built-in-Functions)
  - 13 [Side-Effects](#Side-Effects)
  - 13.1 [Side-Effects Wish-list](#Side-Effects-Wish-list)
+ - 14 [Keywords](#Keywords)
 
 # Purpose of this Page
 
@@ -512,3 +513,28 @@ We'd like to add:
  - random numbers
  - file I/O
  - external command I/O
+
+# Keywords
+
+The jq language has relatively few keywords.  These cannot be used for function or data symbols (NOTE: we could allow keywords in data symbols, but not in function symbols), but they can be used in object construction syntax as keys.
+
+Keywords:
+
+ - `__loc__`
+ - `and`
+ - `as`
+ - `break`
+ - `catch`
+ - `def`
+ - `elif`
+ - `else`
+ - `end`
+ - `foreach`
+ - `import`
+ - `include`
+ - `if`
+ - `label`
+ - `module`
+ - `or`
+ - `reduce`
+ - `try`
