@@ -21,6 +21,10 @@ The [jq documentation](http://stedolan.github.io/jq/manual/) is written in a sty
 
 Besides making use of the jq language, whenever referring to functions, sometimes the number of argument thunks to that function will be denoted as `symbol/N`, so, `foo/0` (function named "foo" with no arguments), `bar/2` (function named "bar" with two arguments), and so on.
 
+When we refer to "jq programs" we mean, programs written in the jq language.
+
+When we refer to the `jq(1)` command-line executable, we refer to it as the "jq command-line processor".  The jq command-line processor compiles and executes jq programs, but the way the jq command-line processor and the jq program interact with the world depends on what command-line options are used -- those are NOT covered here.  See the [jq documentation](http://stedolan.github.io/jq/manual/) for details.
+
 # The jq Language
 
 jq is a functional programming language with second-class higher-order functions.  All values are immutable, but the language can make it seem as though they are mutable.
