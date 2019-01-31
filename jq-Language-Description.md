@@ -1,6 +1,6 @@
 # Purpose of this Page
 
-The jq documentation is written in a style that hides a lot of important detail because the hope is that the language feels intuitive.  Some users need documentation that includes that detail.
+The jq documentation is written in a style that hides a lot of important detail because the hope is that the language feels intuitive.  Some users need documentation that includes such details -- this page is for them.
 
 # Notation
 
