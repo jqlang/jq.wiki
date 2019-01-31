@@ -9,11 +9,11 @@
  - 9 [Assignments](#Assignments)
  - 10 [Built-in Functions](#Built-in-Functions)
  - 11 [Special Forms](#Special-Forms)
-
+ - 12 [List of Built-in Functions](#List-of-Built-in-Functions)
 
 # Purpose of this Page
 
-The [jq documentation](http://stedolan.github.io/jq/manual/) is written in a style that hides a lot of important detail because the hope is that the language feels intuitive.  Some users need documentation that includes such details -- this page is for them.
+The [jq documentation](http://stedolan.github.io/jq/manual/) is written in a style that hides a lot of important detail because the hope is that the language feels intuitive.  Some users need documentation that includes such details and more -- this page is for them.  Such users should also read the jq [Advanced Topics](https://github.com/stedolan/jq/wiki/Advanced-Topics) wiki page.
 
 # Notation
 
@@ -217,7 +217,9 @@ There are a number of others, and these are all defined in `src/parser.y`, and a
 
 A partial list of special forms follows:
 
- - literal values
+ - `.` -- the current input value
+ - literal values, e.g., numbers, `"strings"`, `true`, `false`, and `null`
+ - `"\(expr)"` -- string interpolation
  - binary infix operators
    - comparison operators: `==`, `!=`, `<`, `>`, `<=`, `>=`
    - arithmetic operators: `+`, `-`, `*`, `/`, `%`
@@ -244,3 +246,8 @@ A partial list of special forms follows:
  - `try expr catch handler_expr` -- invokes `handler_expr` on the error raised by `expr`, if any
  - reduction syntax (see above)
  - destructuring syntax (see [manual](http://stedolan.github.io/jq/manual/))
+ - `@sh`, `@json`, `@csv`, `@tsv`, `@html`, `@uri`, `@base64`, `@base64d` -- format / escape string forms
+
+# List of Built-in Functions
+
+Use `jq -nr 'builtins[]'` to list all the built-in functions.
