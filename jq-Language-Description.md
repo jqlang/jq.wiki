@@ -1,3 +1,16 @@
+ - 1 [Purpose of this Page](#Purpose-of-this-Page)
+ - 2 [Notation](#Notation)
+ - 3 [The jq Language](#The-jq-Language)
+ - 4 [Lexical Symbol Bindings: Function Definitions and Data Symbol Bindings](#Lexical-Symbol-Bindings:-Function-Definitions-and-Data-Symbol-Bindings)
+ - 5 [Data Flow](#Data-Flow)
+ - 6 [Generators and Backtracking](#Generators-and-Backtracking)
+ - 7 [Reductions](#Reductions)
+ - 8 [Path Expressions](#Path-Expressions)
+ - 9 [Assignments](#Assignments)
+ - 10 [Built-in Functions](#Built-in-Functions)
+ - 11 [Special Forms](#Special-Forms)
+
+
 # Purpose of this Page
 
 The [jq documentation](http://stedolan.github.io/jq/manual/) is written in a style that hides a lot of important detail because the hope is that the language feels intuitive.  Some users need documentation that includes such details -- this page is for them.
@@ -5,19 +18,6 @@ The [jq documentation](http://stedolan.github.io/jq/manual/) is written in a sty
 # Notation
 
 Besides making use of the jq language, whenever referring to functions, sometimes the number of argument thunks to that function will be denoted as `symbol/N`, so, `foo/0` (function named "foo" with no arguments), `bar/2` (function named "bar" with two arguments), and so on.
-
-# Purpose of this Page
-# Notation
-# The jq Language
-# Lexical Symbol Bindings: Function Definitions and Data Symbol Bindings
-# Data Flow
-# Generators and Backtracking
-# Reductions
-# Path Expressions
-# Assignments
-# Built-in Functions
-# Special Forms
-
 
 # The jq Language
 
