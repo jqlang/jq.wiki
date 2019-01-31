@@ -2,6 +2,10 @@
 
 The jq documentation is written in a style that hides a lot of important detail because the hope is that the language feels intuitive.  Some users need documentation that includes that detail.
 
+# Notation
+
+Besides making use of the jq language, whenever referring to functions, sometimes the number of argument thunks to that function will be denoted as `symbol/N`, so, `foo/0` (function named "foo" with no arguments), `bar/2` (function named "bar" with two arguments), and so on.
+
 # The jq Language
 
 jq is a functional programming language with second-class higher-order functions.  All values are immutable, but the language can make it seem as though they are mutable.
@@ -20,7 +24,7 @@ The only types available to jq programs are JSON types: scalars (`null`, boolean
 
 Expressions are _not_ a value type, even though expressions can be passed to functions -- a functions expression arguments are thunks which can only be applied by referring to their lexical names, but these can never be saved as values in arrays, or objects, or as scalars, and thus they cannot be output.  Thus in `def muladd(m; a): (. * m) + a;` the `m` and `a` symbols are as-if functions that are applied, so `muladd(5; 1)` does the obvious thing, but `muladd(.+1; ./2)` might be less obvious: it is akin to writing `(. * (. + 1)) + (./2)`.  This, plus jq's generator/backtracking semantics, and recursion jq's tail-call optimization, allows jq functions to implement powerful abstraction.
 
-# Lexical Symbol Bindings
+# Lexical Symbol Bindings: Function Definitions and Data Symbol Bindings
 
 In jq there are two types of symbols: function symbols, and value symbols.
 
@@ -30,9 +34,11 @@ Thus `$foo` is a symbol that evaluates to a value, while `foo` is a symbol that 
 
 A symbol (in any context other than where it gets defined) always effectively applies the function named.  `$foo` is a function that ignores its input and produces the value that `$foo` is bound to.  `foo` is some function that gets applied to its input.  `foo(expr)` is a function that gets applied to its input -- what it does with `expr` is up to it.
 
-Functions are defined with `def IDENT: BODY;` or `def IDENT(arg0; arg1; ..; argN): BODY;`.  Any reference to the function's name in the body is bound to the same, which then allows recursion.
+Functions are defined with `def IDENT: BODY;` or `def IDENT(arg0; arg1; ..; argN): BODY;`.  Any reference to the function's name in the body is bound to the same, which then allows recursion.  The arguments are themselves also functions bound to the expressions passed in at where the defined function is applied.
 
-Note that `foo`, `foo(expr)`, `foo(expr0; expr1)`, and so on, are all different functions.  The number of arguments passed determines which `foo` is applied.
+E.g., in the body of a function defined as `def cond(c; t; f): if c then t else f end;` the function symbols `c`, `t`, and `f`, are bound to the first, second, and third argument expressions, respectively, and the name of the function, `cond` with ariness 2, is made visible to all jq code that follows its definition.
+
+Note that `foo`, `foo(expr)`, `foo(expr0; expr1)`, and so on, are all different functions.  The number of arguments passed determines which `foo` is applied.  We can and do refer to the first as `foo/0`, the next as `foo/1`, and so on.
 
 Data symbol bindings are introduced with `expr as $NAME | ...`.  The `|` is required.  The binding is visible to all expressions to the right of the `|`.
 
@@ -41,9 +47,9 @@ Lexical bindings shadow earlier bindings of the same names.  For example:
 ```
 def foo:
   def foo:
-    def foo: .+1;
-    foo*3; # (.+1)*3
-  foo+5;   # ((.+1)*3)+5)
+    def foo: .+1; # Just     .+1
+    foo*3;        # Same as (.+1)*3
+  foo+5;          # Same as ((.+1)*3)+5)
 ```
 
 Function symbol bindings are introduced only by `def`s.  The names of the argument thunks are lexical bindings available to the body of the function -- and to the functions defined inside that function.
@@ -156,3 +162,32 @@ def _assign(paths; value):
 ```
 
 Note that `_assign()` applies `value` (the RHS) once to its input, and then sets all the `paths` to the output of the `value` expression.
+
+# Built-in Functions
+
+There are three types of built-in functions:
+
+ - jq-coded functions
+
+   These are functions defined in `src/builtin.jq`, and they are compiled as any user-defined functions.
+
+ - bytecoded functions
+
+   These are functions defined in `src/builtin.c`, and they consist of hand-crafted bytecode.
+
+   For example, the `empty` built-in function has a one-opcode body, and that opcode is `BACKTRACK`.
+
+   The full list of bytecoded built-in functions is, at this time:
+
+    - `empty/0`
+    - `not/0`
+    - `path/1`
+    - `range/1`
+
+   `range/2` and `range/3` are jq-coded, not bytecoded.
+
+ - C-coded jq functions
+
+   These functions are defined in `src/builtin.c`.  These functions do not actually accept thunks as arguments, only values, therefore the jq compiler wraps invocations of C-coded functions with a bytecoded wrapper that applies any argument thunks to `.`, roughly like so: `def _jq_call_c_coded_foo(a; b): a as $a | b as $b | _call_c_coded_foo($a; $b);`.
+
+   C-coded functions have C prototypes of this form `jv name(jv input)` for zero-expression-argument functions, `jv name(jv input, jv a)` for one-expression-argument functions, `jv name(jv input, jv a, jv b)` for two-expression-argument functions, and so on up to six arguments.  jq-coded functions have no such limit on the number of expression arguments they accept, but they are limited to however many arguments they can address given that compiler jq-coded function bodies are limited to 2^16 opcodes per function body.
