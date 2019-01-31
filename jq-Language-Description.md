@@ -182,11 +182,11 @@ There are three types of built-in functions:
 
  - jq-coded functions
 
-   These are functions defined in `src/builtin.jq`, and they are compiled as any user-defined functions.
+   These are functions defined in [`src/builtin.jq`](https://github.com/stedolan/jq/blob/master/src/builtin.jq), and they are compiled as any user-defined functions.
 
  - bytecoded functions
 
-   These are functions defined in `src/builtin.c`, and they consist of hand-crafted bytecode.
+   These are functions defined in [`src/builtin.c`](https://github.com/stedolan/jq/blob/master/src/builtin.c), and they consist of hand-crafted bytecode.
 
    For example, the `empty` built-in function has a one-opcode body, and that opcode is `BACKTRACK`.
 
@@ -201,7 +201,7 @@ There are three types of built-in functions:
 
  - C-coded jq functions
 
-   These functions are defined in `src/builtin.c`.  These functions do not actually accept thunks as arguments, only values, therefore the jq compiler wraps invocations of C-coded functions with a bytecoded wrapper that applies any argument thunks to `.`, roughly like so: `def _jq_call_c_coded_foo(a; b): a as $a | b as $b | _call_c_coded_foo($a; $b);`.
+   These functions are defined in [`src/builtin.c`](https://github.com/stedolan/jq/blob/master/src/builtin.c).  These functions do not actually accept thunks as arguments, only values, therefore the jq compiler wraps invocations of C-coded functions with a bytecoded wrapper that applies any argument thunks to `.`, roughly like so: `def _jq_call_c_coded_foo(a; b): a as $a | b as $b | _call_c_coded_foo($a; $b);`.
 
    C-coded functions have C prototypes of this form `jv name(jv input)` for zero-expression-argument functions, `jv name(jv input, jv a)` for one-expression-argument functions, `jv name(jv input, jv a, jv b)` for two-expression-argument functions, and so on up to six arguments.  jq-coded functions have no such limit on the number of expression arguments they accept, but they are limited to however many arguments they can address given that compiler jq-coded function bodies are limited to 2^16 opcodes per function body.
 
