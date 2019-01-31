@@ -6,6 +6,19 @@ The [jq documentation](http://stedolan.github.io/jq/manual/) is written in a sty
 
 Besides making use of the jq language, whenever referring to functions, sometimes the number of argument thunks to that function will be denoted as `symbol/N`, so, `foo/0` (function named "foo" with no arguments), `bar/2` (function named "bar" with two arguments), and so on.
 
+# Purpose of this Page
+# Notation
+# The jq Language
+# Lexical Symbol Bindings: Function Definitions and Data Symbol Bindings
+# Data Flow
+# Generators and Backtracking
+# Reductions
+# Path Expressions
+# Assignments
+# Built-in Functions
+# Special Forms
+
+
 # The jq Language
 
 jq is a functional programming language with second-class higher-order functions.  All values are immutable, but the language can make it seem as though they are mutable.
