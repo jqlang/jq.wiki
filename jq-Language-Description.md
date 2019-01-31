@@ -10,6 +10,8 @@
  - 10 [Built-in Functions](#Built-in-Functions)
  - 11 [Special Forms](#Special-Forms)
  - 12 [List of Built-in Functions](#List-of-Built-in-Functions)
+ - 13 [Side-Effects](#Side-Effects)
+ - 13.1 [Side-Effects Wish-list](#Side-Effects-Wish-list)
 
 # Purpose of this Page
 
@@ -474,3 +476,21 @@ At this time that list includes:
  - `y0/0`
  - `y1/0`
  - `yn/2`
+
+# Side-Effects
+
+Most jq built-in functions are pure, but over time we have added a few impure functions:
+
+ - `input` -- read one input from `stdin` (or whatever the jq command-line processor wants to read from)
+ - `inputs` -- read as many inputs from `stdin` as possible (or whatever the jq command-line processor wants to read from)
+ - `debug` -- output its input to stderr
+ - `halt/0`, `halt_error/0`, and `halt_error/1`
+ - `now` -- current time
+
+## Side-Effects Wish-list
+
+We'd like to add:
+
+ - random numbers
+ - file I/O
+ - external command I/O
