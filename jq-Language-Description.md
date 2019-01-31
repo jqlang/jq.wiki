@@ -146,6 +146,20 @@ and so on.
 
 The `path(path_expression)` builtin outputs arrays of strings and numbers representing the paths in the input value matched by the given `path_expression`.
 
+Examples:
+
+```
+$ printf '%s\n' '{"a":{"b":[{"c":0},{"d":1}]}}' | jq -c 'path(..)'
+[]
+["a"]
+["a","b"]
+["a","b",0]
+["a","b",0,"c"]
+["a","b",1]
+["a","b",1,"d"]
+$ 
+```
+
 # Assignments
 
 jq has assignments.  But jq values are immutable.  So how can this work?
