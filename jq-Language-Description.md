@@ -137,3 +137,14 @@ What does this do?  It:
 It's important to note that values are immutable, which means that all mutation operations return a new copy of their input modified according to the desired mutation.  Thus `setpath(...; ...)` doesn't modify its input, but it produces a new value as its output that is a copy of the input modified according to `setpath()`'s arguments.
 
 It's also important to note that when there is a single reference to a value, internally jq will in fact mutate it rather than copy it, and this is obviously correct and performant.
+
+All the assignment operators except `=` work this way.  Those that combine operators like `+`, `-`, and so on, with assignment, desugar into `_modify(lhs; . OPERATOR rhs)`, while `|=` desugars into `_modify(lhs; rhs)`.
+
+The `=` operator passes the same value as input to the RHS as the input to the lhs, and desugars into `_assign(paths; value)`.  Do not use RHS expressions in `=` assignments where that RHS produces multiple values.  `_assign()` is defined as:
+
+```
+def _assign(paths; value):
+    value as $v | reduce path(paths) as $p (.; setpath($p; $v));
+```
+
+Note that `_assign()` applies `value` (the RHS) once to its input, and then sets all the `paths` to the output of the `value` expression.
