@@ -243,4 +243,4 @@ A partial list of special forms follows:
  - `if cond_expr0 then true_expr0 elif cond_expr1 then true_expr1 ... else false_expr end`
  - `try expr catch handler_expr` -- invokes `handler_expr` on the error raised by `expr`, if any
  - reduction syntax (see above)
- - destructuring syntax (see manual)
+ - destructuring syntax (see [manual](http://stedolan.github.io/jq/manual/))
