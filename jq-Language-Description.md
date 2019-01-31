@@ -96,6 +96,8 @@ The `foreach` reduction operator can output intermediate state values, and will 
 
 Note that though a reduction like `reduce range(5) as $n (0; .+$n)` is equivalent to `0 + 0 | . + 1 | . + 2 | . + 3 | . + 4`, jq uses much less state to implement the reduction.
 
+Note that while the state update expression is running, jq does not retain any additional references to that expression's input value.  This means that from the second update forward, the reduction state value never has more than one reference.  This is critical because when values have just one reference, then "mutation" operations that normally copy-then-write, just mutate in-place.  See more about this below.
+
 ## Path Expressions
 
 A path expression is any expression composed of array/object traversal operators, namely, `.[]`, `.[key_expression]`, `.ident`, `."key"`.  The first two of these can match/traverse any number of paths, while the latter two can only match/traverse one path.  There is also the `..` and `..?` operators, which will traverse paths down recursively.
@@ -113,4 +115,25 @@ The `path(path_expression)` builtin outputs arrays of strings and numbers repres
 
 ## Assignments
 
-...
+jq has assignments.  But jq values are immutable.  So how can this work?
+
+Well, assignments in jq desugar into reductions over the path expressions on the left-hand side (LHS) modifying the values at those paths (in the input value) according to the right-hand side (RHS) expression.
+
+For example, the traditional `+=` assignment operator desugars to `lhs |= . + rhs`, and `|=` desugars into `_modify(lhs; rhs)`, and `_modify` is defined as (simplified):
+
+```
+def _modify(paths; update):
+    reduce path(paths) as $p (.; setpath($p; getpath($p) | update));
+```
+
+What does this do?  It:
+
+ - produces all the paths in the input value as arrays of path component numbers and/or strings (`path(paths)`)
+ - reduces these with the original input value as the initial reduction state
+ - for each path it gets the value in the input at that path (`getpath($p)`)
+ - evaluates `update` on that value (`getpath($p) | update`)
+ - and finally "mutates" the reduction state value (`.`) by setting the new value at the same path (`setpath($p; ...)`)
+
+It's important to note that values are immutable, which means that all mutation operations return a new copy of their input modified according to the desired mutation.  Thus `setpath(...; ...)` doesn't modify its input, but it produces a new value as its output that is a copy of the input modified according to `setpath()`'s arguments.
+
+It's also important to note that when there is a single reference to a value, internally jq will in fact mutate it rather than copy it, and this is obviously correct and performant.
