@@ -4,6 +4,7 @@
  - 4 [Lexical Symbol Bindings: Function Definitions and Data Symbol Bindings](#Lexical-Symbol-Bindings-Function-Definitions-and-Data-Symbol-Bindings)
  - 5 [Data Flow](#Data-Flow)
  - 6 [Generators and Backtracking](#Generators-and-Backtracking)
+ - 6.1 [Streaming vs Arrays](#Streaming-vs-Arrays)
  - 7 [Reductions](#Reductions)
  - 8 [Path Expressions](#Path-Expressions)
  - 9 [Assignments](#Assignments)
@@ -107,6 +108,25 @@ For example, `range(3;6) | (., . * 2)` outputs `3`, `6`, `4` , `8`, `5` ,`10`.
 The `inputs` builtin outputs all the inputs read from the jq command-line processor's `stdin`.
 
 The `range()` builtin outputs a sequence of numbers.  E.g., `range(5)` outputs the numbers 0 through 4, inclusive.
+
+## Streaming vs Arrays
+
+Arrays are not lazy in jq, therefore they always have a definite size, and they take up O(N) space.
+
+jq expressions and functions can output zero, one, or more values.  A jq expression that outputs one billion values takes up O(1) memory, not O(N).  Therefore "streaming", i.e., generating many values, is cheaper than collecting those values into an array.
+
+Consider these two builtin functions:
+
+```
+def map(f): [.[] | f];
+def map_values(f): .[] |= f;
+```
+
+The first, `map/1`, is the standard "map" function one finds in most functional programming languages.
+
+The second, `map_values/1` is a streaming version of `map/1`.
+
+Whenever possible, jq programmers should prefer to stream values.
 
 # Reductions
 
@@ -513,6 +533,8 @@ We'd like to add:
  - random numbers
  - file I/O
  - external command I/O
+ - SQLite3 access
+ - ...
 
 # Keywords
 
