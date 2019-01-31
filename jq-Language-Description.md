@@ -540,6 +540,8 @@ We'd like to add:
 
 The jq language has relatively few keywords.  These cannot be used for function or data symbols (NOTE: we could allow keywords in data symbols, but not in function symbols), but they can be used in object construction syntax as keys.
 
+If we update jq to allow keywords as data symbols, we will also allow keywords in destructuring syntax.
+
 Keywords:
 
  - `__loc__`
