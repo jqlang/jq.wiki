@@ -98,7 +98,18 @@ Note that though a reduction like `reduce range(5) as $n (0; .+$n)` is equivalen
 
 ## Path Expressions
 
-...
+A path expression is any expression composed of array/object traversal operators, namely, `.[]`, `.[key_expression]`, `.ident`, `."key"`.  The first two of these can match/traverse any number of paths, while the latter two can only match/traverse one path.  There is also the `..` and `..?` operators, which will traverse paths down recursively.
+
+For example, given `{"a":{"b":[{"c":0},{"d":1}]}}` we can have path expressions like:
+
+ - `..` -> matches all paths in the input
+ - `.a.b[0].c` -> matches the path to the value `0`
+ - `.a.b[1].d` -> matches the path to the value `1`
+ - `.a[]b[][]` -> matches all the paths in this input
+
+and so on.
+
+The `path(path_expression)` builtin outputs arrays of strings and numbers representing the paths in the input value matched by the given `path_expression`.
 
 ## Assignments
 
