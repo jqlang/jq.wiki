@@ -1,6 +1,6 @@
 # Purpose of this Page
 
-The jq documentation is written in a style that hides a lot of important detail because the hope is that the language feels intuitive.  Some users need documentation that includes such details -- this page is for them.
+The [jq documentation](http://stedolan.github.io/jq/manual/) is written in a style that hides a lot of important detail because the hope is that the language feels intuitive.  Some users need documentation that includes such details -- this page is for them.
 
 # Notation
 
@@ -88,7 +88,7 @@ The `inputs` builtin outputs all the inputs read from the jq command-line proces
 
 The `range()` builtin outputs a sequence of numbers.  E.g., `range(5)` outputs the numbers 0 through 4, inclusive.
 
-## Reductions
+# Reductions
 
 jq has a couple of reduction primitives:
 
@@ -191,3 +191,13 @@ There are three types of built-in functions:
    These functions are defined in `src/builtin.c`.  These functions do not actually accept thunks as arguments, only values, therefore the jq compiler wraps invocations of C-coded functions with a bytecoded wrapper that applies any argument thunks to `.`, roughly like so: `def _jq_call_c_coded_foo(a; b): a as $a | b as $b | _call_c_coded_foo($a; $b);`.
 
    C-coded functions have C prototypes of this form `jv name(jv input)` for zero-expression-argument functions, `jv name(jv input, jv a)` for one-expression-argument functions, `jv name(jv input, jv a, jv b)` for two-expression-argument functions, and so on up to six arguments.  jq-coded functions have no such limit on the number of expression arguments they accept, but they are limited to however many arguments they can address given that compiler jq-coded function bodies are limited to 2^16 opcodes per function body.
+
+With the exception of if-then-else constructs, `.[]`, and a few other such constructs, everything in jq involves applying functions.
+
+# Special Forms
+
+`[ expr ]` is a special form that collects the outputs of `expr` into an array.  It desugars into something like `reduce expr as $value ([]; setpath(length + 1; $value)`.  The object constructor, `{ ... }` is similar.
+
+If-then-else constructs are a special form.
+
+There are a number of others, and these are all defined in `src/parser.y`, and are described in the [manual](http://stedolan.github.io/jq/manual/).
