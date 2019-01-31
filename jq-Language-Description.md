@@ -118,14 +118,14 @@ reduce stream_expression as $name (initial_value; update_expression)
 and
 
 ```
-foreach stream_expression as $name (initial_value; update_expression; extract_conditional_expression)
+foreach stream_expression as $name (initial_value; update_expression; extract_expression)
 ```
 
 These allow the programmer to apply an update expression successively to its own outputs, but with a lexical binding for each of the `stream_expression`'s outputs.
 
 E.g., `reduce range(5) as $n (0; .+$n)` adds the numbers from 0 to four, inclusive.  In this example `$n` in the update expression is bound to each successive input from the stream expression (which here is `range(5)`), and the expression `.+$n` is applied to the reduction's state value, and the output of `.+$n` becomes the next reduction state value.  When the stream expression runs out of inputs, the final reduction state value is output.
 
-The `foreach` reduction operator can output intermediate state values, and will do so whenever the third expression, the conditional, outputs `true` as applied to the current reduction state value.
+The `foreach` reduction operator can output intermediate state values, and will do so whenever the third expression, the extraction expression, outputs a value (if it outputs no values, then `foreach` will update the reduction state with the next input).  (Note: it probably would have been best to not introduce a new syntactic construct for this, just add an expression to the existing `reduce` construct.)
 
 Note that though a reduction like `reduce range(5) as $n (0; .+$n)` is equivalent to `0 + 0 | . + 1 | . + 2 | . + 3 | . + 4`, jq uses much less state to implement the reduction.
 
