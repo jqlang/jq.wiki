@@ -1,10 +1,8 @@
-# WARNING: THIS IS A DRAFT
-
-## Purpose of this Page
+# Purpose of this Page
 
 The jq documentation is written in a style that hides a lot of important detail because the hope is that the language feels intuitive.  Some users need documentation that includes that detail.
 
-## The jq Language
+# The jq Language
 
 jq is a functional programming language with second-class higher-order functions.  All values are immutable, but the language can make it seem as though they are mutable.
 
@@ -22,7 +20,7 @@ The only types available to jq programs are JSON types: scalars (`null`, boolean
 
 Expressions are _not_ a value type, even though expressions can be passed to functions -- a functions expression arguments are thunks which can only be applied by referring to their lexical names, but these can never be saved as values in arrays, or objects, or as scalars, and thus they cannot be output.  Thus in `def muladd(m; a): (. * m) + a;` the `m` and `a` symbols are as-if functions that are applied, so `muladd(5; 1)` does the obvious thing, but `muladd(.+1; ./2)` might be less obvious: it is akin to writing `(. * (. + 1)) + (./2)`.  This, plus jq's generator/backtracking semantics, and recursion jq's tail-call optimization, allows jq functions to implement powerful abstraction.
 
-## Lexical Symbol Bindings
+# Lexical Symbol Bindings
 
 In jq there are two types of symbols: function symbols, and value symbols.
 
@@ -50,19 +48,29 @@ def foo:
 
 Function symbol bindings are introduced only by `def`s.  The names of the argument thunks are lexical bindings available to the body of the function -- and to the functions defined inside that function.
 
-## Data Flow
+Note the two kinds of scopes:
 
-Recall that every expression gets a singular input value, and that expressions can be chained with `|`.
+ - function scopes are introduced by `def`, and function symbols are visible (assuming no shadowing) to all expressions in the `def`s that introduce them
+   - function symbols are also visible to all subsequent `def`s at the same level
+ - value scopes are introduced by `... as $name |` and are visible (assuming no shadowing) to all expressions to the right of the `|`
 
-This means that values flow from left to right.  Each expression can transform/replace a value with zero, one, or more values, or backtrack, and so on.
+# Data Flow
 
-## Generators and Backtracking
+Recall that every expression gets a singular input value, and that expressions can be chained with `|`.  The outputs of each expression are then passed as input to the expression to the right (if any).  The jq command-line processor prints the outputs of the right-most expression.
+
+This means that values flow from left to right.  Each expression in a pipeline can "transform"/replace its input value with zero, one, or more values.  When an expression produces no more values (possibly none at all), the expression on the left is resumed to see if it can produce another value, in which case the expression on the right is applied de novo to the new value.
+
+# Generators and Backtracking
 
 Every expression can output zero, one, or more values.
 
 The primitive expression that outputs zero is `empty`.
 
-Note that when an expression in a pipeline produces no further values, then control returns to the expression to the left of it in the pipeline.  E.g., in `range(5) | if .%2==1 then ., .*2 else empty end`, the conditional expression is applied to each output of `range(5)`, but for some such values (even numbers) it will output `empty`, which is to say, nothing, and it backtracks, while for other input values (odd numbers) it will output two numbers then backtrack.  Each time the if statement in that example backtracks, the `range(5)` to its left will resume and output the next value, until it runs out, in which case it will backtack, and being the first expression in the jq program, its backtracking will cause the program to terminate.  Note that if this program is invoked via the jq command-line processor (as opposed to the C API for invoking jq programs), then the command-line processor may read another value from `stdin` and apply the jq program to it all over again.
+When an expression produces a value, the evaluation state of that expression is "suspended" while the output is processed by applying the expression to the right to that value.
+
+When an expression in a pipeline produces no further values, then control returns to the expression to the left of it in the pipeline.
+
+E.g., in `range(5) | if .%2==1 then ., .*2 else empty end`, the conditional expression is applied to each output of `range(5)`, but for some such values (even numbers) it will output `empty`, which is to say, nothing, and it backtracks, while for other input values (odd numbers) it will output two numbers then backtrack.  Each time the if statement in that example backtracks, the `range(5)` to its left will resume and output the next value, until it runs out, in which case it will backtack, and being the first expression in the jq program, its backtracking will cause the program to terminate.  Note that if this program is invoked via the jq command-line processor (as opposed to the C API for invoking jq programs), then the command-line processor may read another value from `stdin` and apply the jq program to it all over again.
 
 The array/object value iterator expression, `.[]`, outputs all the values in the array/object.
 
@@ -98,7 +106,7 @@ Note that though a reduction like `reduce range(5) as $n (0; .+$n)` is equivalen
 
 Note that while the state update expression is running, jq does not retain any additional references to that expression's input value.  This means that from the second update forward, the reduction state value never has more than one reference.  This is critical because when values have just one reference, then "mutation" operations that normally copy-then-write, just mutate in-place.  See more about this below.
 
-## Path Expressions
+# Path Expressions
 
 A path expression is any expression composed of array/object traversal operators, namely, `.[]`, `.[key_expression]`, `.ident`, `."key"`.  The first two of these can match/traverse any number of paths, while the latter two can only match/traverse one path.  There is also the `..` and `..?` operators, which will traverse paths down recursively.
 
@@ -113,7 +121,7 @@ and so on.
 
 The `path(path_expression)` builtin outputs arrays of strings and numbers representing the paths in the input value matched by the given `path_expression`.
 
-## Assignments
+# Assignments
 
 jq has assignments.  But jq values are immutable.  So how can this work?
 
