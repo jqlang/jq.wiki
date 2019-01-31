@@ -201,3 +201,33 @@ With the exception of if-then-else constructs, `.[]`, and a few other such const
 If-then-else constructs are a special form.
 
 There are a number of others, and these are all defined in `src/parser.y`, and are described in the [manual](http://stedolan.github.io/jq/manual/).
+
+A partial list of special forms follows:
+
+ - literal values
+ - binary infix operators
+   - comparison operators: `==`, `!=`, `<`, `>`, `<=`, `>=`
+   - arithmetic operators: `+`, `-`, `*`, `/`, `%`
+ - unary prefix negation operator `-`
+ - `[ expr ]` -- collect `expr`'s outputs into an array
+ - object construction syntax (see [manual](http://stedolan.github.io/jq/manual/))
+ - `term[index_expr]` -- output the value at `index_expr` in `expr`
+ - `term . ident` -- same as `term["ident"]`
+ - `term . "name"` -- same as `term["name"]`
+ - `..` -- produce all the values in `.` in pre-order order recursively
+ - `term[start_expr : end_expr]` -- array slice operator
+ - `expr ?` -- suppress errors from `expr`
+ - `label $name | ... | break $name` -- fancy `empty` that unwinds all of `...`
+ - assignment operator `=`
+ - modify-assignment operators: `|=`, `+=`, `-=`, `*=`, `/=`, `%=`
+ - logical operators: `not`, `and`, `or`
+ - `__loc__` -- evaluates to the `{file: FILENAME, line: LINENO}` where `__loc__` occurs
+ - `$ident` -- value binding's value
+ - `ident` -- applies function `ident` to `.`
+ - `ident(expr)` -- applies `ident` called with `expr` to `.`
+ - `ident(expr0; expr1)` -- applies ...
+ - comma operator `,` -- outputs the values of the expression to the left, then those of the expression to the right, both expressions applied to the same input value
+ - `if cond_expr0 then true_expr0 elif cond_expr1 then true_expr1 ... else false_expr end`
+ - `try expr catch handler_expr` -- invokes `handler_expr` on the error raised by `expr`, if any
+ - reduction syntax (see above)
+ - destructuring syntax (see manual)
