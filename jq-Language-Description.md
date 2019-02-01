@@ -158,7 +158,24 @@ Note that while the state update expression is running, jq does not retain any a
 
 # Path Expressions
 
-A path expression is any expression composed of array/object traversal operators, namely, `.[]`, `.[key_expression]`, `.ident`, `."key"`.  The first two of these can match/traverse any number of paths, while the latter two can only match/traverse one path.  There is also the `..` and `..?` operators, which will traverse paths down recursively.
+A path expression is any expression which when given to `path(EXPR)`, does not yield an error.  This is a terrible description.  Let us try again.
+
+A path expression is any expression composed of array/object traversal operators, namely, `.[]`, `.[key_expression]`, `.ident`, `."key"`, or function calls, or if/then/elif/else/end expressions where their bodies (but not conditional expressions) all consist of path expressions.
+
+Not every expression is a path expression, however. For example, `.a.b` is a path expression, but `.a + .b` is not!  `foo` is a path expression if the function `foo`'s body is a path expression.
+
+Path expressions, then include:
+
+ - `.[KEY_EXPR]` in all its variants, but note that `KEY_EXPR` need not itself be a path expression:
+   - `.ident`
+   - `."string key"`
+   - `.["string key"]`
+   - `.[INTEGER]`
+ - the iterator `.[]`
+ - `select(CONDITIONAL)` is a path expression regardless of whether `CONDITIONAL` is
+ - `if ... then ... elif ... then ... else ... end` is a path expression if all the branches are path expressions, regardless of whether the conditional expressions are path expressions.  Since `select(COND)` is `def select(cond): if cond then . else empty end;`, it follows that...
+ - `empty` is a path expression!
+ - `..` desugars into `recurse`, which is `def recurse(f): def r: ., (f | r); r; def recurse: recurse(.[]?);`, which are path expressions, so `..` is a path expression
 
 For example, given `{"a":{"b":[{"c":0},{"d":1}]}}` we can have path expressions like:
 
