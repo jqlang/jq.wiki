@@ -17,7 +17,7 @@
 
 # Purpose of this Page
 
-The [jq documentation](http://stedolan.github.io/jq/manual/) is written in a style that hides a lot of important detail because the hope is that the language feels intuitive.  Some users need documentation that includes such details and more -- this page is for them.  Such users should also read the jq [Advanced Topics](https://github.com/stedolan/jq/wiki/Advanced-Topics) wiki page.
+The [jq documentation](http://stedolan.github.io/jq/manual/) is written in a style that hides a lot of important detail because the hope is that the language feels intuitive.  Some users need documentation that includes such details and more &mdash; this page is for them.  Such users should also read the jq [Advanced Topics](https://github.com/stedolan/jq/wiki/Advanced-Topics) wiki page.
 
 # Notation
 
