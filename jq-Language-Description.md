@@ -1,6 +1,7 @@
 1. [Purpose of this Page](#Purpose-of-this-Page)
 2. [Notation](#Notation)
 3. [The jq Language](#The-jq-Language)
+4. [jq Program Structure and Basic Syntax](#jq-Program-Structure-and-Basic-Syntax)
 4. [Lexical Symbol Bindings: Function Definitions and Data Symbol Bindings](#Lexical-Symbol-Bindings-Function-Definitions-and-Data-Symbol-Bindings)
 5. [Data Flow](#Data-Flow)
 6. [Generators and Backtracking](#Generators-and-Backtracking)
