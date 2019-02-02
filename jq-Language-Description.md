@@ -160,18 +160,22 @@ Note that while the state update expression is running, jq does not retain any a
 
 A path expression is any expression which when given to `path(EXPR)`, does not yield an error.  This is a terrible description.  Let us try again.
 
-A path expression is any expression composed of array/object traversal operators, namely, `.[]`, `.[key_expression]`, `.ident`, `."key"`, or function calls, or if/then/elif/else/end expressions where their bodies (but not conditional expressions) all consist of path expressions.
+A path expression is any expression composed of array/object traversal operators, or function calls, or conditional expressions where their bodies (but not conditional expressions) all consist of path expressions.
 
-Not every expression is a path expression, however. For example, `.a.b` is a path expression, but `.a + .b` is not!  `foo` is a path expression if the function `foo`'s body is a path expression.
+The purpose of path expressions is to enable the magical-seeming `path/1` built-in, and assignment forms (which are built on `path/1`).
+
+The `path(path_expression)` builtin outputs arrays of strings and numbers representing the paths in the input value matched by the given `path_expression`.  As you'll see in [Assignments](#Assignments), the `path/1` built-in is essential to the construction of assignment operators.
+
+Not every expression is a path expression. For example, `.a.b` is a path expression, but `.a + .b` is not!  `foo` is a path expression if and only if the function `foo`'s body is a path expression, and this fact enables magical-seeming assignment operators resembling Lisp generalized variables.
 
 Path expressions, then include:
 
- - `.[KEY_EXPR]` in all its variants, but note that `KEY_EXPR` need not itself be a path expression:
+ - `.[KEY_EXPR]` in all its variants, but note that `KEY_EXPR` itself need not be a path expression:
    - `.ident`
    - `."string key"`
    - `.["string key"]`
    - `.[INTEGER]`
- - the iterator `.[]`
+ - the object/array iterator `.[]`
  - `select(CONDITIONAL)` is a path expression regardless of whether `CONDITIONAL` is
  - `if ... then ... elif ... then ... else ... end` is a path expression if all the branches are path expressions, regardless of whether the conditional expressions are path expressions.  Since `select(COND)` is `def select(cond): if cond then . else empty end;`, it follows that...
  - `empty` is a path expression!
@@ -183,10 +187,9 @@ For example, given `{"a":{"b":[{"c":0},{"d":1}]}}` we can have path expressions 
  - `.a.b[0].c` -> matches the path to the value `0`
  - `.a.b[1].d` -> matches the path to the value `1`
  - `.a[]b[][]` -> matches all the paths in this input
+ - `.a.b|..`   -> matches all paths below `.a.b`
 
 and so on.
-
-The `path(path_expression)` builtin outputs arrays of strings and numbers representing the paths in the input value matched by the given `path_expression`.
 
 Examples:
 
@@ -204,11 +207,19 @@ $
 
 # Assignments
 
-jq has assignments.  But jq values are immutable.  So how can this work?
+jq has assignment operators.  But jq values are immutable.  So how can this work?
 
 Well, assignments in jq desugar into reductions over the path expressions on the left-hand side (LHS) modifying the values at those paths (in the input value) according to the right-hand side (RHS) expression.
 
-For example, the traditional `+=` assignment operator desugars to `lhs |= . + rhs`, and `|=` desugars into `_modify(lhs; rhs)`, and `_modify` is defined as (simplified):
+The use of path expressions can make jq assignments resemble Lisp generalized variables (`setf` macros), or Icon place references.  For example, here we see a function `foo` functioning a lot like a Lisp generalized variable:
+
+```
+$ jq -cn 'def foo: .a.b; {a:{b:{c:0}}}|(foo.c += 1)'
+{"a":{"b":{"c":1}}}
+$ 
+```
+
+The `+=` assignment operator desugars to `lhs |= . + rhs`, and `|=` desugars into `_modify(lhs; rhs)`, and `_modify` is defined as (simplified):
 
 ```
 def _modify(paths; update):
@@ -229,14 +240,14 @@ It’s also important to note that when there is a single reference to a value, 
 
 All the assignment operators except `=` work this way.  Those that combine operators like `+`, `-`, and so on, with assignment, desugar into `_modify(lhs; . OPERATOR rhs)`, while `|=` desugars into `_modify(lhs; rhs)`.
 
-The `=` operator passes the same value as input to the RHS as the input to the lhs, and desugars into `_assign(paths; value)`.  Do not use RHS expressions in `=` assignments where that RHS produces multiple values.  `_assign()` is defined as:
+The `=` operator passes the same value as input to the RHS as the input to the lhs, and desugars into `_assign(paths; value)`.  (NOTE: Do not use RHS expressions in `=` assignments where that RHS produces multiple values.)  `_assign()` is defined as:
 
 ```
 def _assign(paths; value):
     value as $v | reduce path(paths) as $p (.; setpath($p; $v));
 ```
 
-Note that `_assign()` applies `value` (the RHS) once to its input, and then sets all the `paths` to the output of the `value` expression.
+Note that `_assign()` applies `value` (the RHS) to its input _once_ at the beginning, creates a lexical binding for that value (`$v`), and then sets all the `paths` to that value `$v`.
 
 # Built-in Functions
 
