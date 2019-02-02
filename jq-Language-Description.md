@@ -36,7 +36,7 @@ jq is a functional programming language with second-class higher-order functions
 
 Every expression is a closure, or “thunk”, if you wish, that gets applied to a singular input value.
 
-Functions can be defined, and they too also get applied to a singular input value, but they may also get additional argument expressions (closures, thunks).  Functions, incidentally, are all closures in jq, as they close over their lexically-visible environments.
+Functions can be defined, and they too also get applied to a singular input value, but they may also get additional argument expressions (closures — or thunks if you wish).  Functions, incidentally, like expressions, are all closures in jq, as they close over their lexically-visible environments.
 
 The output(s) of an expression can be passed to another using the `|` operator.  `expressionA | expressionB` applies `expressionA` to some input, then `expressionB` to all the outputs of `expressionA`.
 
