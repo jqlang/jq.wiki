@@ -10,6 +10,7 @@ As a rule, the documentation here follows the convention that:
 The supplementary documentation on this wiki is currently structured as follows:
 
 * [FAQ](FAQ)
+* [jq Language Description](jq-Language-Description)
 * [jq Cookbook](Cookbook)
 * [Advanced Topics](Advanced-Topics)
 * [jq Internals](./Internals:-introduction)
