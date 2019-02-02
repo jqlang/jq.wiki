@@ -2,6 +2,7 @@
 1. [Notation](#Notation)
 1. [The jq Language](#The-jq-Language)
 1. [jq Program Structure and Basic Syntax](#jq-Program-Structure-and-Basic-Syntax)
+1. [Data Types](#Data-Types)
 1. [Lexical Symbol Bindings: Function Definitions and Data Symbol Bindings](#Lexical-Symbol-Bindings-Function-Definitions-and-Data-Symbol-Bindings)
 1. [Data Flow](#Data-Flow)
 1. [Generators and Backtracking](#Generators-and-Backtracking)
@@ -33,7 +34,7 @@ When we refer to the `jq(1)` command-line executable, we refer to it as the “j
 
 # The jq Language
 
-jq is a functional programming language with second-class higher-order functions.  All values are immutable, but the language can make it seem as though they are mutable.
+jq is a dynamically-typed functional programming language with second-class higher-order functions.  All values are immutable, but the language can make it seem as though they are mutable.
 
 Every expression is a closure, or “thunk”, if you wish, that gets applied to a singular input value.
 
@@ -88,11 +89,23 @@ Functions can have arguments.  These are not value arguments but thunk arguments
 
 Semi-colons are required for ending `import`, `include`, and function bodies, as well as for separating expression arguments to functions of more than one expression argument.
 
+Whitespace is not significant.
+
+# Data Types
+
+jq supports only JSON's data types: `null`, boolean (`true` and `false`), strings, numbers, arrays, and objects.
+
+There is no way to declare any new data types, but objects and arrays can be used to represent complex data types.
+
+jq is a dynamically-typed language.
+
 # Lexical Symbol Bindings: Function Definitions and Data Symbol Bindings
 
 In jq there are two types of symbols: function symbols, and value symbols.
 
 Function symbols are any ident-like symbols, while value symbols are any ident-like symbols prefixed with a `$`.
+
+Ident-like means: starts with a letter or underscore and consists only of letters, digits, and underscores.  `foo+1` parses as `foo` `+` `1`.
 
 Thus `$foo` is a symbol that evaluates to a value, while `foo` is a symbol that evaluates to a function (or closure/thunk).  Though even a data symbol is an expression, and thus a thunk — one that ignores its input and always outputs the value bound to that data symbol.  There is no relation between data and function symbols of the same name.
 
