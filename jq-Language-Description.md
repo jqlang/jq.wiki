@@ -98,6 +98,30 @@ def fact:
     end;
 ```
 
+A tail-recursive version of `fact`:
+
+```
+def fact:
+  # Helper that keeps state as an array of [$n, $result]:
+  def fact:
+    if .[0] == 0 then .
+    else .[0] as $n |
+         (.[1] *= $n) |
+         (.[0] -= 1) | fact
+    end;
+  select(. >= 0) | [., 1] | fact | .[1];
+```
+
+or
+
+```
+def fact:
+  if . == 0 then 1
+  elif . < 0 then empty
+  else reduce (range(.) + 1) as $n (1; . * $n)
+  end;
+```
+
 Note the two kinds of scopes:
 
  - function scopes are introduced by `def`, and function symbols are visible (assuming no shadowing) to all expressions in the `def`s that introduce them
