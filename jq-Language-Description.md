@@ -56,6 +56,37 @@ Another reason that jq cannot have first-class function values is that jq deals 
 
 Still, because jq allows local functions in most expressions, and because of its lexical scoping rules, the fact that its functions are not first-class values of first-class types is not so restrictive.
 
+# jq Program Structure and Basic Syntax
+
+Every jq program consists of exactly one expression.  This expression can include any number of module imports/includes and function definitions.  Comments are introduced by a `#` character and run through the end of the line.
+
+```
+# Module imports, includes, and function definitions:
+import "a" as foo;
+include "b";
+def some_function: body_here;
+# ...
+#
+# Finally, the main program, really, a singular expression:
+some_expression | some_other_expression # and so on
+```
+
+Expressions can be pipelined, where the output(s) of each pipeline stage are the inputs to the next:
+
+```
+some_expression | some_other_expression
+```
+
+There are a number of [special forms](#Special-Forms), such as constant literals, array/object accessors and iterators, "variable" bindings and destructuring, conditionals, and so on.
+
+Every expression has a singular input value and zero, one, or more output values.
+
+A function `foo` is called by just writing its name: `now | foo` applies `foo` to the result of `now` (which is a function that returns the current time).
+
+Functions can have arguments.  These are not value arguments but thunk arguments.  Calling such a function looks like this: ```bar(some_expression; another_expression)```.  Pay close attention to the use of `;` for separating argument expressions, and do not confuse it with `,` — `,` is an operator that joins the outputs of the expressions on its left and right, while `;` is only a syntactic separator.
+
+Semi-colons are required for ending `import`, `include`, and function bodies, as well as for separating expression arguments to functions of more than one expression argument.
+
 # Lexical Symbol Bindings: Function Definitions and Data Symbol Bindings
 
 In jq there are two types of symbols: function symbols, and value symbols.
