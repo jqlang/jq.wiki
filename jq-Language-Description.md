@@ -3,6 +3,7 @@
 1. [The jq Language](#The-jq-Language)
 1. [jq Program Structure and Basic Syntax](#jq-Program-Structure-and-Basic-Syntax)
 1. [Data Types](#Data-Types)
+1. [Array and Object Accessors and Iterators](#Array-and-Object-Accessors-and-Iterators)
 1. [Lexical Symbol Bindings: Function Definitions and Data Symbol Bindings](#Lexical-Symbol-Bindings-Function-Definitions-and-Data-Symbol-Bindings)
 1. [Data Flow](#Data-Flow)
 1. [Generators and Backtracking](#Generators-and-Backtracking)
@@ -98,6 +99,20 @@ jq supports only JSON's data types: `null`, boolean (`true` and `false`), string
 There is no way to declare any new data types, but objects and arrays can be used to represent complex data types.
 
 jq is a dynamically-typed language.
+
+# Array and Object Accessors and Iterators
+
+The expression `expr[]` outputs all the values in the array or object output by `expr`.  E.g., `[0, 3][]` outputs `0`, then `3`.  `.[]` outputs the values in `.`, so `[range(3)] | .[]` outputs `0`, `1`, and `2`.
+
+The expression `expr[N]` outputs the Nth element of the array output by `expr`.  Thus `[range(10)][2]` outputs `2`, and `[range(10)][-1] outputs `9`.  Arrays are zero based, with negative indices referring to values from the right end.
+
+The expression `expr.ident` outputs the value of the key named `"ident"` in the object output by `expr`.  So `{a:0}.a` outputs `0`.
+
+The expression `expr["some key string"]` outputs the value of the key named "some key string" in the object output by `expr`.
+
+The expression `expr."some key string"` outputs the value of the key named "some key string" in the object output by `expr`.
+
+These things can chain.  Thus `.a["b b"].c[].d` outputs all of the values of the key named "d" in the objects output by `.a.b.c[]`, and so on.
 
 # Lexical Symbol Bindings: Function Definitions and Data Symbol Bindings
 
