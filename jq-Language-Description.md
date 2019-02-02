@@ -84,13 +84,27 @@ def foo:
   foo+5;          # Same as ((.+1)*3)+5)
 ```
 
-Function symbol bindings are introduced only by `def`s.  The names of the argument thunks are lexical bindings available to the body of the function — and to the functions defined inside that function.
+In this example, the `foo` in the outermost function body normally would have been bound to the function itself (being named `foo`), thus causing infinite recursion in this case, but because `foo` is immediately shadowed by a local function `foo`, the `foo` in the body is bound to that local function.
+
+Function symbol bindings are introduced only by `def`s, `def`s in modules `import`ed or `include`d, or by jq itself in the case of built-in function symbols.  The names of the argument thunks are lexical bindings available to the body of the function — and to the functions defined inside that function.
+
+Recursion is possible because a function's name is visible to its body:
+
+```
+def fact:
+    if . == 0 then 1
+    elif . > 0 then .*(.-1|fact)
+    else "fact not defined for negative numbers"|error
+    end;
+```
 
 Note the two kinds of scopes:
 
  - function scopes are introduced by `def`, and function symbols are visible (assuming no shadowing) to all expressions in the `def`s that introduce them
    - function symbols are also visible to all subsequent `def`s at the same level
- - value scopes are introduced by `... as $name |` and are visible (assuming no shadowing) to all expressions to the right of the `|`
+ - value scopes are introduced by `... as $name | ...` and are visible (assuming no shadowing) to all expressions to the right of the `|`
+
+Value scopes are also introduced by destructuring forms, which are a generalization of `... as $name | ...`.
 
 # Data Flow
 
