@@ -4,7 +4,7 @@
 4. [Lexical Symbol Bindings: Function Definitions and Data Symbol Bindings](#Lexical-Symbol-Bindings-Function-Definitions-and-Data-Symbol-Bindings)
 5. [Data Flow](#Data-Flow)
 6. [Generators and Backtracking](#Generators-and-Backtracking)
-    a. [Streaming vs Arrays](#Streaming-vs-Arrays)
+6.1. [Streaming vs Arrays](#Streaming-vs-Arrays)
 7. [Reductions](#Reductions)
 8. [Path Expressions](#Path-Expressions)
    1. [Sub-expressions that are not Path Expressions](#Sub-expressions-that-are-not-Path-Expressions)
