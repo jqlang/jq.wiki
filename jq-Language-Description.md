@@ -7,7 +7,7 @@
     1. [Streaming vs Arrays](#Streaming-vs-Arrays)
 7. [Reductions](#Reductions)
 8. [Path Expressions](#Path-Expressions)
-   1. [Path Expression Details from Code Inspection](#Path-Expression-Details-from-Code-Inspection)
+   1. [Sub-expressions that are not Path Expressions](#Sub-expressions-that-are-not-Path-Expressions)
 9. [Assignments](#Assignments)
 10. [Built-in Functions](#Built-in-Functions)
 11. [Special Forms](#Special-Forms)
@@ -230,7 +230,9 @@ $ printf '%s\n' '{"a":{"b":[{"c":0},{"d":1}]}}' | jq -c 'path(..)'
 $ 
 ```
 
-## Path Expression Details from Code Inspection
+## Sub-expressions that are not Path Expressions
+
+Here we'll expose some of jq's internals for the purpose of listing all of the sorts of sub-expressions of path expressions that are exempted from having to contribute to path-building.  The reader can gloss over the internals details if they wish and focus only on the list of exemptions below.  (XXX Perhaps we should remove all internals details?)
 
 The jq [VM interpreter](https://github.com/stedolan/jq/blob/master/src/execute.c) has four special opcodes for dealing with path expressions:
 
