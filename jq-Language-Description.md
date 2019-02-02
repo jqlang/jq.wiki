@@ -164,16 +164,16 @@ Arrays are not lazy in jq, therefore they always have a definite size, and they 
 
 jq expressions and functions can output zero, one, or more values.  A jq expression that outputs one billion values takes up O(1) memory, not O(N).  Therefore “streaming”, i.e., generating many values, is cheaper than collecting those values into an array.
 
-Consider these two builtin functions:
+Consider the `map` function, and a variant that streams:
 
 ```
 def map(f): [.[] | f];
-def map_values(f): .[] |= f;
+def map_stream(f): .[] |= f;
 ```
 
 The first, `map/1`, is the standard “map” function one finds in most functional programming languages.
 
-The second, `map_values/1` is a streaming version of `map/1`.
+The second, `map_stream/1` is a streaming version of `map/1`.
 
 Whenever possible, jq programmers should prefer to stream values.
 
