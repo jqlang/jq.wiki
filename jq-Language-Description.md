@@ -7,6 +7,7 @@
     1. [Streaming vs Arrays](#Streaming-vs-Arrays)
 7. [Reductions](#Reductions)
 8. [Path Expressions](#Path-Expressions)
+   1. [Path Expression Details from Code Inspection](#Path-Expression-Details-from-Code-Inspection)
 9. [Assignments](#Assignments)
 10. [Built-in Functions](#Built-in-Functions)
 11. [Special Forms](#Special-Forms)
@@ -23,11 +24,11 @@ This page, too, can hopefully form the basis for a formal specification of the j
 
 # Notation
 
-Besides making use of the jq language, whenever referring to functions, sometimes the number of argument thunks to that function will be denoted as `symbol/N`, so, `foo/0` (function named “foo” with no arguments), `bar/2` (function named “bar” with two arguments), and so on.
+Besides making use of the jq language, whenever referring to functions, sometimes the number of argument thunks to that function will be denoted as `symbol/N`, so, `foo/0` (function named “foo” with no arguments), `bar/2` (function named “bar” with two arguments), and so on.  `foo(a; b)` is equivalent to `foo/2`, but only the former is syntactically a jq expression, while the latter is used only in documentation.
 
 When we refer to “jq programs” we mean, programs written in the jq language.
 
-When we refer to the `jq(1)` command-line executable, we refer to it as the “jq command-line processor”.  The jq command-line processor compiles and executes jq programs, but the way the jq command-line processor and the jq program interact with the world depends on what command-line options are used — those are NOT covered here.  See the [jq documentation](http://stedolan.github.io/jq/manual/) for details.
+When we refer to the `jq(1)` command-line executable, we refer to it as the “jq command-line processor” or “jq(1)” — the “(1)” in “jq(1)” refers to the operating system manual section for commands.  The jq command-line processor compiles and executes jq programs, but the way the jq command-line processor and the jq program interact with the world depends on what command-line options are used — those are NOT covered here.  See the [jq documentation](http://stedolan.github.io/jq/manual/) for details.
 
 # The jq Language
 
@@ -47,7 +48,11 @@ The only types available to jq programs are JSON types: scalars (`null`, boolean
 
 Expressions are _not_ a value type, even though expressions can be passed to functions — a function's expression arguments are thunks which can only be applied by referring to their lexical names, but these can never be saved as values in arrays, or objects, or as scalars, and thus they cannot be output.  Thus in `def muladd(m; a): (. * m) + a;` the `m` and `a` symbols are as-if functions that are applied, so `muladd(5; 1)` does the obvious thing, but `muladd(.+1; ./2)` might be less obvious: it is akin to writing `(. * (. + 1)) + (./2)`.  This, plus jq’s generator/backtracking semantics, recursion, tail-call optimization, path expressions, and reduction operators, allows jq functions to implement powerful abstractions and control structures almost as if jq functions were macros.
 
-The jq language is a “lisp-2”, in that it has separate symbol namespaces for function and data.  Its closures/thunks are of dynamic extent, thus allocated on a stack and deallocated automatically when their scopes are exited — this is why jq cannot have closure/thunk/function _values_, as it would then be difficult or impossible to prevent their use after being deallocated.  Another reason that jq cannot have first-class function values is that jq deals in JSON texts as inputs and outputs, or else raw text, and there is no JSON representation of jq functions, and there really is no standard for representing code in raw text.  One can imagine a variant of jq that has first-class function values, and a first-class function _type_ or types, with closures having indefinite extent, but still, something would have to be done about output.
+The jq language is a “lisp-2”, in that it has separate symbol namespaces for function and data.  Its closures/thunks are of dynamic extent, thus allocated on a _stack_ and deallocated _automatically_ when their scopes are exited — this is why jq cannot have closure/thunk/function _values_, as it would then be difficult or impossible to prevent their use after being deallocated.
+
+(Icon, for example, also has second-class closures of dynamic extent only, at least as far as the old compiled-to-C implementation of Icon.  Dynamic-extent closures are sufficient for implementing depth-first backtracking, at the cost of needing co-routines for breadth-first searches.  jq does not yet have co-routines, unlike Icon, which has had them for decades.)
+
+Another reason that jq cannot have first-class function values is that jq deals in JSON texts as inputs and outputs, or else raw text, and there is no JSON representation of jq functions, and there really is no standard for representing code in raw text.  One can imagine a variant of jq that has first-class function values, and a first-class function _type_ or types, with closures having indefinite extent, but still, something would have to be done about output.
 
 Still, because jq allows local functions in most expressions, and because of its lexical scoping rules, the fact that its functions are not first-class values of first-class types is not so restrictive.
 
@@ -162,13 +167,15 @@ Note that while the state update expression is running, jq does not retain any a
 
 A path expression is any expression which when given to `path(EXPR)`, does not yield an error.  This is a terrible description.  Let us try again.
 
-A path expression is any expression composed of array/object traversal operators, or function calls, or conditional expressions where their bodies (but not conditional expressions) all consist of path expressions.
+A path expression is any expression that is _ultimately_ passed to `path/1` and which is composed of array/object traversal operators, or function calls, or conditional expressions where their bodies (but not conditional expressions) all consist of path expressions.
 
 The purpose of path expressions is to enable the magical-seeming `path/1` built-in, and assignment forms (which are built on `path/1`).
 
-The `path(path_expression)` builtin outputs arrays of strings and numbers representing the paths in the input value matched by the given `path_expression`.  As you'll see in [Assignments](#Assignments), the `path/1` built-in is essential to the construction of assignment operators.
+The `path(path_expression)` builtin outputs arrays of strings and numbers representing the paths in the input value matched by the given `path_expression`.  As we'll see in [Assignments](#Assignments), the `path/1` built-in is essential to the construction of assignment operators.
 
-Not every expression is a path expression. For example, `.a.b` is a path expression, but `.a + .b` is not!  `foo` is a path expression if and only if the function `foo`'s body is a path expression, and this fact enables magical-seeming assignment operators resembling Lisp generalized variables.
+Not every expression is a path expression.  For example, `.a.b` is a path expression, but `.a + .b` is not!  `foo` is a path expression if and only if the function `foo`'s body is a path expression, and this fact enables magical-seeming assignment operators resembling Lisp generalized variables.
+
+Because in jq arguments to functions are thunks, it is not possible from local syntactic analysis to tell whether an expression must be a path expression — a function's body might or might not pass a thunk to `path/1`.  One must either inspect the function's body, or its documentation.  Passing a non-path expression to `path/1` will yield a run-time error, so it is important to know which expressions must be path expressions.  As we'll see in [Assignments](#Assignments), the left-hand side expressions of assignment forms **must** be path expressions.
 
 Path expressions, then include:
 
@@ -182,6 +189,8 @@ Path expressions, then include:
  - `if ... then ... elif ... then ... else ... end` is a path expression if all the branches are path expressions, regardless of whether the conditional expressions are path expressions.  Since `select(COND)` is `def select(cond): if cond then . else empty end;`, it follows that...
  - `empty` is a path expression!
  - `..` desugars into `recurse`, which is `def recurse(f): def r: ., (f | r); r; def recurse: recurse(.[]?);`, which are path expressions, so `..` is a path expression
+
+Constant literals, for example, are _not_ path expressions.  Some sub-expressions in path expressions are exempted from having to themselves be path expressions.  For example, conditionals are exempted, and so are value expressions in data symbol binding forms (including destructuring forms).  The next section lists these exemptions.
 
 For example, given `{"a":{"b":[{"c":0},{"d":1}]}}` we can have path expressions like:
 
@@ -207,6 +216,31 @@ $ printf '%s\n' '{"a":{"b":[{"c":0},{"d":1}]}}' | jq -c 'path(..)'
 $ 
 ```
 
+## Path Expression Details from Code Inspection
+
+The jq [VM interpreter](https://github.com/stedolan/jq/blob/master/src/execute.c) has four special opcodes for dealing with path expressions:
+
+ - `PATH_BEGIN` and `PATH_END`, which bracket calls to the path expression argument to `path/1`, and
+ - `SUBEXP_BEGIN` and `SUBEXP_END`, which bracket calls to sub-expressions which are not intended to contribute to path building.
+
+For example, conditional expressions in `if` forms are bracketed with `SUBEXP_BEGIN` and `SUBEXP_END` opcodes.
+
+Thus we can look at all the forms where bytecode is generated via `gen_subexp()` to see what sorts of expressions are exempted from having to contribute to path-building:
+
+ - evaluation of index expressions (see `gen_index()`)
+ - evaluation of array slice start/end expressions (see `gen_slice_index()`)
+ - evaluation of object construction forms (see `'{' MkDict '}'` case of `Term` in [`src/parser.y`](https://github.com/stedolan/jq/blob/master/src/parser.y))
+ - evaluation of conditional expressions (see `gen_cond()`)
+ - evaluation of object key and value expressions in object construction syntax (see `gen_dictpair()`)
+ - evaluation of value expressions in data symbol binding forms (see `gen_var_binding()`)
+   (i.e., in `path(5 as $five | ...)`, the `5` does not contribute to path building, whereas `path(5 | ...)` would yield a run-time error)
+ - evaluation of path expressions in destructuring, which is a generalized form of data symbol binding (see `gen_array_matcher()` and `gen_object_matcher()`)
+ - evaluation of argument expressions in calls to C-coded built-in jq functions (see `expand_call_arglist()`)
+
+We have had bugs in the past relating to incorrect or missing uses of `gen_subexp()`, and bugs related to insufficient or excessive run-time sanity checking of path-building.  See `path_intact()` and `path_append()` in [`src/execute.c`](https://github.com/stedolan/jq/blob/master/src/execute.c).
+
+Note too that path-building context can nest.  That is, one can have path expressions with path expressions inside them.  This is done by making path building context part of expression evaluation stack frames (jq has a stack, naturally).
+
 # Assignments
 
 jq has assignment operators.  But jq values are immutable.  So how can this work?
@@ -228,7 +262,9 @@ def _modify(paths; update):
     reduce path(paths) as $p (.; setpath($p; getpath($p) | update));
 ```
 
-What does this do?  It:
+Note that the `lhs` in assignments ultimately gets passed to `path/1`, thus making the LHS of assignments... path expressions!
+
+What does `_modify/2` do?  It:
 
  - produces all the paths in the input value as arrays of path component numbers and/or strings (`path(paths)`)
  - reduces these with the original input value as the initial reduction state
@@ -249,7 +285,34 @@ def _assign(paths; value):
     value as $v | reduce path(paths) as $p (.; setpath($p; $v));
 ```
 
-Note that `_assign()` applies `value` (the RHS) to its input _once_ at the beginning, creates a lexical binding for that value (`$v`), and then sets all the `paths` to that value `$v`.
+Note that `_assign()` applies `value` (the RHS) to its input _once_ at the beginning, creates a lexical binding for that value (`$v`), and then sets all the `paths` to that value `$v`.  Thus `.[] = range(5)` will produce five outputs, each with all the value slots in the `.` array or object set to `0`, then all set to `1`, and so on.  This can be surprising.
+
+In modify-assignments (`|=`, `+=`, etc.), it makes no sense to have more than one output in the value update expression.  The actual `_modify` looks like this:
+
+```
+def _modify(paths; update):
+    reduce path(paths) as $p (
+        .;
+        label $out | (setpath($p; getpath($p) | update) | ., break $out),
+                      delpaths([$p]));
+```
+
+which means that when the value update expression outputs more than one value, only the first is used, and when it outputs no values, then the path is deleted.  I.e., `.a |= select(.%2 == 1) + 1` deletes `.a` from `.` if the value at `.a` is an even number, else it adds one to it:
+
+```
+$ jq -cn '{a:0,b:true}|.a |= select(.%2==1) + 1'
+{"b":true}
+$ jq -cn '{a:1,b:true}|.a |= select(.%2==1) + 1'
+{"a":2,"b":true}
+```
+
+while `.a |= range(5)` sets `.a` to `0`:
+
+```
+$ jq -cn '{a:1,b:true}|.a |= range(5)'
+{"a":0,"b":true}
+$ 
+```
 
 # Built-in Functions
 
@@ -320,8 +383,15 @@ A partial list of special forms follows:
  - `if cond_expr0 then true_expr0 elif cond_expr1 then true_expr1 ... else false_expr end`
  - `try expr catch handler_expr` – invokes `handler_expr` on the error raised by `expr`, if any
  - reduction syntax (see above)
- - destructuring syntax (see [manual](http://stedolan.github.io/jq/manual/))
+ - function definition (see elsewhere here)
+ - data symbol binding (`expr as $name | ...`) and destructuring syntax (see [manual](http://stedolan.github.io/jq/manual/))
+   - `expr as $name | ...`
+   - `expr as [$name, $other_name] | ...`
+   - `expr as {$name, $other_name} | ...`
+   - `expr as {$name:[$thing1, $thing2], $other_name} | ...`
  - `@sh`, `@json`, `@csv`, `@tsv`, `@html`, `@uri`, `@base64`, `@base64d` – format / escape string forms
+
+Note that `path(expr)`, though very special, is not a special form.  `path(expr)` is a bytecoded-function whose body invokes its argument expression thunk bracketed with opcodes that cause the paths in `.` traversed by that expression to be recorded and output one by one.
 
 # List of Built-in Functions
 
