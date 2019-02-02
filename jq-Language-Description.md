@@ -19,6 +19,8 @@
 
 The [jq documentation](http://stedolan.github.io/jq/manual/) is written in a style that hides a lot of important detail because the hope is that the language feels intuitive.  Some users need documentation that includes such details and more — this page is for them.  Such users should also read the jq [Advanced Topics](https://github.com/stedolan/jq/wiki/Advanced-Topics) wiki page.
 
+This page, too, can hopefully form the basis for a formal specification of the jq language.
+
 # Notation
 
 Besides making use of the jq language, whenever referring to functions, sometimes the number of argument thunks to that function will be denoted as `symbol/N`, so, `foo/0` (function named “foo” with no arguments), `bar/2` (function named “bar” with two arguments), and so on.
@@ -33,7 +35,7 @@ jq is a functional programming language with second-class higher-order functions
 
 Every expression is a closure, or “thunk”, if you wish, that gets applied to a singular input value.
 
-Functions can be defined, and they too also get applied to a singular input value, but they may also get additional argument expressions (closures, thunks).
+Functions can be defined, and they too also get applied to a singular input value, but they may also get additional argument expressions (closures, thunks).  Functions, incidentally, are all closures in jq, as they close over their lexically-visible environments.
 
 The output(s) of an expression can be passed to another using the `|` operator.  `expressionA | expressionB` applies `expressionA` to some input, then `expressionB` to all the outputs of `expressionA`.
 
@@ -43,9 +45,9 @@ The input to an expression can be referred to explicitly as `.`.  This is useful
 
 The only types available to jq programs are JSON types: scalars (`null`, boolean `true` and `false`, numbers, and strings) and non-scalars (objects and arrays).
 
-Expressions are _not_ a value type, even though expressions can be passed to functions — a function's expression arguments are thunks which can only be applied by referring to their lexical names, but these can never be saved as values in arrays, or objects, or as scalars, and thus they cannot be output.  Thus in `def muladd(m; a): (. * m) + a;` the `m` and `a` symbols are as-if functions that are applied, so `muladd(5; 1)` does the obvious thing, but `muladd(.+1; ./2)` might be less obvious: it is akin to writing `(. * (. + 1)) + (./2)`.  This, plus jq’s generator/backtracking semantics, and recursion jq’s tail-call optimization, allows jq functions to implement powerful abstraction.
+Expressions are _not_ a value type, even though expressions can be passed to functions — a function's expression arguments are thunks which can only be applied by referring to their lexical names, but these can never be saved as values in arrays, or objects, or as scalars, and thus they cannot be output.  Thus in `def muladd(m; a): (. * m) + a;` the `m` and `a` symbols are as-if functions that are applied, so `muladd(5; 1)` does the obvious thing, but `muladd(.+1; ./2)` might be less obvious: it is akin to writing `(. * (. + 1)) + (./2)`.  This, plus jq’s generator/backtracking semantics, recursion, tail-call optimization, path expressions, and reduction operators, allows jq functions to implement powerful abstractions and control structures almost as if jq functions were macros.
 
-The jq language is a “lisp-2”, in that it has separate symbol namespaces for function and data.  Its closures/thunks are of dynamic extent, thus allocated on a stack and deallocated automatically when their scopes are exited — this is why jq cannot have closure/thunk/function _values_, as it would then be difficult or impossible to prevent their use after being deallocated.  Another reason that jq cannot have first-class function values is that jq deals in JSON texts as inputs and outputs, or else raw text, and there is no JSON representation of jq functions, much less closures, and there really is no standard for representing code in raw text.  One can imagine a variant of jq that has first-class function values, and a first-class function _type_ or types, with closures having indefinite extent, but still, something would have to be done about output.
+The jq language is a “lisp-2”, in that it has separate symbol namespaces for function and data.  Its closures/thunks are of dynamic extent, thus allocated on a stack and deallocated automatically when their scopes are exited — this is why jq cannot have closure/thunk/function _values_, as it would then be difficult or impossible to prevent their use after being deallocated.  Another reason that jq cannot have first-class function values is that jq deals in JSON texts as inputs and outputs, or else raw text, and there is no JSON representation of jq functions, and there really is no standard for representing code in raw text.  One can imagine a variant of jq that has first-class function values, and a first-class function _type_ or types, with closures having indefinite extent, but still, something would have to be done about output.
 
 Still, because jq allows local functions in most expressions, and because of its lexical scoping rules, the fact that its functions are not first-class values of first-class types is not so restrictive.
 
@@ -55,15 +57,15 @@ In jq there are two types of symbols: function symbols, and value symbols.
 
 Function symbols are any ident-like symbols, while value symbols are any ident-like symbols prefixed with a `$`.
 
-Thus `$foo` is a symbol that evaluates to a value, while `foo` is a symbol that evaluates to a function (or closure/thunk).  Though even a data symbol is an expression, and thus a function, one that ignores its input and always outputs the value bound to that data symbol.
+Thus `$foo` is a symbol that evaluates to a value, while `foo` is a symbol that evaluates to a function (or closure/thunk).  Though even a data symbol is an expression, and thus a thunk — one that ignores its input and always outputs the value bound to that data symbol.  There is no relation between data and function symbols of the same name.
 
-A symbol (in any context other than where it gets defined) always effectively applies the function named.  `$foo` is a function that ignores its input and produces the value that `$foo` is bound to.  `foo` is some function that gets applied to its input.  `foo(expr)` is a function that gets applied to its input — what it does with `expr` is up to it.
+A symbol (in any context other than where it gets defined) always effectively applies the function named.  `$foo` is a function that ignores its input and produces the value that `$foo` is bound to.  `foo` is some function that gets applied to its input.  `foo(expr)` is a function that gets applied to its input — what it does with `expr` is up to the `foo/1` function's body.
 
-Functions are defined with `def IDENT: BODY;` or `def IDENT(arg0; arg1; ..; argN): BODY;`.  Any reference to the function’s name in the body is bound to the same, which then allows recursion.  The arguments are themselves also functions bound to the expressions passed in at where the defined function is applied.
+Functions are defined with `def IDENT: BODY;` or `def IDENT(arg0; arg1; ..; argN): BODY;`.  Any reference to the function’s name in the body is bound to the same, which then allows recursion.  The arguments are themselves also functions bound to the expressions passed in at where the defined function is applied.  Function definitions can be included just about everywhere (e.g., `... | def foo: ...; ...`).
 
 E.g., in the body of a function defined as `def cond(c; t; f): if c then t else f end;` the function symbols `c`, `t`, and `f`, are bound to the first, second, and third argument expressions, respectively, and the name of the function, `cond` with ariness 2, is made visible to all jq code that follows its definition.
 
-Note that `foo`, `foo(expr)`, `foo(expr0; expr1)`, and so on, are all different functions.  The number of arguments passed determines which `foo` is applied.  We can and do refer to the first as `foo/0`, the next as `foo/1`, and so on.
+Note well that `foo`, `foo(expr)`, `foo(expr0; expr1)`, and so on, are all different functions.  The number of arguments passed determines which `foo` is applied.  We can and do refer to the first as `foo/0`, the next as `foo/1`, and so on.
 
 Data symbol bindings are introduced with `expr as $NAME | ...`.  The `|` is required.  The binding is visible to all expressions to the right of the `|`.
 
