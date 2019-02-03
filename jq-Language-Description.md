@@ -49,7 +49,7 @@ The input to an expression can be referred to explicitly as `.`.  This is useful
 
 The only types available to jq programs are JSON types: scalars (`null`, boolean `true` and `false`, numbers, and strings) and non-scalars (objects and arrays).
 
-Expressions are _not_ a value type, even though expressions can be passed to functions — a function's expression arguments are thunks which can only be applied by referring to their lexical names, but these can never be saved as values in arrays, or objects, or as scalars, and thus they cannot be output.  Thus in `def muladd(m; a): (. * m) + a;` the `m` and `a` symbols are as-if functions that are applied, so `muladd(5; 1)` does the obvious thing, but `muladd(.+1; ./2)` might be less obvious: it is akin to writing `(. * (. + 1)) + (./2)`.  This, plus jq’s generator/backtracking semantics, recursion, tail-call optimization, path expressions, and reduction operators, allows jq functions to implement powerful abstractions and control structures almost as if jq functions were macros.
+Expressions are _not_ a value type, even though expressions can be passed to functions — a function’s expression arguments are thunks which can only be applied by referring to their lexical names, but these can never be saved as values in arrays, or objects, or as scalars, and thus they cannot be output.  Thus in `def muladd(m; a): (. * m) + a;` the `m` and `a` symbols are as-if functions that are applied, so `muladd(5; 1)` does the obvious thing, but `muladd(.+1; ./2)` might be less obvious: it is akin to writing `(. * (. + 1)) + (./2)`.  This, plus jq’s generator/backtracking semantics, recursion, tail-call optimization, path expressions, and reduction operators, allows jq functions to implement powerful abstractions and control structures almost as if jq functions were macros.
 
 The jq language is a “lisp-2”, in that it has separate symbol namespaces for function and data.  Its closures/thunks are of dynamic extent, thus allocated on a _stack_ and deallocated _automatically_ when their scopes are exited — this is why jq cannot have closure/thunk/function _values_, as it would then be difficult or impossible to prevent their use after being deallocated.
 
@@ -80,7 +80,7 @@ Expressions can be pipelined, where the output(s) of each pipeline stage are the
 some_expression | some_other_expression
 ```
 
-There are a number of [special forms](#Special-Forms), such as constant literals, array/object accessors and iterators, "variable" bindings and destructuring, conditionals, and so on.
+There are a number of [special forms](#Special-Forms), such as constant literals, array/object accessors and iterators, “variable” bindings and destructuring, conditionals, and so on.
 
 Every expression has a singular input value and zero, one, or more output values.
 
@@ -94,7 +94,7 @@ Whitespace is not significant.
 
 # Data Types
 
-jq supports only JSON's data types: `null`, boolean (`true` and `false`), strings, numbers, arrays, and objects.
+jq supports only JSON’s data types: `null`, boolean (`true` and `false`), strings, numbers, arrays, and objects.
 
 There is no way to declare any new data types, but objects and arrays can be used to represent complex data types.
 
@@ -108,11 +108,11 @@ The expression `expr[N]` outputs the Nth element of the array output by `expr`. 
 
 The expression `expr.ident` outputs the value of the key named `"ident"` in the object output by `expr`.  So `{a:0}.a` outputs `0`.
 
-The expression `expr["some key string"]` outputs the value of the key named "some key string" in the object output by `expr`.
+The expression `expr["some key string"]` outputs the value of the key named `"some key string"` in the object output by `expr`.
 
-The expression `expr."some key string"` outputs the value of the key named "some key string" in the object output by `expr`.
+The expression `expr."some key string"` outputs the value of the key named `"some key string"` in the object output by `expr`.
 
-These things can chain.  Thus `.a["b b"].c[].d` outputs all of the values of the key named "d" in the objects output by `.a.b.c[]`, and so on.
+These things can chain.  Thus `.a["b b"].c[].d` outputs all of the values of the key named `"d"` in the objects output by `.a.b.c[]`, and so on.
 
 # Lexical Symbol Bindings: Function Definitions and Data Symbol Bindings
 
@@ -124,7 +124,7 @@ Ident-like means: starts with a letter or underscore and consists only of letter
 
 Thus `$foo` is a symbol that evaluates to a value, while `foo` is a symbol that evaluates to a function (or closure/thunk).  Though even a data symbol is an expression, and thus a thunk — one that ignores its input and always outputs the value bound to that data symbol.  There is no relation between data and function symbols of the same name.
 
-A symbol (in any context other than where it gets defined) always effectively applies the function named.  `$foo` is a function that ignores its input and produces the value that `$foo` is bound to.  `foo` is some function that gets applied to its input.  `foo(expr)` is a function that gets applied to its input — what it does with `expr` is up to the `foo/1` function's body.
+A symbol (in any context other than where it gets defined) always effectively applies the function named.  `$foo` is a function that ignores its input and produces the value that `$foo` is bound to.  `foo` is some function that gets applied to its input.  `foo(expr)` is a function that gets applied to its input — what it does with `expr` is up to the `foo/1` function’s body.
 
 Functions are defined with `def IDENT: BODY;` or `def IDENT(arg0; arg1; ..; argN): BODY;`.  Any reference to the function’s name in the body is bound to the same, which then allows recursion.  The arguments are themselves also functions bound to the expressions passed in at where the defined function is applied.  Function definitions can be included just about everywhere (e.g., `... | def foo: ...; ...`).
 
@@ -148,7 +148,7 @@ In this example, the `foo` in the outermost function body normally would have be
 
 Function symbol bindings are introduced only by `def`s, `def`s in modules `import`ed or `include`d, or by jq itself in the case of built-in function symbols.  The names of the argument thunks are lexical bindings available to the body of the function — and to the functions defined inside that function.
 
-Recursion is possible because a function's name is visible to its body:
+Recursion is possible because a function’s name is visible to its body:
 
 ```
 def fact:
@@ -269,11 +269,11 @@ A path expression is any expression that is _ultimately_ passed to `path/1` and 
 
 The purpose of path expressions is to enable the magical-seeming `path/1` built-in, and assignment forms (which are built on `path/1`).
 
-The `path(path_expression)` builtin outputs arrays of strings and numbers representing the paths in the input value matched by the given `path_expression`.  As we'll see in [Assignments](#Assignments), the `path/1` built-in is essential to the construction of assignment operators.
+The `path(path_expression)` builtin outputs arrays of strings and numbers representing the paths in the input value matched by the given `path_expression`.  As we’ll see in [Assignments](#Assignments), the `path/1` built-in is essential to the construction of assignment operators.
 
-Not every expression is a path expression.  For example, `.a.b` is a path expression, but `.a + .b` is not!  `foo` is a path expression if and only if the function `foo`'s body is a path expression, and this fact enables magical-seeming assignment operators resembling Lisp generalized variables.
+Not every expression is a path expression.  For example, `.a.b` is a path expression, but `.a + .b` is not!  `foo` is a path expression if and only if the function `foo`’s body is a path expression, and this fact enables magical-seeming assignment operators resembling Lisp generalized variables.
 
-Because in jq arguments to functions are thunks, it is not possible from local syntactic analysis to tell whether an expression must be a path expression — a function's body might or might not pass a thunk to `path/1`.  One must either inspect the function's body, or its documentation.  Passing a non-path expression to `path/1` will yield a run-time error, so it is important to know which expressions must be path expressions.  As we'll see in [Assignments](#Assignments), the left-hand side expressions of assignment forms **must** be path expressions.
+Because in jq arguments to functions are thunks, it is not possible from local syntactic analysis to tell whether an expression must be a path expression — a function’s body might or might not pass a thunk to `path/1`.  One must either inspect the function’s body, or its documentation.  Passing a non-path expression to `path/1` will yield a run-time error, so it is important to know which expressions must be path expressions.  As we’ll see in [Assignments](#Assignments), the left-hand side expressions of assignment forms **must** be path expressions.
 
 Path expressions, then include:
 
@@ -292,11 +292,11 @@ Constant literals, for example, are _not_ path expressions.  Some sub-expression
 
 For example, given `{"a":{"b":[{"c":0},{"d":1}]}}` we can have path expressions like:
 
- - `..` -> matches all paths in the input
- - `.a.b[0].c` -> matches the path to the value `0`
- - `.a.b[1].d` -> matches the path to the value `1`
- - `.a[]b[][]` -> matches all the paths in this input
- - `.a.b|..`   -> matches all paths below `.a.b`
+ - `..` => matches all paths in the input
+ - `.a.b[0].c` => matches the path to the value `0`
+ - `.a.b[1].d` => matches the path to the value `1`
+ - `.a[]b[][]` => matches all the paths in this input
+ - `.a.b|..`   => matches all paths below `.a.b`
 
 and so on.
 
@@ -316,7 +316,7 @@ $
 
 ## Sub-expressions that are not Path Expressions
 
-Here we'll expose some of jq's internals for the purpose of listing all of the sorts of sub-expressions of path expressions that are exempted from having to contribute to path-building.  The reader can gloss over the internals details if they wish and focus only on the list of exemptions below.  (XXX Perhaps we should remove all internals details?)
+Here we’ll expose some of jq’s internals for the purpose of listing all of the sorts of sub-expressions of path expressions that are exempted from having to contribute to path-building.  The reader can gloss over the internals details if they wish and focus only on the list of exemptions below.  (XXX Perhaps we should remove all internals details?)
 
 The jq [VM interpreter](https://github.com/stedolan/jq/blob/master/src/execute.c) has four special opcodes for dealing with path expressions:
 
