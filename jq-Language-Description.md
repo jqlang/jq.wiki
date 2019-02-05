@@ -27,11 +27,11 @@ This page, too, can hopefully form the basis for a formal specification of the j
 
 # Notation
 
-Besides making use of the jq language, whenever referring to functions, sometimes the number of argument thunks to that function will be denoted as `symbol/N`, so, `foo/0` (function named “foo” with no arguments), `bar/2` (function named “bar” with two arguments), and so on.  `foo(a; b)` is equivalent to `foo/2`, but only the former is syntactically a jq expression, while the latter is used only in documentation.
+Besides making use of the jq language, whenever referring to functions, sometimes the number of arguments to that function will be denoted as `symbol/N`, so, `foo/0` (function named “foo” with no arguments), `bar/2` (function named “bar” with two arguments), and so on.  E.g., `foo(a; b)` is equivalent to `foo/2`, but only the former is syntactically a jq expression, while the latter is used only in documentation.
 
 When we refer to “jq programs” we mean, programs written in the jq language.
 
-When we refer to the `jq(1)` command-line executable, we refer to it as the “jq command-line processor” or “jq(1)” — the “(1)” in “jq(1)” refers to the operating system manual section for commands.  The jq command-line processor compiles and executes jq programs, but the way the jq command-line processor and the jq program interact with the world depends on what command-line options are used — those are NOT covered here.  See the [jq documentation](http://stedolan.github.io/jq/manual/) for details.
+When we refer to the `jq(1)` command-line executable, we refer to it as the “jq command-line processor” or “jq(1)” — the “(1)” in “jq(1)” refers to the operating system manual section for commands.  The jq command-line processor compiles and executes jq programs, but the way the jq command-line processor and the jq program interact with the world depends on what command-line options are used — those are **not** covered here.  See the [jq documentation](http://stedolan.github.io/jq/manual/) for details.
 
 # The jq Language
 
@@ -51,7 +51,7 @@ The only types available to jq programs are JSON types: scalars (`null`, boolean
 
 Expressions are _not_ a value type, even though expressions can be passed to functions — a function’s expression arguments are thunks which can only be applied by referring to their lexical names, but these can never be saved as values in arrays, or objects, or as scalars, and thus they cannot be output.  Thus in `def muladd(m; a): (. * m) + a;` the `m` and `a` symbols are as-if functions that are applied, so `muladd(5; 1)` does the obvious thing, but `muladd(.+1; ./2)` might be less obvious: it is akin to writing `(. * (. + 1)) + (./2)`.  This, plus jq’s generator/backtracking semantics, recursion, tail-call optimization, path expressions, and reduction operators, allows jq functions to implement powerful abstractions and control structures almost as if jq functions were macros.
 
-The jq language is a “lisp-2”, in that it has separate symbol namespaces for function and data.  Its closures/thunks are of dynamic extent, thus allocated on a _stack_ and deallocated _automatically_ when their scopes are exited — this is why jq cannot have closure/thunk/function _values_, as it would then be difficult or impossible to prevent their use after being deallocated.
+The jq language is a “Lisp-2”, in that it has separate symbol namespaces for function and data.  Its closures/thunks are of dynamic extent, thus allocated on a _stack_ and deallocated _automatically_ when their scopes are exited — this is why jq cannot have closure/thunk/function _values_, as it would then be difficult or impossible to prevent their use after being deallocated.
 
 (Icon, for example, also has second-class closures of dynamic extent only, at least as far as the old compiled-to-C implementation of Icon.  Dynamic-extent closures are sufficient for implementing depth-first backtracking, at the cost of needing co-routines for breadth-first searches.  jq does not yet have co-routines, unlike Icon, which has had them for decades.)
 
@@ -104,7 +104,7 @@ jq is a dynamically-typed language.
 
 The expression `expr[]` outputs all the values in the array or object output by `expr`.  E.g., `[0, 3][]` outputs `0`, then `3`.  `.[]` outputs the values in `.`, so `[range(3)] | .[]` outputs `0`, `1`, and `2`.
 
-The expression `expr[N]` outputs the Nth element of the array output by `expr`.  Thus `[range(10)][2]` outputs `2`, and `[range(10)][-1] outputs `9`.  Arrays are zero based, with negative indices referring to values from the right end.
+The expression `expr[N]` outputs the Nth element of the array output by `expr`.  Thus `[range(10)][2]` outputs `2`, and `[range(10)][-1]` outputs `9`.  Arrays are zero based, with negative indices referring to values from the right end.
 
 The expression `expr.ident` outputs the value of the key named `"ident"` in the object output by `expr`.  So `{a:0}.a` outputs `0`.
 
@@ -206,13 +206,11 @@ When an expression produces a value, the evaluation state of that expression is 
 
 When an expression in a pipeline produces no further values, then control returns to the expression to the left of it in the pipeline.
 
-E.g., in `range(5) | if .%2==1 then ., .*2 else empty end`, the conditional expression is applied to each output of `range(5)`, but for some such values (even numbers) it will output `empty`, which is to say, nothing, and it backtracks, while for other input values (odd numbers) it will output two numbers then backtrack.  Each time the if statement in that example backtracks, the `range(5)` to its left will resume and output the next value, until it runs out, in which case it will backtack, and being the first expression in the jq program, its backtracking will cause the program to terminate.  Note that if this program is invoked via the jq command-line processor (as opposed to the C API for invoking jq programs), then the command-line processor may read another value from `stdin` and apply the jq program to it all over again.
+E.g., in `range(5) | if .%2==1 then ., .*2 else empty end`, the conditional expression is applied to each output of `range(5)`, but for some such values (even numbers) it will “output” `empty`, which is to say, nothing, and it backtracks, while for other input values (odd numbers) it will output two numbers then backtrack.  Each time the if statement in that example backtracks, the `range(5)` to its left will resume and output the next value, until it runs out, in which case it will backtack, and being the first expression in the jq program, its backtracking will cause the program to terminate.  Note that if this program is invoked via the jq command-line processor (as opposed to the C API for invoking jq programs), then the command-line processor may read another value from `stdin` and apply the jq program to it all over again.
 
 The array/object value iterator expression, `.[]`, outputs all the values in the array/object.
 
-The comma operator, `,` outputs the value(s) of the expression on the left, then the values of the expression on the right, but both expressions will be applied to the same input.
-
-For example, `range(3;6) | (., . * 2)` outputs `3`, `6`, `4` , `8`, `5` ,`10`.
+The comma operator, `,` outputs the value(s) of the expression on the left, then the values of the expression on the right, but both expressions will be applied to the same input.  For example, `range(3;6) | (., . * 2)` outputs `3`, `6`, `4` , `8`, `5` ,`10`.
 
 The `inputs` builtin outputs all the inputs read from the jq command-line processor’s `stdin`.
 
@@ -228,12 +226,10 @@ Consider the `map` function, and a variant that streams:
 
 ```
 def map(f): [.[] | f];
-def map_stream(f): .[] |= f;
+def map_values(f): .[] |= f;
 ```
 
-The first, `map/1`, is the standard “map” function one finds in most functional programming languages.
-
-The second, `map_stream/1` is a streaming version of `map/1`.
+The first, `map/1`, is the standard “map” function one finds in most functional programming languages.  The second, `map_values/1` is a streaming version of `map/1`.
 
 Whenever possible, jq programmers should prefer to stream values.
 
@@ -255,7 +251,7 @@ These allow the programmer to apply an update expression successively to its own
 
 E.g., `reduce range(5) as $n (0; .+$n)` adds the numbers from 0 to four, inclusive.  In this example `$n` in the update expression is bound to each successive input from the stream expression (which here is `range(5)`), and the expression `.+$n` is applied to the reduction’s state value, and the output of `.+$n` becomes the next reduction state value.  When the stream expression runs out of inputs, the final reduction state value is output.
 
-The `foreach` reduction operator can output intermediate state values, and will do so whenever the third expression, the extraction expression, outputs a value (if it outputs no values, then `foreach` will update the reduction state with the next input).  (Note: it probably would have been best to not introduce a new syntactic construct for this, just add an expression to the existing `reduce` construct.)
+The `foreach` reduction operator can output intermediate state values, and will do so whenever the third expression, the extraction expression (optional and by default equal to `.`), outputs a value (if it outputs no values, then `foreach` will update the reduction state with the next input).  (Note: it probably would have been best to not introduce a new syntactic construct for this, just add an expression to the existing `reduce` construct.)
 
 Note that though a reduction like `reduce range(5) as $n (0; .+$n)` is equivalent to `0 + 0 | . + 1 | . + 2 | . + 3 | . + 4`, jq uses much less state to implement the reduction.
 
@@ -271,7 +267,7 @@ The purpose of path expressions is to enable the magical-seeming `path/1` built-
 
 The `path(path_expression)` builtin outputs arrays of strings and numbers representing the paths in the input value matched by the given `path_expression`.  As we’ll see in [Assignments](#Assignments), the `path/1` built-in is essential to the construction of assignment operators.
 
-Not every expression is a path expression.  For example, `.a.b` is a path expression, but `.a + .b` is not!  `foo` is a path expression if and only if the function `foo`’s body is a path expression, and this fact enables magical-seeming assignment operators resembling Lisp generalized variables.
+Not every expression is a path expression.  For example, `.a.b` is a path expression, but `.a + .b` is not!  `foo` is a path expression if and only if the function `foo`’s body is a path expression, and this fact enables magical-seeming assignment operators resembling Lisp generalized variables (`setf` macros).
 
 Because in jq arguments to functions are thunks, it is not possible from local syntactic analysis to tell whether an expression must be a path expression — a function’s body might or might not pass a thunk to `path/1`.  One must either inspect the function’s body, or its documentation.  Passing a non-path expression to `path/1` will yield a run-time error, so it is important to know which expressions must be path expressions.  As we’ll see in [Assignments](#Assignments), the left-hand side expressions of assignment forms **must** be path expressions.
 
@@ -284,8 +280,8 @@ Path expressions, then include:
    - `.[INTEGER]`
  - the object/array iterator `.[]`
  - `select(CONDITIONAL)` is a path expression regardless of whether `CONDITIONAL` is
- - `if ... then ... elif ... then ... else ... end` is a path expression if all the branches are path expressions, regardless of whether the conditional expressions are path expressions.  Since `select(COND)` is `def select(cond): if cond then . else empty end;`, it follows that...
- - `empty` is a path expression!
+ - `if ... then ... elif ... then ... else ... end` is a path expression if all the branches are path expressions, regardless of whether the conditional expressions are path expressions.  Since `select(COND)` is `def select(cond): if cond then . else empty end;`, it follows that…
+ - `.` and `empty` are path expression!
  - `..` desugars into `recurse`, which is `def recurse(f): def r: ., (f | r); r; def recurse: recurse(.[]?);`, which are path expressions, so `..` is a path expression
 
 Constant literals, for example, are _not_ path expressions.  Some sub-expressions in path expressions are exempted from having to themselves be path expressions.  For example, conditionals are exempted, and so are value expressions in data symbol binding forms (including destructuring forms).  The next section lists these exemptions.
@@ -311,7 +307,6 @@ $ printf '%s\n' '{"a":{"b":[{"c":0},{"d":1}]}}' | jq -c 'path(..)'
 ["a","b",0,"c"]
 ["a","b",1]
 ["a","b",1,"d"]
-$ 
 ```
 
 ## Sub-expressions that are not Path Expressions
@@ -352,7 +347,6 @@ The use of path expressions can make jq assignments resemble Lisp generalized va
 ```
 $ jq -cn 'def foo: .a.b; {a:{b:{c:0}}}|(foo.c += 1)'
 {"a":{"b":{"c":1}}}
-$ 
 ```
 
 The `+=` assignment operator desugars to `lhs |= . + rhs`, and `|=` desugars into `_modify(lhs; rhs)`, and `_modify` is defined as (simplified):
@@ -362,7 +356,7 @@ def _modify(paths; update):
     reduce path(paths) as $p (.; setpath($p; getpath($p) | update));
 ```
 
-Note that the `lhs` in assignments ultimately gets passed to `path/1`, thus making the LHS of assignments... path expressions!
+Note that the `lhs` in assignments ultimately gets passed to `path/1`, thus making the LHS of assignments… path expressions!
 
 What does `_modify/2` do?  It:
 
@@ -378,7 +372,7 @@ It’s also important to note that when there is a single reference to a value, 
 
 All the assignment operators except `=` work this way.  Those that combine operators like `+`, `-`, and so on, with assignment, desugar into `_modify(lhs; . OPERATOR rhs)`, while `|=` desugars into `_modify(lhs; rhs)`.
 
-The `=` operator passes the same value as input to the RHS as the input to the lhs, and desugars into `_assign(paths; value)`.  (NOTE: Do not use RHS expressions in `=` assignments where that RHS produces multiple values.)  `_assign()` is defined as:
+The `=` operator passes the same value as input to the RHS as the input to the lhs, and desugars into `_assign(paths; value)`.  (Note: do not use RHS expressions in `=` assignments where that RHS produces multiple values.)  `_assign()` is defined as:
 
 ```
 def _assign(paths; value):
@@ -411,7 +405,6 @@ while `.a |= range(5)` sets `.a` to `0`:
 ```
 $ jq -cn '{a:1,b:true}|.a |= range(5)'
 {"a":0,"b":true}
-$ 
 ```
 
 # Built-in Functions
@@ -456,7 +449,7 @@ There are a number of others, and these are all defined in `src/parser.y`, and a
 A partial list of special forms follows:
 
  - `.` – the current input value
- - literal values, e.g., numbers, `"strings"`, `true`, `false`, and `null`
+ - literal values, i.e., numbers, `"strings"`, `true`, `false`, and `null`
  - `"\(expr)"` – string interpolation
  - binary infix operators
    - comparison operators: `==`, `!=`, `<`, `>`, `<=`, `>=`
@@ -471,14 +464,14 @@ A partial list of special forms follows:
  - `term[start_expr : end_expr]` – array slice operator
  - `expr ?` – suppress errors from `expr`
  - `label $name | ... | break $name` – fancy `empty` that unwinds all of `...`
- - assignment operator `=`
+ - assignment operator: `=`
  - modify-assignment operators: `|=`, `+=`, `-=`, `*=`, `/=`, `%=`
  - logical operators: `not`, `and`, `or`
  - `__loc__` – evaluates to the `{file: FILENAME, line: LINENO}` where `__loc__` occurs
  - `$ident` – value binding’s value
  - `ident` – applies function `ident` to `.`
  - `ident(expr)` – applies `ident` called with `expr` to `.`
- - `ident(expr0; expr1)` – applies ...
+ - `ident(expr0; expr1)` – applies…
  - comma operator `,` – outputs the values of the expression to the left, then those of the expression to the right, both expressions applied to the same input value
  - `if cond_expr0 then true_expr0 elif cond_expr1 then true_expr1 ... else false_expr end`
  - `try expr catch handler_expr` – invokes `handler_expr` on the error raised by `expr`, if any
@@ -724,9 +717,9 @@ At this time that list includes:
 
 Most jq built-in functions are pure, but over time we have added a few impure functions:
 
- - `input` – read one input from `stdin` (or whatever the jq command-line processor wants to read from)
- - `inputs` – read as many inputs from `stdin` as possible (or whatever the jq command-line processor wants to read from)
- - `debug` – output its input to stderr
+ - `input` – read one input from the standard input (or whatever the jq command-line processor wants to read from)
+ - `inputs` – read as many inputs from the standard input as possible (or whatever the jq command-line processor wants to read from)
+ - `debug` – output its input to the standard error output
  - `halt/0`, `halt_error/0`, and `halt_error/1`
  - `now` – current time
 
@@ -742,7 +735,7 @@ We’d like to add:
 
 # Keywords
 
-The jq language has relatively few keywords.  These cannot be used for function or data symbols (NOTE: we could allow keywords in data symbols, but not in function symbols), but they can be used in object construction syntax as keys.
+The jq language has relatively few keywords.  These cannot be used for function or data symbols (Note: we could allow keywords in data symbols, but not in function symbols), but they can be used in object construction syntax as keys.
 
 If we update jq to allow keywords as data symbols, we will also allow keywords in destructuring syntax.
 
