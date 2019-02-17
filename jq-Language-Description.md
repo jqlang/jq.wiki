@@ -7,6 +7,7 @@
 1. [Lexical Symbol Bindings: Function Definitions and Data Symbol Bindings](#Lexical-Symbol-Bindings-Function-Definitions-and-Data-Symbol-Bindings)
 1. [Data Flow](#Data-Flow)
 1. [Generators and Backtracking](#Generators-and-Backtracking)
+   1. [Lazy Evaluation](#Lazy-Evaluation)
    1. [Streaming vs Arrays](#Streaming-vs-Arrays)
 1. [Reductions](#Reductions)
 1. [Path Expressions](#Path-Expressions)
@@ -200,7 +201,7 @@ This means that values flow from left to right.  Each expression in a pipeline c
 
 Every expression can output zero, one, or more values.
 
-The primitive expression that outputs zero is `empty`.
+The primitive expression that outputs zero is `empty`, and it causes backtracking / pruning.
 
 When an expression produces a value, the evaluation state of that expression is “suspended” while the output is processed by applying the expression to the right to that value.
 
@@ -215,6 +216,43 @@ The comma operator, `,` outputs the value(s) of the expression on the left, then
 The `inputs` builtin outputs all the inputs read from the jq command-line processor’s `stdin`.
 
 The `range()` builtin outputs a sequence of numbers.  E.g., `range(5)` outputs the numbers 0 through 4, inclusive.
+
+## Lazy Evaluation
+
+jq does not have lazy evaluation as such.  But because all function arguments are thunks that may or may not get evaluated (depending on what the called function chooses to do), and because function argument thunks can output multiple values, jq effectively has lazy evaluation after all.
+
+Consider the `limit/2` builtin function: it outputs the first `$n` values of its second argument thunk:
+
+```
+$ time jq -cn '[limit(5; range(1000000)|range(1000000))]'
+[0, 1, 2, 3, 4]
+
+real    0m0.02s
+user    0m0.02s
+sys     0m0.00s
+$ 
+```
+
+In fact, the `limit/2` builtin function really does limit how many values its second argument produces.  No matter how many values its second argument wants to produce, once the `$n`th value is reached, evaluation stops.
+
+Here's a definition of `limit/2`:
+
+```
+def limit($n; exp):
+  if $n < 0 then exp
+  else label $out | foreach exp as $item ($n; .-1; $item, if . <= 0 then break $out else empty end)
+  end;
+```
+
+Incidentally, function arguments named `$name` are just a small amount of syntactic sugar.  The following definition of `limit/2` is equivalent to the above:
+
+```
+def limit(n; exp):
+  n as $n |
+  if $n < 0 then exp
+  else label $out | foreach exp as $item ($n; .-1; $item, if . <= 0 then break $out else empty end)
+  end;
+```
 
 ## Streaming vs Arrays
 
