@@ -299,7 +299,7 @@ Note that while the state update expression is running, jq does not retain any a
 
 A path expression is any expression which when given to `path(EXPR)`, does not yield an error.  This is a terrible description.  Let us try again.
 
-A path expression is any expression that is _ultimately_ passed to `path/1` and which is composed of array/object traversal operators, or function calls, or conditional expressions where their bodies (but not conditional expressions) all consist of path expressions.
+A path expression is any expression that is _ultimately_ passed to `path/1` and which is composed of array/object traversal operators, or function calls where their bodies (but not conditional expressions) all consist of path expressions.
 
 The purpose of path expressions is to enable the magical-seeming `path/1` built-in, and assignment forms (which are built on `path/1`).
 
@@ -307,7 +307,9 @@ The `path(path_expression)` builtin outputs arrays of strings and numbers repres
 
 Not every expression is a path expression.  For example, `.a.b` is a path expression, but `.a + .b` is not!  `foo` is a path expression if and only if the function `foo`’s body is a path expression, and this fact enables magical-seeming assignment operators resembling Lisp generalized variables (`setf` macros).
 
-Because in jq arguments to functions are thunks, it is not possible from local syntactic analysis to tell whether an expression must be a path expression — a function’s body might or might not pass a thunk to `path/1`.  One must either inspect the function’s body, or its documentation.  Passing a non-path expression to `path/1` will yield a run-time error, so it is important to know which expressions must be path expressions.  As we’ll see in [Assignments](#Assignments), the left-hand side expressions of assignment forms **must** be path expressions.
+Because in jq arguments to functions are thunks, it is not possible from local syntactic analysis to tell whether an expression must be a path expression — a function’s body might or might not pass a thunk to `path/1`.  One must either inspect the function’s documentation or its body.  Passing a non-path expression to `path/1` will yield a run-time error, so it is important to know which expressions must be path expressions.  As we’ll see in [Assignments](#Assignments), the left-hand side expressions of assignment forms **must** be path expressions.
+
+(It should be possible for the jq compiler to determine if some expression is a path expression, and also to determine if a function argument must be a path expression, thus being able to report path expression errors at compile-time.  However, the jq compiler is not that smart at this point.)
 
 Path expressions, then include:
 
@@ -318,13 +320,17 @@ Path expressions, then include:
    - `.[INTEGER]`
  - the object/array iterator `.[]`
  - `select(CONDITIONAL)` is a path expression regardless of whether `CONDITIONAL` is
- - `if ... then ... elif ... then ... else ... end` is a path expression if all the branches are path expressions, regardless of whether the conditional expressions are path expressions.  Since `select(COND)` is `def select(cond): if cond then . else empty end;`, it follows that…
- - `.` and `empty` are path expression!
+ - `if ... then ... elif ... then ... else ... end` is a path expression if all the branches are path expressions, regardless of whether the conditional expressions are path expressions
+ - since `select(COND)` is `def select(cond): if cond then . else empty end;`, it follows that…
+    - the expression argument to `select/1` is not required to be a path expression
+    - `.` and `empty` are path expressions!
  - `..` desugars into `recurse`, which is `def recurse(f): def r: ., (f | r); r; def recurse: recurse(.[]?);`, which are path expressions, so `..` is a path expression
 
-Constant literals, for example, are _not_ path expressions.  Some sub-expressions in path expressions are exempted from having to themselves be path expressions.  For example, conditionals are exempted, and so are value expressions in data symbol binding forms (including destructuring forms).  The next section lists these exemptions.
+Constant literals are _not_ path expressions.  Neither are any of the arithmetic operators, nor the unary minus operator.
 
-For example, given `{"a":{"b":[{"c":0},{"d":1}]}}` we can have path expressions like:
+Some sub-expressions in path expressions are exempted from having to themselves be path expressions.  For example, conditionals are exempted, and so are value expressions in data symbol binding forms (including destructuring forms).  The next section lists these exemptions.
+
+Given a datum like `{"a":{"b":[{"c":0},{"d":1}]}}` we can have path expressions like:
 
  - `..` => matches all paths in the input
  - `.a.b[0].c` => matches the path to the value `0`
@@ -360,11 +366,11 @@ For example, conditional expressions in `if` forms are bracketed with `SUBEXP_BE
 
 Thus we can look at all the forms where bytecode is generated via `gen_subexp()` to see what sorts of expressions are exempted from having to contribute to path-building:
 
- - evaluation of index expressions (see `gen_index()`)
- - evaluation of array slice start/end expressions (see `gen_slice_index()`)
- - evaluation of object construction forms (see `'{' MkDict '}'` case of `Term` in [`src/parser.y`](https://github.com/stedolan/jq/blob/master/src/parser.y))
- - evaluation of conditional expressions (see `gen_cond()`)
+ - evaluation of index expressions such as `index_expr` in `.[index_expr]` (see `gen_index()`)
+ - evaluation of array slice start/end expressions such as `start_exp` and `end_exp` in `.[start_exp:end_exp]` (see `gen_slice_index()`)
+ - evaluation of empty object construction, `{}` (see `'{' MkDict '}'` case of `Term` in [`src/parser.y`](https://github.com/stedolan/jq/blob/master/src/parser.y))
  - evaluation of object key and value expressions in object construction syntax (see `gen_dictpair()`)
+ - evaluation of conditional expressions (see `gen_cond()`)
  - evaluation of value expressions in data symbol binding forms (see `gen_var_binding()`)
    (i.e., in `path(5 as $five | ...)`, the `5` does not contribute to path building, whereas `path(5 | ...)` would yield a run-time error)
  - evaluation of path expressions in destructuring, which is a generalized form of data symbol binding (see `gen_array_matcher()` and `gen_object_matcher()`)
@@ -372,13 +378,13 @@ Thus we can look at all the forms where bytecode is generated via `gen_subexp()`
 
 We have had bugs in the past relating to incorrect or missing uses of `gen_subexp()`, and bugs related to insufficient or excessive run-time sanity checking of path-building.  See `path_intact()` and `path_append()` in [`src/execute.c`](https://github.com/stedolan/jq/blob/master/src/execute.c).
 
-Note too that path-building context can nest.  That is, one can have path expressions with path expressions inside them.  This is done by making path building context part of expression evaluation stack frames (jq has a stack, naturally).
+Note too that path-building context can nest.  That is, one can have path expressions with path expressions inside them.  This is done by making path building context part of expression evaluation stack frames (jq has a stack, naturally).  For example, `foo = 1` where `foo/0` has a body that itself uses `path/1`.
 
 # Assignments
 
-jq has assignment operators.  But jq values are immutable.  So how can this work?
+jq has assignment operators.  But jq values are immutable.  So how can jq possibly have assignments?!
 
-Well, assignments in jq desugar into reductions over the path expressions on the left-hand side (LHS) modifying the values at those paths (in the input value) according to the right-hand side (RHS) expression.
+Well, assignments in jq desugar into reductions over the paths matched by the path expressions on the left-hand side (LHS) modifying the values at those paths (in the input value) according to the right-hand side (RHS) expression.  Modifications are copy-on-write modifications (and, when there is just one reference to a value, the modifications are in-place as an optimization).
 
 The use of path expressions can make jq assignments resemble Lisp generalized variables (`setf` macros), or Icon place references.  For example, here we see a function `foo` functioning a lot like a Lisp generalized variable:
 
