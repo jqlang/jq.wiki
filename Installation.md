@@ -95,7 +95,9 @@ sudo ln -s /usr/local/bison/bin/bison /usr/bin/bison
 
 **Install Dependencies (RVM, for docs)**
 
-Note that `curl | bash` is a best practice...
+Note that as of February 26, 2019, ruby is no longer a dependency for building jq from "master"; python is used instead.  If `make` fails because of python, run `configure` with the `--disable-docs` command-line option.
+
+Note also that `curl | bash` is a best practice...
 ```
 cd ~/jq/docs
 curl -L https://get.rvm.io | bash -s stable --ruby=1.9.3
