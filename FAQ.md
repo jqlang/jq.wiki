@@ -489,11 +489,13 @@ def matrix(m;n): . as $init
 
 Or you could just write `select(TEST) | VALUE`.
 
-The "else" clause cannot be omitted, but you can write your own "if-then-else" filter.  A particularly useful complement to `select` is `when/2` defined as follows:
+In jq 1.6 and earlier, the "else" clause cannot be omitted, but you can write your own "if-then-else" filter.  A particularly useful complement to `select` is `when/2` defined as follows:
 
     def when(COND; ACTION): if COND? // null then ACTION else . end;
 
 Thus, for example, `0 | when(empty; 1)` emits 0.
+
+As of February 20, 2019, the "master" version of jq allows the "else" clause to be omitted; doing so is equivalent to writing `else .`.
 
 𝑸: How does one append an element to an array?
 
