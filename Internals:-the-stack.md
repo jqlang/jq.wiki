@@ -14,6 +14,11 @@ stack returns the previous stack block's address (via this next
 pointer), but does not actually pop the given stack block if it isn't at
 the top of the stack.
 
+Pointers to anything in the stack are always written as negative integer
+values relative to the top of the stack.  This is important: it allows
+jq to use `realloc()` to grow the stack without having to traverse the
+stack to fix-up pointers.
+
 Stack addresses are expressed as relative to the end of the jq stack as
 allocated (from the C heap).
 
