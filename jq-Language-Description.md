@@ -15,6 +15,7 @@
 1. [Assignments](#Assignments)
 1. [Built-in Functions](#Built-in-Functions)
 1. [Special Forms](#Special-Forms)
+    1. [Operators Priority](#Operators-Priority)
 1. [List of Built-in Functions](#List-of-Built-in-Functions)
 1. [Side-Effects](#Side-Effects)
     1. [Side-Effects Wish-list](#Side-Effects-Wish-list)
@@ -529,6 +530,24 @@ A partial list of special forms follows:
  - `@sh`, `@json`, `@csv`, `@tsv`, `@html`, `@uri`, `@base64`, `@base64d` – format / escape string forms
 
 Note that `path(expr)`, though very special, is not a special form.  `path(expr)` is a bytecoded-function whose body invokes its argument expression thunk bracketed with opcodes that cause the paths in `.` traversed by that expression to be recorded and output one by one.
+
+## Operators Priority
+
+| Operator | Associativity | Description |
+| -------- | ------------- | ----------- |
+| `(...)` | &nbsp; | scope delimiter and grouping operator |
+| <code>&#124;</code> | right | compose/sequence two filters |
+| `,` | left | concatenate/alternate two filters |
+| `//` | right | coerces `null`, `false` and `empty` to an alternative value |
+| `=` <code>&#124;=</code> `+=` `-=` `*=` `/=` `%=` `//=` | nonassoc | assign; update |
+| `or` | left | boolean &ldquo;or&rdquo; |
+| `and` | left | boolean &ldquo;and&rdquo; |
+| `==` `!=` `<` `>` `<=` `>=` | nonassoc | equivalence and precedence tests |
+| `+` `-` | left | polymorphic plus and minus |
+| `*` `/` `%` | left | polymorphic multiply and divide; modulo |
+| `-` | none | prefix negation |
+| `?` | none | postfix operator, coerces errors to `empty` |
+| `?//` | nonassoc | destructuring alternative operator |
 
 # List of Built-in Functions
 
