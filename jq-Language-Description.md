@@ -45,7 +45,7 @@ Functions can be defined, and they too also get applied to a singular input valu
 
 The output(s) of an expression can be passed to another using the `|` operator.  `expressionA | expressionB` applies `expressionA` to some input, then `expressionB` to all the outputs of `expressionA`.
 
-As far as the jq language is concerned, a complete jq program is applied only to one singular input value, but the jq command-line processor generally evaluates the jq program on all the inputs to the command-line processor by restarting the jq program after each input.  The processor's behavior can be controlled by command-line options like `-n` and `-s` -- these are not covered here, but in the [https://stedolan.github.io/jq/manual/](manual).
+As far as the jq language is concerned, a complete jq program is applied only to one singular input value, but the jq command-line processor generally evaluates the jq program on all the inputs to the command-line processor by restarting the jq program after each input.  The processor's behavior can be controlled by command-line options like `-n` and `-s` — these are not covered here, but in the [https://stedolan.github.io/jq/manual/](manual).
 
 The input to an expression can be referred to explicitly as `.`.  This is useful because jq lacks automatic currying, thus an expression that adds `1` to its input reads like so: `. + 1` (or `1 + .`).  The `+` operator is syntactic sugar, and `. + 1` desugars to `_plus(.; 1)` where `_plus/2` is a special function; similarly for other infix operators and the prefix unary operator `-`.
 
@@ -98,7 +98,7 @@ Whitespace is not significant.
 
 # Data Types
 
-jq supports only JSON’s data types: `null`, boolean (`true` and `false`), strings, numbers, arrays, and objects.
+jq supports only JSON’s data types: `null`, boolean (`true` and `false`), strings, numbers, arrays, and objects.  Arrays are zero-based.
 
 There is no way to declare any new data types, but objects and arrays can be used to represent complex data types.
 
@@ -306,9 +306,11 @@ A path expression is any expression that is _ultimately_ passed to `path/1` and 
 
 The purpose of path expressions is to enable the magical-seeming `path/1` built-in, and assignment forms (which are built on `path/1`).
 
-The `path(path_expression)` builtin outputs arrays of strings and numbers representing the paths in the input value matched by the given `path_expression`.  As we’ll see in [Assignments](#Assignments), the `path/1` built-in is essential to the construction of assignment operators.
+The `path(path_expression)` builtin outputs arrays of strings and numbers representing the paths in the input value matched by the given `path_expression`.  `path/1` is, essentially, a pattern-matching primitive.
 
-Not every expression is a path expression.  For example, `.a.b` is a path expression, but `.a + .b` is not!  `foo` is a path expression if and only if the function `foo`’s body is a path expression, and this fact enables magical-seeming assignment operators resembling Lisp generalized variables (`setf` macros).
+As we’ll see in [Assignments](#Assignments), the `path/1` built-in is essential to the construction of assignment operators.
+
+Not every expression is a path expression.  For example, `.a.b` is a path expression, but `.a + .b` is not!  `foo` is a path expression if and only if the body of function named `foo` is a path expression.
 
 Because in jq arguments to functions are thunks, it is not possible from local syntactic analysis to tell whether an expression must be a path expression — a function’s body might or might not pass a thunk to `path/1`.  One must either inspect the function’s documentation or its body.  Passing a non-path expression to `path/1` will yield a run-time error, so it is important to know which expressions must be path expressions.  As we’ll see in [Assignments](#Assignments), the left-hand side expressions of assignment forms **must** be path expressions.
 
@@ -389,7 +391,7 @@ jq has assignment operators.  But jq values are immutable.  So how can jq possib
 
 Well, assignments in jq desugar into reductions over the paths matched by the path expressions on the left-hand side (LHS) modifying the values at those paths (in the input value) according to the right-hand side (RHS) expression.  Modifications are copy-on-write modifications (and, when there is just one reference to a value, the modifications are in-place as an optimization).
 
-The use of path expressions can make jq assignments resemble Lisp generalized variables (`setf` macros), or Icon place references.  For example, here we see a function `foo` functioning a lot like a Lisp generalized variable:
+The use of path expressions can make jq assignments resemble Lisp generalized variables (`setf` macros), or Icon place references.  For example, here we see a function `foo` functioning a lot like a Lisp generalized variable (Lisp `setf` macros):
 
 ```
 $ jq -cn 'def foo: .a.b; {a:{b:{c:0}}}|(foo.c += 1)'
@@ -415,11 +417,11 @@ What does `_modify/2` do?  It:
 
 It’s important to note that values are immutable, which means that all mutation operations return a new copy of their input modified according to the desired mutation.  Thus `setpath(...; ...)` doesn’t modify its input, but it produces a new value as its output that is a copy of the input modified according to `setpath()`’s arguments.
 
-It’s also important to note that when there is a single reference to a value, internally jq will in fact mutate it rather than copy it, and this is obviously correct and performant.
+It’s also important to note that whenever there is a single reference to a value, internally jq will in fact mutate it rather than copy it, and this is obviously correct and performant.
 
 All the assignment operators except `=` work this way.  Those that combine operators like `+`, `-`, and so on, with assignment, desugar into `_modify(lhs; . OPERATOR rhs)`, while `|=` desugars into `_modify(lhs; rhs)`.
 
-The `=` operator passes the same value as input to the RHS as the input to the lhs, and desugars into `_assign(paths; value)`.  (Note: do not use RHS expressions in `=` assignments where that RHS produces multiple values.)  `_assign()` is defined as:
+The `=` operator passes the same value as input to the RHS as the input to the lhs, and desugars into `_assign(paths; value)`.  `_assign()` is defined as:
 
 ```
 def _assign(paths; value):
@@ -464,18 +466,18 @@ There are three types of built-in functions:
 
  - bytecoded functions
 
-   These are functions defined in [`src/builtin.c`](https://github.com/stedolan/jq/blob/master/src/builtin.c), and they consist of hand-crafted bytecode.
+   These are functions defined in [`src/builtin.c`](https://github.com/stedolan/jq/blob/master/src/builtin.c), and they consist of hand-crafted `block` representations of jq programs.  (A `block` is an AST-ish output of the jq program parser, which straightforwardly gets compiled to bytecode.)
 
    For example, the `empty` built-in function has a one-opcode body, and that opcode is `BACKTRACK`.
 
-   The full list of bytecoded built-in functions is, at this time:
+   The full list of bytecoded built-in functions is very short, at this time being just:
 
     - `empty/0`
     - `not/0`
     - `path/1`
     - `range/1`
 
-   `range/2` and `range/3` are jq-coded, not bytecoded.
+   `range/2` and `range/3` are jq-coded, not bytecoded, and are made possible by tail recursion optimization.
 
  - C-coded jq functions
 
@@ -487,7 +489,7 @@ With the exception of if-then-else constructs, `.[]`, and a few other such const
 
 # Special Forms
 
-`[ expr ]` is a special form that collects the outputs of `expr` into an array.  It desugars into something like `reduce expr as $value ([]; setpath(length + 1; $value)`.  The object constructor, `{ ... }` is similar.
+`[ expr ]` is a special form that collects the outputs of `expr` into an array.  It desugars into something like `reduce expr as $value ([]; setpath(length; $value)`.  The object constructor, `{ ... }` is similar.
 
 If-then-else constructs are a special form.
 
@@ -495,9 +497,11 @@ There are a number of others, and these are all defined in `src/parser.y`, and a
 
 A partial list of special forms follows:
 
+ - `import "name" as prefix;` – imports the module name `"name"` and makes its symbols available as `prefix::name`
+ - `include "name";` – imports the module named `"name"` and makes its symbols available as if the module had been included verbatim
  - `.` – the current input value
  - literal values, i.e., numbers, `"strings"`, `true`, `false`, and `null`
- - `"\(expr)"` – string interpolation
+ - `"this \(expr) interpolates the outputs of expr into this string"` – string interpolation
  - binary infix operators
    - comparison operators: `==`, `!=`, `<`, `>`, `<=`, `>=`
    - arithmetic operators: `+`, `-`, `*`, `/`, `%`
