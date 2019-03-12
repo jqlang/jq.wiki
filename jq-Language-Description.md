@@ -74,6 +74,8 @@ def some_function: body_here;
 #
 # Finally, the main program, really, a singular expression:
 some_expression | some_other_expression # and so on
+
+# But note that you can have `def ...` in any expression.
 ```
 
 Expressions can be pipelined, where the output(s) of each pipeline stage are the inputs to the next:
@@ -86,11 +88,11 @@ There are a number of [special forms](#Special-Forms), such as constant literals
 
 Every expression has a singular input value and zero, one, or more output values.
 
-A function `foo` is called by just writing its name: `now | foo` applies `foo` to the result of `now` (which is a function that returns the current time).
+A function `foo` is called by just writing its name: `now | foo` applies `foo` to the result of `now` (which is a function that returns the current time).  An expression like `(1, 2) | foo` means calling `foo` twice, first applying it to `1`, then again to `2`: when `foo` as applied to `1` completes, jq backtracks to produce a new value (here, `2`) to apply `foo` to.
 
-Functions can have arguments.  These are not value arguments but thunk arguments.  Calling such a function looks like this: ```bar(some_expression; another_expression)```.  Pay close attention to the use of `;` for separating argument expressions, and do not confuse it with `,` — `,` is an operator that joins the outputs of the expressions on its left and right, while `;` is only a syntactic separator.
+Functions can have arguments.  Again, function arguments are not *value* arguments but _thunk_ arguments.  Calling a function with arguments looks like this: ```bar(some_expression; another_expression)```.  Pay close attention to the use of `;` for separating argument expressions, and **do not** confuse it with `,` — `,` is an operator that joins the outputs of the expressions on its left and right, while `;` is only a syntactic separator that separates function arguments and terminates function bodies.
 
-Semi-colons are required for ending `import`, `include`, and function bodies, as well as for separating expression arguments to functions of more than one expression argument.
+Semi-colons are required for terminating `import`, `include`, and `def` function bodies, as well as for separating expression arguments to functions of more than one expression argument.
 
 Whitespace is not significant.
 
