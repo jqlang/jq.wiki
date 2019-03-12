@@ -116,7 +116,7 @@ The expression `expr["some key string"]` outputs the value of the key named `"so
 
 The expression `expr."some key string"` outputs the value of the key named `"some key string"` in the object output by `expr`.
 
-These things can chain.  Thus `.a["b b"].c[].d` outputs all of the values of the key named `"d"` in the objects output by `.a.b.c[]`, and so on.
+These things can chain.  Thus `.a["b"].c[].d` outputs the value of the key named `"d"` in the objects output by `.a.b.c[]`, which are all the values in the array at `.a.b.c`, which in turn is the value of the key named `"c"` in `.a.b`, and so on.
 
 # Lexical Symbol Bindings: Function Definitions and Data Symbol Bindings
 
