@@ -267,7 +267,7 @@ Consider the `map` function, and a variant that streams:
 
 ```
 def map(f): [.[] | f];
-def map_values(f): .[] |= f;
+def map_values(f): .[] | f;
 ```
 
 The first, `map/1`, is the standard “map” function one finds in most functional programming languages.  The second, `map_values/1` is a streaming version of `map/1`.
