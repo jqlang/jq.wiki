@@ -37,7 +37,7 @@ When we refer to the `jq(1)` command-line executable, we refer to it as the “j
 
 # The jq Language
 
-jq is a dynamically-typed functional programming language with second-class higher-order functions.  All values are immutable, but the language can make it seem as though they are mutable.
+jq is a dynamically-typed functional programming language with second-class higher-order functions of dynamic extent.  All values are immutable, but the language can make it seem as though they are mutable.
 
 Every expression is a closure, or “thunk”, if you wish, that gets applied to a singular input value.
 
