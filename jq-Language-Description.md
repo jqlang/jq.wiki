@@ -45,13 +45,13 @@ Functions can be defined, and they too also get applied to a singular input valu
 
 The output(s) of an expression can be passed to another using the `|` operator.  `expressionA | expressionB` applies `expressionA` to some input, then `expressionB` to all the outputs of `expressionA`.
 
-As far as the jq language is concerned, a complete jq program is applied only to one singular input value, but the jq command-line processor generally evaluates the jq program on all the inputs to the command-line processor by restarting the jq program after each input.  The processor's behavior can be controlled by command-line options like `-n` and `-s` — these are not covered here, but in the [https://stedolan.github.io/jq/manual/](manual).
+As far as the jq language is concerned, a complete jq program is applied only to one singular input value, but the jq command-line processor generally evaluates the jq program on all the inputs to the command-line processor by restarting the jq program after each input.  The processor’s behavior can be controlled by command-line options like `-n` and `-s` — these are not covered here, but in the [https://stedolan.github.io/jq/manual/](manual).
 
 The input to an expression can be referred to explicitly as `.`.  This is useful because jq lacks automatic currying, thus an expression that adds `1` to its input reads like so: `. + 1` (or `1 + .`).  The `+` operator is syntactic sugar, and `. + 1` desugars to `_plus(.; 1)` where `_plus/2` is a special function; similarly for other infix operators and the prefix unary operator `-`.
 
-The only types available to jq programs are JSON's types: scalars (`null`, boolean `true` and `false`, numbers, and strings) and non-scalars (objects and arrays).
+The only types available to jq programs are JSON’s types: scalars (`null`, boolean `true` and `false`, numbers, and strings) and non-scalars (objects and arrays).
 
-Expressions are _not_ a value type, even though expressions can be passed to functions as arguments.  A function's expression arguments themselves can never be saved as values in arrays, or objects, or as scalars, and thus they cannot be output.  The outputs of expressions, on the other hand, can only be values.  Thus in `def muladd(m; a): (. * m) + a;` the `m` and `a` symbols are as-if functions that are applied, so `muladd(5; 1)` does the obvious thing, but `muladd(.+1; ./2)` might be less obvious: it is akin to writing `(. * (. + 1)) + (./2)`.  The fact that function arguments are thunks, plus jq’s generator/backtracking semantics, recursion, tail-call optimization, path expressions, and reduction operators, allows jq functions to implement powerful abstractions and control structures almost as if jq functions were macros.
+Expressions are _not_ a value type, even though expressions can be passed to functions as arguments.  A function’s expression arguments themselves can never be saved as values in arrays, or objects, or as scalars, and thus they cannot be output.  The outputs of expressions, on the other hand, can only be values.  Thus in `def muladd(m; a): (. * m) + a;` the `m` and `a` symbols are as-if functions that are applied, so `muladd(5; 1)` does the obvious thing, but `muladd(.+1; ./2)` might be less obvious: it is akin to writing `(. * (. + 1)) + (./2)`.  The fact that function arguments are thunks, plus jq’s generator/backtracking semantics, recursion, tail-call optimization, path expressions, and reduction operators, allows jq functions to implement powerful abstractions and control structures almost as if jq functions were macros.
 
 The jq language is a “Lisp-2”, in that it has separate symbol namespaces for function and data.  Its closures/thunks are of dynamic extent, thus allocated on a _stack_ and deallocated _automatically_ when their defining scopes are exited — this is why jq cannot have closure/thunk/function _values_, as it would then be difficult or impossible to prevent their use after being deallocated.
 
@@ -238,7 +238,7 @@ $
 
 In fact, the `limit/2` builtin function really does limit how many values its second argument produces.  No matter how many values its second argument wants to produce, once the `$n`th value is reached, evaluation stops.
 
-Here's a definition of `limit/2`:
+Here’s a definition of `limit/2`:
 
 ```
 def limit($n; exp):
