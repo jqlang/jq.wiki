@@ -1,10 +1,12 @@
 The "Download" page for jq at http://stedolan.github.io/jq/download/ also includes instructions for installing jq from source.  Downloads are also available from https://github.com/stedolan/jq/releases, and the [FAQ](https://github.com/stedolan/jq/wiki/FAQ) includes supplementary information about installing jq.  
 
-The above-mentioned resources should be regarded as the primary points of reference regarding installation of jq.  
+The above-mentioned resources should be regarded as the primary points of reference regarding installation of jq.
 
 See also https://repology.org/metapackage/jq/versions
 
 Below are some "recipes", such as using Homebrew, or building from source.
+
+****Note:**** If `make` fails because of ruby or python, try running `configure` with the `--disable-docs` command-line option.
 
 * [Mac OSX](#mac-osx)
 * [Build from source](#or-build-from-source)
