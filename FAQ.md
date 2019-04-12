@@ -3,6 +3,7 @@
 * [FAQ and Wiki Authors](#faq-and-wiki-authors)
 * [Installation](#installation)
 * [Caveats](#caveats)
+    + [Bugs](#bugs)
 * [General Questions](#general-questions)
 * [Numbers](#numbers)
 * [Definition of builtins](#definition-of-builtins)
@@ -89,6 +90,11 @@ If you have a recipe to share, please add it to the [[Installation]] page on thi
 
 For a full listing of keywords and other details, see [Keywords](https://github.com/stedolan/jq/wiki/How-to:-Avoid-Pitfalls#keywords).
 
+
+#### Bugs
+𝑸: What bugs were introduced in jq 1.6?
+
+**A**: `map_values(E)` sometimes produces incorrect results if E contains `?`, e.g. if E is `tostring? // null`
 
 ### General Questions
 
