@@ -788,10 +788,11 @@ Most jq built-in functions are pure, but over time we have added a few impure fu
 
  - `input` – read one input from the standard input (or whatever the jq command-line processor wants to read from)
  - `inputs` – read as many inputs from the standard input as possible (or whatever the jq command-line processor wants to read from)
+ - `input_filename` - name of the file whose input is currently being filtered
  - `debug` – output its input to the standard error output
  - `halt/0`, `halt_error/0`, and `halt_error/1`
  - `now` – current time
-
+ -  `$ENV` and `env` - access environment variables 
 ## Side-Effects Wish-list
 
 We’d like to add:
