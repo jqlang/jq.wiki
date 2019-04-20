@@ -717,7 +717,7 @@ The jq FAQ shows how to use the jq streaming parser to convert a top-level JSON 
 
 In the following, we consider three other examples:
 
-### (a) a single JSON object with many scalar-valued keys
+### (a) a single JSON object with no arrays
 
 **Input:**
 
@@ -740,7 +740,7 @@ jq -c --stream '. as $in | select(length == 2) | {}|setpath($in[0]; $in[1])' # s
 
 Notice that the output consists of a stream of "leaflets", that is, a stream of JSON entities, one for each "leaf", where each "leaflet" reflects the original structure:
 
-### (b) A JSON object with a single array-valued array
+### (b) A JSON object with a single key that is a flat array
 
 **Input:**
 
