@@ -58,10 +58,13 @@ Here is a one-pass implementation that maintains a candidate list of maximal ele
 ```shell
 # Emit a stream of the f-maximal elements of the stream, s:
 def maximals_by(s; f):
-  reduce s as $x ({v:null, a:[]};
+  reduce s as $x ([];
     ($x|f) as $y
-    | if $y == .v then .a += [$x] elif $y > .v then {v:$y, a: [$x]} else . end)
-  | .a[] ;
+    | if length == 0 then [$x]
+      else (.[0]|f) as $v
+      | if $y == $v then . + [$x] elif $y > $v then [$x] else . end
+      end )
+  | .[] ;
 ```
 
 ## Using jq as a template engine
