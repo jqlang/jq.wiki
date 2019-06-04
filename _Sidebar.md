@@ -2,6 +2,7 @@
 - [FAQ](./FAQ)
 - [jq Language Description](./jq-Language-Description)
 - [Cookbook](./Cookbook)
+- [Modules](./Modules)
 - [Docs for Oniguruma Regular Expressions (RE.txt)](./Docs-for-Oniguruma-Regular-Expressions-(RE.txt))
 - [Advanced Topics](./Advanced-Topics)
 - **How To**
