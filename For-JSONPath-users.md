@@ -10,6 +10,10 @@ would look like this in JSONPath:
 ```
 $.store.book[0].title
 ```
+and like this in [JSON Pointer](https://tools.ietf.org/html/rfc6901):
+```
+/store/book/0/title
+```
 and like this in jq:
 ```
 .store.book[0].title
