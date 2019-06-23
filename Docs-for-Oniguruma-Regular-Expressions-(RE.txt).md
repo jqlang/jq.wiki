@@ -449,6 +449,9 @@ A-6. Problems
 
 // END
 ```
-Source: https://raw.githubusercontent.com/kkos/oniguruma/master/doc/RE
+Source: https://raw.githubusercontent.com/kkos/oniguruma/65a9b1aa03c9bc2dc01b074295b9603232cb3b78/doc/RE
 
 (originally at www.geocities.jp/kosako3/oniguruma/doc/RE.txt)
+
+Master version: https://raw.githubusercontent.com/kkos/oniguruma/master/doc/RE
+
