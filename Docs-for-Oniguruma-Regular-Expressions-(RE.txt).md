@@ -449,12 +449,15 @@ A-6. Problems
 
 // END
 ```
-Source: https://raw.githubusercontent.com/kkos/oniguruma/65a9b1aa03c9bc2dc01b074295b9603232cb3b78/doc/RE
-
+Source:
+* https://raw.githubusercontent.com/kkos/oniguruma/65a9b1aa03c9bc2dc01b074295b9603232cb3b78/doc/RE
 (originally at www.geocities.jp/kosako3/oniguruma/doc/RE.txt)
 
-[Oniguruma Regular Expressions Version 6.0.0 2016/08/18](https://raw.githubusercontent.com/kkos/oniguruma/4ab96b4e2d4614494ca556496dc7d6123a832bea/doc/RE)
+Oniguruma Regular Expressions Version 6.0.0 2016/08/18:
+* https://raw.githubusercontent.com/kkos/oniguruma/4ab96b4e2d4614494ca556496dc7d6123a832bea/doc/RE
 
 
-Master version: https://raw.githubusercontent.com/kkos/oniguruma/master/doc/RE
+Master version: 
+* https://github.com/kkos/oniguruma/blob/master/doc/RE
+* https://raw.githubusercontent.com/kkos/oniguruma/master/doc/RE
 
