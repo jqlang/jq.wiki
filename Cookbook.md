@@ -1,6 +1,7 @@
 For delicacies too choice for the manual. 
 
 ## TOC
+* [Using `bag` to implement a sort-free version of `unique`](#using_bag_to_implement_a_sort_free_version_of_unique)
 * [Find the maximal elements of an array or stream](#find-the-maximal-elements-of-an-array-or-stream)
 * [Using jq as a template engine](#using-jq-as-a-template-engine)
 * [Emit the ids of JSON objects in a Riak database](#emit-the-ids-of-json-objects-in-a-riak-database)
@@ -19,6 +20,49 @@ For delicacies too choice for the manual.
 * [List keys used in any object in a list](#list-keys-used-in-any-object-in-a-list)
 * [Include or import a module and call its functions](#include-or-import-a-module-and-call-its-functions)
 * [Remove adjacent matching elements from a list](#remove-adjacent-matching-elements-from-a-list)
+
+## Using `bag` to implement a sort-free version of `unique`
+
+jq's `unique` built-in involves a sort, which in practice is usually fast enough, but may not be desirable for very large arrays or especially if processing a very long stream of entities, or if the order of first-occurrence is important.  One solution is to use "bags", that is, multisets in the sense of sets-with-multiplicities.  Here is a stream-oriented implementation that preserves generality and takes advantage of jq's implementation of lookups in JSON objects:
+
+```
+# bag(stream) uses a two-level dictionary: .[type][tostring]
+# So given a bag, $b, to recover a count for an entity, $e, use
+# $e | $b[type][tostring]
+def bag(stream):
+  reduce stream as $x ({}; .[$x|type][$x|tostring] += 1 );
+
+def bag:  bag(.[]);
+
+def bag_to_entries:
+  [to_entries[]
+   | .key as $type
+   | .value
+   | to_entries[]
+   | {key: (if $type == "string" then .key else .key|fromjson end), value} ] ;
+```
+It is now a simple matter to define `uniques(stream)`, the "s" being appropriate here because the filter produces a stream:
+
+```
+# Produce a stream of the distinct elements in the given stream
+def uniques(stream):
+  bag(stream)
+  | to_entries[]
+  | .key as $type
+  | .value
+  | to_entries[]
+  | if $type == "string" then .key else .key|fromjson end ;
+```
+
+As a bonus, by sorting by frequency, we have a `histogram` function:
+```
+# Emit an array of [value, frequency] pairs, sorted by frequency
+def histogram(stream):
+  bag(stream)
+  | bag_to_entries
+  | sort_by( [.value, .key]) | debug
+  | map( [.key, .value] ) ;
+```
 
 ## Find the maximal elements of an array or stream
 ```shell
