@@ -19,8 +19,15 @@ This is a non-exhaustive list of publicly available jq modules. Feel free to ext
 * https://github.com/nichtich/jq-jsonpointer#readme
 * https://github.com/nichtich/jq-wikidata
 * https://github.com/stanch/jq-modules
-* https://github.com/joelpurra/jq-hopkok (no actual modules but useful snippets)
 * https://github.com/fadado/JBOL
+
+### Schema-related
+# https://github.com/fadado/JBOL#jgen
+* https://gist.github.com/pkoppstein/a5abb4ebef3b0f72a6ed - infers structural schemas that can be used with the JESS verifier
+* https://bitbucket.org/pkoppstein/jess - JESS (JSON Extended Structural Schema) verifier
+
+### Snippets
+* https://github.com/joelpurra/jq-hopkok (no actual modules but useful snippets)
 
 ## Package managers
 
