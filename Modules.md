@@ -22,9 +22,13 @@ This is a non-exhaustive list of publicly available jq modules. Feel free to ext
 * https://github.com/fadado/JBOL
 
 ### Schema-related
-* https://github.com/fadado/JBOL#jgen
-* https://gist.github.com/pkoppstein/a5abb4ebef3b0f72a6ed - infers structural schemas that can be used with the JESS verifier
-* https://bitbucket.org/pkoppstein/jess - JESS (JSON Extended Structural Schema) verifier
+JSON Schema:
+* https://github.com/fadado/JBOL#jgen - schema inference
+* https://github.com/fadado/JBOL#jval - verifier
+
+JESS (JSON Extended Structural Schemas)
+* https://gist.github.com/pkoppstein/a5abb4ebef3b0f72a6ed - schema inference
+* https://bitbucket.org/pkoppstein/jess - verifier
 
 ### Snippets
 * https://github.com/joelpurra/jq-hopkok (no actual modules but useful snippets)
