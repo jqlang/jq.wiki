@@ -3,6 +3,7 @@
 - [jq Language Description](./jq-Language-Description)
 - [Cookbook](./Cookbook)
 - [Modules](./Modules)
+- [Parsing Expression Grammars](./Parsing-Expression-Grammars)
 - [Docs for Oniguruma Regular Expressions (RE.txt)](./Docs-for-Oniguruma-Regular-Expressions-(RE.txt))
 - [Advanced Topics](./Advanced-Topics)
 - **How To**
