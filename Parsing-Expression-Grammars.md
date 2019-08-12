@@ -192,10 +192,10 @@ def evaluate:
 ```
 
 Example:
-
+```
    $ jq -f arithmetic.jq <<< "(1+2)*(3+4)+(1*1)"
    22
-
+```
 # Appendix - Helper Functions
 ```
 def eval:
