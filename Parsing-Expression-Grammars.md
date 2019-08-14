@@ -202,7 +202,7 @@ Example:
 
 Because a PEG parser does not backtrack, the task of determining the first match of the regex `[a-z]+ing` in a string cannot be accomplished simply by writing a PEG rule such as: 
 
-    parse("[a-z]+") | literal("ing")
+    plus(parse("[a-z]")) | literal("ing")
 
 because the first expression will gobble up all the "i-n-g" characters, resulting in failure.
 
