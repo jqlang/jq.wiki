@@ -7,7 +7,10 @@ transcribing the grammar into jq, though some care with respect to jq's
 
 Other tasks, such as evaluation of arithmetic expressions defined by a
 PEG grammar, can be achieved with either no or only minimal changes to
-the transcribed grammar.
+the transcribed grammar. This is illustrated in the second example below.
+
+jq also has the machinery required to add parameterized non-terminals, as illustrated in
+the third example below.
 
 For an introduction to Parsing Expression Grammars, see for example https://en.wikipedia.org/wiki/Parsing_expression_grammar
 
@@ -210,9 +213,17 @@ An appropriate PEG grammar for the task at hand could be achieved in jq as follo
 
     def atoz: parse("[a-z]");
     def ing:  literal("ing");
-    def eat:  neg(ing) | atoz;
 
-    plus(eat) | ing
+    plus(neg(ing) | atoz) | ing
+
+Better yet, we could define a *parameterized non-terminal* to capture the pattern for reusability:
+
+    def Aplus_B(A; B): plus(neg(B) | A) | B;
+
+So the PEG grammar now looks like the corresponding regular expression:
+
+    Aplus_B( atoz; ing )
+     
  
 
 # Appendix - Helper Functions
