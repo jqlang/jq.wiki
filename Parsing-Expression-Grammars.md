@@ -1,8 +1,9 @@
 # jq as a PEG engine
 
-jq contains all the ingredients required for writing PEGs and PEG parsers.
+jq contains all the ingredients required for conveniently writing PEGs and PEG parsers.
 In effect, one can write a PEG parser for a PEG grammar simply by
-transcribing the grammar into jq.
+transcribing the grammar into jq, though some care with respect to jq's
+"declare before use" rule may be required.
 
 Other tasks, such as evaluation of arithmetic expressions defined by a
 PEG grammar, can be achieved with either no or only minimal changes to
@@ -131,7 +132,7 @@ Wikipedia article.
 
 ## Example 2 - arithmetic
 
-As presented in the aforementioned Wikipedia article, the PEG for
+As presented in the aforementioned Wikipedia article, a PEG for
 recognizing simple arithmetic expressions for addition, subtraction,
 multiplication and division applied to non-negative integers is as follows:
 
