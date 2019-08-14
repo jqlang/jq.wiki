@@ -196,6 +196,24 @@ Example:
    $ jq -f arithmetic.jq <<< "(1+2)*(3+4)+(1*1)"
    22
 ```
+
+## Example 3: `[a-z]+ing`
+
+Because a PEG parser does not backtrack, the task of determining the first match of the regex `[a-z]+ing` in a string cannot be accomplished simply by writing a PEG rule such as: 
+
+    parse("[a-z]+") | literal("ing")
+
+because the first expression will gobble up all the "i-n-g" characters, resulting in failure.
+
+An appropriate PEG grammar for the task at hand could be achieved in jq as follows:
+
+    def atoz: parse("[a-z]");
+    def ing:  literal("ing");
+    def eat:  neg(ing) | atoz;
+
+    plus(eat) | ing
+ 
+
 # Appendix - Helper Functions
 ```
 def eval:
