@@ -247,4 +247,12 @@ def consume($re):
   (.remainder | match("^" + $re)) as $match
   | .remainder |= .[$match.length :]
   | .match = $match.string ;
+
+def parse($re):
+  consume($re)
+  | .result = .result + [.match] ;
+
+def parseNumber($re):
+  consume($re)
+  | .result = .result + [.match|tonumber] ;
 ```
