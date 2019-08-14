@@ -163,7 +163,7 @@ def Expr:
   Sum ;
 ```
 
-With `literal` as previously defined for a recognition engine, we thus have a recognition engine.
+With `literal` as previously defined for a recognition engine, and `parseNumber` as defined in the Appendix, we thus have a recognition engine.
 
 
 ## Evaluation
