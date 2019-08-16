@@ -16,7 +16,7 @@ For an introduction to Parsing Expression Grammars, see for example https://en.w
 
 ## Transcribing a PEG grammar to jq
 
-Transcription to jq is possible because each of the seven basic PEG operations can be mapped directly to jq
+Transcription to jq is possible because each of the seven basic[^1] PEG operations can be mapped directly to jq
 filters with the same semantics. Here is the mapping that will be used in this article:
 ```
  Sequence: e1 e2             e1 | e2
@@ -267,3 +267,5 @@ def parseNumber($re):
   consume($re)
   | .result = .result + [.match|tonumber] ;
 ```
+
+[^1]: Note that some of these can be written in terms of the others, e.g. `E+` is just `EE*`, so "basic" is not meant in the sense of "fundamental".
