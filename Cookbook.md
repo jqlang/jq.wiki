@@ -60,7 +60,7 @@ As a bonus, by sorting by frequency, we have a `histogram` function:
 def histogram(stream):
   bag(stream)
   | bag_to_entries
-  | sort_by( [.value, .key]) | debug
+  | sort_by( [.value, .key])
   | map( [.key, .value] ) ;
 ```
 
