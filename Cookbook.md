@@ -1,7 +1,7 @@
 For delicacies too choice for the manual. 
 
 ## TOC
-* [Using `bag` to implement a sort-free version of `unique`](#using_bag_to_implement_a_sort_free_version_of_unique)
+* [Using `bag` to implement a sort-free version of `unique`](#using-bag-to-implement-a-sort-free-version-of-unique)
 * [Find the maximal elements of an array or stream](#find-the-maximal-elements-of-an-array-or-stream)
 * [Using jq as a template engine](#using-jq-as-a-template-engine)
 * [Emit the ids of JSON objects in a Riak database](#emit-the-ids-of-json-objects-in-a-riak-database)
