@@ -662,6 +662,10 @@ See also the previously mentioned [recipe](https://github.com/stedolan/jq/wiki/C
 
 To process other formats, please use the appropriate transmogrification tools.  Often a Google search using terms such as bcor2json or msgpack2json will yield some nuggets.
 
+𝑸: How can I convert my JSON to CSV? To TSV?
+
+A: There are as many possible answers to this type of question as there are requirements, but here's a link to an answer on stackoverflow.com that deals with the case of an array of arbitrary JSON objects.  It can therefore also easily be used with a stream of JSON objects.  As with any answer, there are certain caveats, as shown there: https://stackoverflow.com/a/57980447/997358
+
 𝑸: How can I view all the paths leading to a particular key, together with its value, no matter how deeply nested the corresponding object is?
 
 **A**: Suppose we are interested in every occurrence of the "country" key in a JSON entity.  The following filter yields a stream of [PATH, VALUE]
