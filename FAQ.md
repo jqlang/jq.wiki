@@ -664,7 +664,7 @@ To process other formats, please use the appropriate transmogrification tools.  
 
 𝑸: How can I convert my JSON to CSV? To TSV?
 
-A: There are as many possible answers to this type of question as there are requirements, but here's a link to an answer on stackoverflow.com that deals with the case of an array of conformal JSON objects.  It can therefore also easily be used with a stream of JSON objects: https://stackoverflow.com/a/57980447/997358
+A: There are many possibilities, but here's a link to an answer on stackoverflow.com that deals with the case of an array of arbitrary JSON objects, and which can readily be tailored to specific requirements: https://stackoverflow.com/a/57980447/997358
 
 𝑸: How can I view all the paths leading to a particular key, together with its value, no matter how deeply nested the corresponding object is?
 
