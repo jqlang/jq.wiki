@@ -712,7 +712,7 @@ Note that **when `inputs` is used to read a file, jq should normally be invoked 
 **A**:
     def isempty(s): 0 == ((label $go | s | 1, break $go) // 0);
 
-This was added as a built-in after the release of jq 1.5.
+This was added as a built-in after the release of jq 1.5.  `isempty` is unlikely to be useful with `inputs`.
 
 𝑸: How can one set the exit code of jq to signal an error in the event that an attempt is made to access an undefined key? Can the return code be set to 1 on an "out-of-bounds" error? Is there a flag to alter the semantics of array access?
 
