@@ -874,11 +874,13 @@ the previous filter will produce:
 ## Include or import a module and call its functions
 
 Key points:
-- If the module, say `M.jq`, is located in `~/.jq/` or `~/.jq/M/` then there should be no need to invoke jq with the -L option;
+- If the module, say `M.jq`, is located in `~/.jq/` or `~/.jq/M/` then there should be no need to invoke jq with the -L option unless there is a file M.jq in the pwd;
 - The search path can be specified using the command-line option: `-L <path>` 
--- the path may be absolute
+-- the path may be relative or absolute, and may begin with `~/`
 - `include "filename";` 
 -- a reference to filename.jq
+- `include "filename" {"search": "PATH"};`
+-- e.g. `jq -n 'include "sigma" {search: "~/jq"}; sigma(inputs)'`
 - `import "filename" as symbol;` 
 -- a reference to `filename.jq`
 - `::` is the scope resolution operator, e.g. `builtin::walk`
