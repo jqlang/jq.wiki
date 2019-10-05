@@ -757,6 +757,13 @@ The key to producing JSON Lines is the -c ("compact") option.  To convert a JSON
 
     jq -s -c 'sort_by(.id)[]'
 
+𝑸: Why is jq not loading my module correctly?
+
+A: If the rules for determining where jq will look for a module specified with the `include` or `import` directive are not working in your favor, consider specifying the pathname as part of the directive itself, e.g.
+
+    include "foo" {search: "~/jq/library"};
+
+For further details about using modules, see the jq manual and [Cookbook](https://github.com/stedolan/jq/wiki/Cookbook).
 
 ### Numbers
 
