@@ -55,7 +55,7 @@ Expressions are _not_ a value type, even though expressions can be passed to fun
 
 The jq language is a “Lisp-2”, in that it has separate symbol namespaces for function and data.  Its closures/thunks are of dynamic extent, thus allocated on a _stack_ and deallocated _automatically_ when their defining scopes are exited — this is why jq cannot have closure/thunk/function _values_, as it would then be difficult or impossible to prevent their use after being deallocated.
 
-(The [Icon programming language](https://www2.cs.arizona.edu/icon/), for example, also semantics that can be and are implemented using closures of dynamic extent.  Dynamic-extent closures are sufficient for implementing depth-first backtracking, at the cost of needing co-routines for breadth-first searches.  jq does not yet have co-routines, unlike Icon, which has had them for decades.)
+(The [Icon programming language](https://www2.cs.arizona.edu/icon/), for example, also has semantics that can be and are implemented using closures of dynamic extent.  Dynamic-extent closures are sufficient for implementing depth-first backtracking, at the cost of needing co-routines for breadth-first searches.  jq does not yet have co-routines, unlike Icon, which has had them for decades.)
 
 Another reason that jq cannot have first-class function values is that jq deals in JSON texts as inputs and outputs, or else raw text, and there is no JSON representation of jq functions, and there really is no standard for representing code in raw text.  One can imagine a variant of jq that has first-class function values, and a first-class function _type_ or types, with closures having indefinite extent, but still, something would have to be done about output.
 
