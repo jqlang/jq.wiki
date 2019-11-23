@@ -8,14 +8,14 @@ Below are some "recipes", such as using Homebrew, or building from source.
 
 ****Note:**** If `make` fails because of ruby or python, try running `configure` with the `--disable-docs` command-line option.
 
-* [Mac OSX](#mac-osx)
+* [MacOS](#macos)
 * [Build from source](#or-build-from-source)
 * [Windows with choco](#windows-with-choco)
 * [Windows using Appveyor](#windows-using-appveyor)
 * [Windows 10 using linuxbrew](#windows-10-using-linuxbrew)
 * [With Docker](#with-docker)
 
-## Mac OSX
+## MacOS
 
 ### With Homebrew
 
@@ -40,12 +40,12 @@ to the `configure` command.
 (a) If you do not need to install jq in "maintainer mode", then you could proceed as follows:
 
 ```
-$ brew install oniguruma
+$ brew install oniguruma autoconf automake libtool
 $ mkdir github		
 $ cd github		
 $ git clone https://github.com/stedolan/jq.git		
 $ cd jq
-$ autoreconf -i --disable-maintainer-mode
+$ autoreconf -i
 $ ./configure
 $ make 
 ```
@@ -61,7 +61,7 @@ $ brew install bison
 
 Next:
 ```
-$ brew install oniguruma
+$ brew install oniguruma autoconf automake libtool
 $ mkdir github		
 $ cd github		
 $ git clone https://github.com/stedolan/jq.git		
