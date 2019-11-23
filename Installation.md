@@ -46,7 +46,7 @@ $ cd github
 $ git clone https://github.com/stedolan/jq.git		
 $ cd jq
 $ autoreconf -i
-$ ./configure
+$ ./configure --disable-maintainer-mode
 $ make 
 ```
 
