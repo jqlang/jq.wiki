@@ -12,6 +12,7 @@
     + [Tutorials](#tutorials)
     + [Editor Bindings](#editor-bindings)
     + [Language Bindings](#language-bindings)
+    + [SQLite Bindings](#sqlite-bindings)
     + [Forums](#forums)
     + [Projects](#projects)
 * [Windows](#windows)
@@ -922,6 +923,7 @@ See also the jq [[Cookbook]] and [[How-to:-Avoid-Pitfalls]].
 
 **A**: https://github.com/vito-c/jq.vim
 
+
 #### Language Bindings
 
 𝑸: What language bindings are available for Java?
@@ -959,6 +961,20 @@ See also the jq [[Cookbook]] and [[How-to:-Avoid-Pitfalls]].
 𝑸: What language bindings are available for browsers?
 
 **A**: https://github.com/fiatjaf/jq-web - actually, a wrapper around a emscripten-compiled jq.
+
+#### SQLite Bindings
+
+𝑸: What bindings are available for SQLite?
+
+**A**: [Datasette](https://datasette.readthedocs.io/en/stable/index.html) has a jq binding for SQLite. 
+
+Specifically, the [datasette-jq plugin](https://github.com/simonw/datasette-jq) adds a custom SQL function for filtering and transforming values from JSON columns using jq. To see it in action, visit 
+https://datasette-jq-demo.datasette.io/ 
+and enter a jq query such as:
+
+    select jq(info, "[.info.author, (.info|length)]") from packages limit 10;
+
+Here, the first argument of the function call is the column name.
 
 #### Projects
 
