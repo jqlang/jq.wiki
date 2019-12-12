@@ -81,7 +81,7 @@ Notes:
 
 then either try running `brew upgrade libtool`, or create a link from the directory in the error messages to /usr/bin/sed
  
-(2) If you get error messages involving `pipenv` and if you do not need the documentation to be "built", then add the --disable-docs` flag to ./configure, e.g.
+(2) If you get error messages involving `pipenv` and if you do not need the documentation to be "built", then add the `--disable-docs` flag to ./configure, e.g.
 
     ./configure --disable-docs
 
