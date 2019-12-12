@@ -40,7 +40,9 @@ to the `configure` command.
 (a) If you do not need to install jq in "maintainer mode", then you could proceed as follows:
 
 ```
-$ brew install oniguruma autoconf automake libtool
+# Ensure oniguruma, autoconf, automake and libtool are available, e.g. by running:
+$ brew install oniguruma autoconf automake libtool  
+
 $ mkdir github		
 $ cd github		
 $ git clone https://github.com/stedolan/jq.git		
@@ -59,9 +61,12 @@ $ brew install bison
 # ln -s /usr/local/bin/bison ~/bin/bison
 ```
 
-Next:
+Next, use `brew` to install or upgrade `oniguruma`, `autoconf`, `automake` and `libtool` as required, e.g.:
 ```
 $ brew install oniguruma autoconf automake libtool
+```
+Finally:
+```
 $ mkdir github		
 $ cd github		
 $ git clone https://github.com/stedolan/jq.git		
@@ -70,12 +75,16 @@ $ cd jq; autoreconf -i ; ./configure ; make
 
 Notes:
 
-If the `autoreconf -i` command fails with error messages such as the following:
+(1) If the `autoreconf -i` command fails with error messages such as the following:
 
 > /usr/local/bin/glibtoolize: line 401: /usr/local/Library/ENV/4.3/sed: No such file or directory
 
 then either try running `brew upgrade libtool`, or create a link from the directory in the error messages to /usr/bin/sed
  
+(2) If you get error messages involving `pipenv` and if you do not need the documentation to be "built", then add the --disable-docs` flag to ./configure, e.g.
+
+    ./configure --disable-docs
+
 ### With MacPorts
 
 jq version 1.5 has been available from [MacPorts](https://www.macports.org/) since August 21, 2015.  Once MacPorts has been installed, run: `sudo port install jq`
