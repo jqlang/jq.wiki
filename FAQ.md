@@ -79,8 +79,12 @@ If you have a recipe to share, please add it to the [[Installation]] page on thi
 ### Caveats
 𝑸: Is . really a JSON pretty-printer?
 
-**A**: Yes and no.  jq will by default pretty-print the representation of JSON that it holds in memory, but this may differ significantly from the corresponding input. Specifically, JSON numbers in the input are converted to IEEE 754 64-bit values, so loss of precision and other changes can result.  In addition, the regular jq parser will, in effect, ignore all but the last occurrence of duplicate keys within an object.
+**A**: Yes, but with the following caveats:
 
+* The regular jq parser will, in effect, ignore all but the last occurrence of duplicate keys within an object.
+
+* All versions of jq through 1.6 convert JSON numbers to IEEE 754 64-bit values, so loss of precision and other changes can result.  However, a commit dated Oct 21, 2019, ensures that the "external" format of numbers is preserved.
+  
 𝑸: Can jq be used as a JSON validator?
 
 **A**: Strictly speaking, no. Although jq is fairly strict about what it accepts as JSON, there is currently no "strict" mode, and jq will quietly accept some not-strictly-valid JSON texts, e.g. `00` is mapped to `0`.  See also the subsection on [numbers](https://github.com/stedolan/jq/wiki/FAQ#numbers) below.  However jq can be very helpful in pinpointing discrepancies from JSON.
