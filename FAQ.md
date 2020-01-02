@@ -81,9 +81,9 @@ If you have a recipe to share, please add it to the [[Installation]] page on thi
 
 **A**: Yes, but with the following caveats:
 
-* The regular jq parser will, in effect, ignore all but the last occurrence of duplicate keys within an object.
+* The regular jq parser in effect ignores all but the last occurrence of duplicate keys within an object.
 
-* All versions of jq through 1.6 convert JSON numbers to IEEE 754 64-bit values, so loss of precision and other changes can result.  However, a commit dated Oct 21, 2019, ensures that the "external" format of numbers is preserved.
+* All versions of jq through 1.6 convert JSON numbers to IEEE 754 64-bit values, so loss of precision and other changes can result.  A commit dated Oct 21, 2019, ensures that the "external" format of numbers is generally preserved except for superfluous leading 0s (e.g. `000` is treated as `0`).
   
 𝑸: Can jq be used as a JSON validator?
 
