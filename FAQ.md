@@ -774,11 +774,11 @@ For further details about using modules, see the jq manual and [Cookbook](https:
 
 𝑸: Why does jq convert floating-point integers (such as 2.0) to plain integers (2)? Why isn't the precision of numbers preserved?  
 
-**A**: The jq parser converts JSON numbers to IEEE 754 64-bit values.  The original JSON representation is lost. For numbers that are very large or very small in magnitude, the loss of precision will be significant.
+**A**: For releases up to and including 1.6, the jq parser converts JSON numbers to IEEE 754 64-bit values, and the original JSON representation is lost. For numbers that are very large or very small in magnitude, the loss of precision will be significant.  On Oct 21, 2019, a commit was made that generally ensures that the "external" representation is retained except for superfluous leading 0s.
 
 𝑸: Why do 1E1000 and `infinite` both print as 1.7976931348623157e+308 ? Why does `nan` print as `null`?
 
-**A**: The JSON number 1E1000 is represented internally as the IEEE 754 value for infinity, which prints as shown.  However, the jq expression `infinite == 1.7976931348623157e+308` returns `false`.  To test whether a jq numeric value is equal to `infinite`, you can use the filter `isinfinite`.  The jq filter `nan` evaluates to the IEEE value for NaN, which prints as `null`.
+**A**: For releases up to and including jq 1.6, the JSON number 1E1000 is represented internally as the IEEE 754 value for infinity, which prints as shown.  However, the jq expression `infinite == 1.7976931348623157e+308` returns `false`.  To test whether a jq numeric value is equal to `infinite`, you can use the filter `isinfinite`.  The jq filter `nan` evaluates to the IEEE value for NaN, which prints as `null`.
 
 
 
