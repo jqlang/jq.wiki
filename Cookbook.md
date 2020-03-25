@@ -54,13 +54,13 @@ def uniques(stream):
   | if $type == "string" then .key else .key|fromjson end ;
 ```
 
-As a bonus, by sorting by frequency, we have a `histogram` function:
+As a bonus, we have a `histogram` function:
 ```
-# Emit an array of [value, frequency] pairs, sorted by frequency
+# Emit an array of [value, frequency] pairs, sorted by value
 def histogram(stream):
   bag(stream)
   | bag_to_entries
-  | sort_by( [.value, .key])
+  | sort_by( .key )
   | map( [.key, .value] ) ;
 ```
 
