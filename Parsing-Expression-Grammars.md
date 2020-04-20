@@ -190,7 +190,7 @@ as follows:
 
 ```
 def evaluate:
-  | {remainder: .}
+  {remainder: .}
   | Expr.result
   | eval ;
 ```
