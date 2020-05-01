@@ -20,7 +20,7 @@ For delicacies too choice for the manual.
 * [List keys used in any object in a list](#list-keys-used-in-any-object-in-a-list)
 * [Include or import a module and call its functions](#include-or-import-a-module-and-call-its-functions)
 * [Remove adjacent matching elements from a list](#remove-adjacent-matching-elements-from-a-list)
-* [Parse ncdu output](#parse-ncdu-output)
+* [Parse ncdu output](#parse-ncdu-output-wip)
 
 ## Using `bag` to implement a sort-free version of `unique`
 
@@ -964,7 +964,7 @@ The bad news is that [the format](https://dev.yorhel.nl/ncdu/jsonfmt), while eff
 
 `jq 'walk(if type == "array" then . else (if type == "object" then {name: .name?} else (if type == "string" then . else null end) end) end) | walk(select(.?))'`
 
-I'm not quite sure what it's intended for, but that may be because I was more vauge in what I was asking for than I should have been. :shrug: It's a start though.
+I'm not quite sure what it's intended for, but that may be because I was more vauge in what I was asking for than I should have been. It's a start though.
 
 Currently I use ncdu's json files very simply with things like `cat fd.json | grep -i filename`. What would eventually be cool to do would be to write a set of scripts (possibly modules) so that it is possible to:
 
