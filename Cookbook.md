@@ -20,6 +20,7 @@ For delicacies too choice for the manual.
 * [List keys used in any object in a list](#list-keys-used-in-any-object-in-a-list)
 * [Include or import a module and call its functions](#include-or-import-a-module-and-call-its-functions)
 * [Remove adjacent matching elements from a list](#remove-adjacent-matching-elements-from-a-list)
+* [Parse ncdu output](#parse-ncdu-output)
 
 ## Using `bag` to implement a sort-free version of `unique`
 
@@ -940,3 +941,35 @@ def uniq(s):
     end;
     if .emit then $x else empty end);
 ```
+
+## Parse ncdu output (WIP)
+
+Personally, I make backups using the LABFD (Literally a Billion Flash Drives) technique (partly due to the sense of adventure, partly as a bad habit). This is not actually as terrible as it sounds if you remember to label your drives with their contents, but fragments of post-it notes can only do so much--some kind of browsable offline metadata archive would be ideal.
+
+For storing this metadata of a file tree, JSON is an excellent choice--The Jq manual page even notes this with an example schema under `recurse`:
+
+````jq
+{"name": "/", "children": [
+   {"name": "/bin", "children": [
+     {"name": "/bin/ls", "children": []},
+     {"name": "/bin/sh", "children": []}]},
+   {"name": "/home", "children": [
+     {"name": "/home/stephen", "children": [
+       {"name": "/home/stephen/jq", "children": []}]}]}]}
+````
+
+The good news is that there is already a widely available tool that can generate JSON trees like this: [ncdu](https://dev.yorhel.nl/ncdu). A single invocation incocation of `ncdu -eo fd02.json /mnt/fdrive02` Will make a comprehensive (albeit potentially large) listing of the entirety of said drive (complete with extended attributes!) that can then be browsed without access to the drive via `ncdu -ef fd02.json`.
+
+The bad news is that [the format](https://dev.yorhel.nl/ncdu/jsonfmt), while efficient, seems hard to parse. There is no easy way to discern files from folders (from what I can tell): files are objects, yet so is metadata. It makes for a challenge, for sure. I asked someone proficient in Jq for help on the ##linux IRC channel and got this:
+
+`jq 'walk(if type == "array" then . else (if type == "object" then {name: .name?} else (if type == "string" then . else null end) end) end) | walk(select(.?))'`
+
+I'm not quite sure what it's intended for, but that may be because I was more vauge in what I was asking for than I should have been. :shrug: It's a start though.
+
+Currently I use ncdu's json files very simply with things like `cat fd.json | grep -i filename`. What would eventually be cool to do would be to write a set of scripts (possibly modules) so that it is possible to:
+
+* Search for file names based on a regex and return JSON results containing full paths.
+* Query files based on other metadata (like `size < 8MIB`) or filter existing search results.
+* Systematically add other metadata for other purposes (I _think_ ncdu would happily ignore unknown fields anyway). For example, a `hash` field could be used to locate identical files, either within the same ncdu file or across multiple ones.
+
+TODO: work on this more (but feel free to add to it if you know more than me! :) )
