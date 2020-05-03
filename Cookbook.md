@@ -971,5 +971,32 @@ Currently I use ncdu's json files very simply with things like `cat fd.json | gr
 * Search for file names based on a regex and return JSON results containing full paths.
 * Query files based on other metadata (like `size < 8MIB`) or filter existing search results.
 * Systematically add other metadata for other purposes (I _think_ ncdu would happily ignore unknown fields anyway). For example, a `hash` field could be used to locate identical files, either within the same ncdu file or across multiple ones.
+* Add binary metadata as, for example, [z85](https://rfc.zeromq.org/spec/32/)-encoded lowres PNGs for image previews. Possibly excessive but cool.
+
+After some tinkering and 'borrowing' snippets from elsewhere, I now have this:
+
+````jq
+jq '.[3] | paths(scalars) as $p | [$p, getpath($p)]' -c
+````
+
+With the sample data this yields:
+
+````json
+[[0,"name"],"/media/harddrive"]
+[[0,"dsize"],4096]
+[[0,"asize"],422]
+[[0,"dev"],39123423]
+[[0,"ino"],29342345]
+[[1,"name"],"SomeFile"]
+[[1,"dsize"],32768]
+[[1,"asize"],32414]
+[[1,"ino"],91245479284]
+[[2,0,"name"],"EmptyDir"]
+[[2,0,"dsize"],4096]
+[[2,0,"asize"],10]
+[[2,0,"ino"],3924]
+````
+
+This is promising: The indexing is more explicit, and I _think_ that it's possibly to discern folders and files because the latter's first array always ends in a zero.  
 
 TODO: work on this more (but feel free to add to it if you know more than me! :) )
