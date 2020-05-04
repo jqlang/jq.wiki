@@ -997,6 +997,32 @@ With the sample data this yields:
 [[2,0,"ino"],3924]
 ````
 
-This is promising: The indexing is more explicit, and I _think_ that it's possibly to discern folders and files because the latter's first array always ends in a zero.  
+This is promising: The indexing is more explicit, and I _think_ that it's possibly to discern folders and files because the latter's first array always ends in a zero.
+
+Another improvment:
+
+``jq
+jq '.[3] | paths(scalars) as $p | [$p, getpath($p)] | [ .[0][0:-1],.[0][-1], .[1] ]' -c
+``
+
+Yields:
+
+````
+[[0],"name","/media/harddrive"]
+[[0],"dsize",4096]
+[[0],"asize",422]
+[[0],"dev",39123423]
+[[0],"ino",29342345]
+[[1],"name","SomeFile"]
+[[1],"dsize",32768]
+[[1],"asize",32414]
+[[1],"ino",91245479284]
+[[2,0],"name","EmptyDir"]
+[[2,0],"dsize",4096]
+[[2,0],"asize",10]
+[[2,0],"ino",3924]
+````
+
+Now the index/level information is all in one array.
 
 TODO: work on this more (but feel free to add to it if you know more than me! :) )
