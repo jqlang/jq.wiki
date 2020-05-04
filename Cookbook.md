@@ -976,7 +976,9 @@ Currently I use ncdu's json files very simply with things like `cat fd.json | gr
 After some tinkering and 'borrowing' snippets from elsewhere, I now have this:
 
 ````jq
-jq '.[3] | paths(scalars) as $p | [$p, getpath($p)]' -c
+jq '.[3]\
+  | paths(scalars) as $p\
+  | [$p, getpath($p)]' -c
 ````
 
 With the sample data this yields:
@@ -1002,7 +1004,10 @@ This is promising: The indexing is more explicit, and I _think_ that it's possib
 Another improvment:
 
 ````jq
-jq '.[3] | paths(scalars) as $p | [$p, getpath($p)] | [ .[0][0:-1],.[0][-1], .[1] ]' -c
+jq '.[3] \
+  | paths(scalars) as $p \
+  | [$p, getpath($p)] \
+  | [ .[0][0:-1], .[0][-1], .[1] ]' -c
 ````
 
 Yields:
