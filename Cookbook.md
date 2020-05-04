@@ -1030,4 +1030,23 @@ Yields:
 
 Now the index/level information is all in one array.
 
+Edit: with more IRC help, now each entry is in a single object:
+
+````jq
+jq '[.[3] \
+  | paths(scalars) as $p \
+  | [$p, getpath($p)] \
+  | { keys: .[0][0:-1], ( .[0][-1] ): ( .[1] ) }] \
+  | group_by(.keys) \
+  | reduce . as $x (.[]; add)'
+````
+
+Yields:
+
+````json
+{"keys":[0],"name":"/media/harddrive","dsize":4096,"asize":422,"dev":39123423,"ino":29342345}
+{"keys":[1],"name":"SomeFile","dsize":32768,"asize":32414,"ino":91245479284}
+{"keys":[2,0],"name":"EmptyDir","dsize":4096,"asize":10,"ino":3924}
+````
+
 TODO: work on this more (but feel free to add to it if you know more than me! :) )
