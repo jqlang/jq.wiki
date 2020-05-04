@@ -1001,13 +1001,13 @@ This is promising: The indexing is more explicit, and I _think_ that it's possib
 
 Another improvment:
 
-``jq
+````jq
 jq '.[3] | paths(scalars) as $p | [$p, getpath($p)] | [ .[0][0:-1],.[0][-1], .[1] ]' -c
-``
+````
 
 Yields:
 
-````
+````json
 [[0],"name","/media/harddrive"]
 [[0],"dsize",4096]
 [[0],"asize",422]
