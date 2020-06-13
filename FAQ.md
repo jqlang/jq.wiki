@@ -85,8 +85,10 @@ If you have a recipe to share, please add it to the [[Installation]] page on thi
 
 * All versions of jq through 1.6 convert JSON numbers to IEEE 754 64-bit values, so loss of precision and other changes can result.  A commit dated Oct 21, 2019, ensures that the "external" format of numbers expressed without using exponential notation is generally preserved except for superfluous leading 0s (e.g. `000` is treated as `0`).  For example:
 
-```jqMaster -M -nc '123456789123456789123456789123456789123456789123456789.0000|[.,tostring]'
-[123456789123456789123456789123456789123456789123456789.0000,"123456789123456789123456789123456789123456789123456789.0000"]
+```
+jqMaster -M -n '123456789123456789123456789123456789123456789123456789.0000|[.,tostring]'
+123456789123456789123456789123456789123456789123456789.0000
+"123456789123456789123456789123456789123456789123456789.0000"
 ```
   
 𝑸: Can jq be used as a JSON validator?
