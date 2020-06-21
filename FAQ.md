@@ -1073,7 +1073,8 @@ See also https://github.com/stedolan/jq/releases
 produces the stream: "a" "b". In jq 1.4 and later, the ordering is preserved.  Note that `keys/0` sorts the keys; to avoid this, `keys_unsorted` was introduced in jq 1.5.
 
 𝑸: In which version was the abbreviation `{$x}` for `{"x": $x}` introduced?
-A: Version 1.5
+
+**A**: Version 1.5
 
 𝑸: What alternatives are there to `.["key"]` for accessing the value of a key?
 
