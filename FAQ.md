@@ -708,12 +708,17 @@ The second additional technique that is available with jq 1.5 or later uses the 
 
     jq -R '. as $line | try fromjson catch $line'
 
-Here is an example using the `inputs` filter, which allows the JSON text to be spread over multiple lines:
+Here is an example using the `inputs` filter, which allows the JSON text to be spread over multiple lines. It could thus be used with a comma-delimited stream of JSON values with the delimiting commas are not followed by a JSON value on the same line:
 
 ```
-def handle: inputs | [., "length is \(length)"] ;
-def process: try handle catch ("Failed", process) ;
-process
+# This is a variant of the built-in `recurse/1`:
+def iterate(f): def r: f | (., r); r;
+
+iterate(inputs?) | length
+```
+Here is another example using `iterate/1`, showing how you can also get some information about the location of the non-JSON:
+``` 
+iterate(try (inputs | [., "length is \(length)"]) catch "Failed at \(input_line_number)" )
 ```
 
 Note that **when `inputs` is used to read a file, jq should normally be invoked with the -n command-line option**.
