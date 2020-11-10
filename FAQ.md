@@ -121,11 +121,11 @@ You can browse jq questions at http://stackoverflow.com/questions/tagged/jq or g
 
 **A**: The basic form for accessing the value of a key is `.["KEYNAME"]` where "KEYNAME" is any valid JSON string, but recent versions of jq also allow `."KEYNAME"`.  
 
-Using the basic form might require explicit use of the pipe symbol, as in `.["a-b"]|.["x-y"]`, but this can be abbreviated to `.["a-b"]["x-y"]`.
+Using the basic form might require explicit use of the pipe symbol, as in `.["a-b"]|.["x-y"]`, but this can be abbreviated to `.["a-b"]["x-y"]` assuming that it is a terminating expression (i.e., the last component of a pipeline). 
 
-In fact, if the expression `E | .[F]` is valid, then it can be abbreviated to `(E)[F]`, or even `E[F]` if `E` is sufficiently simple, e.g. if E is a jq identifier or a dot-separated string of such identifiers.  A jq identifier is an alphanumeric string beginning with an alphabetic character, where "alphabetic character" here includes the underscore (`_`).
+In fact, if the expression `E | .[F]` is valid and terminating, then it can be abbreviated to `(E)[F]`, or even `E[F]` if `E` is sufficiently simple, e.g. if E is a jq identifier or a dot-separated string of such identifiers.  A jq identifier is an alphanumeric string beginning with an alphabetic character, where "alphabetic character" here includes the underscore (`_`).
 
-Applying these rules, it is apparent that `.a | .["$"]` can be abbreviated to `.a["$"]`. However, there is no rule allowing `.a.["$"]`, which is thus syntactically invalid. 
+Applying these rules, it is apparent that `.a | .["$"]` can be abbreviated to `.a["$"]` provided it is a terminating expression. Since there is no rule allowing `.a.["$"]`, it is syntactically invalid, at least in jq 1.6 and before. 
 
 𝑸: How can "in-place" editing of a JSON file be accomplished? What is jq's equivalent of `sed -i`?
 
