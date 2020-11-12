@@ -107,6 +107,9 @@ For a full listing of keywords and other details, see [Keywords](https://github.
 
 **A**: `map_values(E)` sometimes produces incorrect results if E contains `?`, e.g. if E is `tostring? // null`
 
+If the builtin def of `map_values` is not working, you could redefine it as: 
+`def map_values(f): with_entries(.value = (.value|f));`
+
 ### General Questions
 
 𝑸: Where can I get additional help?
