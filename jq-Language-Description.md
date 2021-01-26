@@ -821,11 +821,12 @@ Keywords:
  - `else`
  - `end`
  - `foreach`
+ - `if`
  - `import`
  - `include`
- - `if`
  - `label`
  - `module`
  - `or`
  - `reduce`
+ - `then`
  - `try`
