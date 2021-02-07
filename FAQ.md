@@ -2,6 +2,7 @@
 
 * [FAQ and Wiki Authors](#faq-and-wiki-authors)
 * [Installation](#installation)
+* [Troubleshooting](#troubleshooting)
 * [Caveats](#caveats)
     + [Bugs](#bugs)
 * [General Questions](#general-questions)
@@ -75,6 +76,26 @@ If you have a recipe to share, please add it to the [[Installation]] page on thi
 𝑸: Are there any complete recipes for installing jq from source?
 
 **A**: See the main [README](https://github.com/stedolan/jq/blob/master/README.md) for jq, and the [[Installation]] wiki page.
+
+### Troubleshooting
+
+For installation-related questions, see the `Installation` section above.
+
+𝑸: I have installed jq but am unable to run it. Why?
+
+**A**: Try running `jq --version` giving the full path. In a Mac or Linux or similar environment, check that the binary file is executable.
+   
+𝑸: My JSON is valid but I am getting an error message beginning "jq: error:". What is wrong?
+
+**A**: First check whether there is a file named jq in your HOME directory (~/jq).
+If there is, then see if the problem can be resolved by renaming it, or check that it contains valid JSON, e.g. by running `jq -n empty ~/jq`.
+
+𝑸: My file contains valid JSON, so why does jq give the error message: "parse error: Invalid numeric literal at EOF at line 1 ..."
+
+**A**: The encoding of the file might not be valid for JSON text, which is defined as a sequence of Unicode code points. jq currently requires the text be encoded as UTF-8 (and therefore allows ASCII). Note that the default encoding used in PowerShell when redirecting terminal output to a file is UTF-16. If you need to convert from one encoding to another, consider using iconv, or if you are using Windows, try pasting your JSON into Notepad and saving the file as a UTF-8 file.
+
+If your shell has the `file` command, then you can check the encoding of the file
+by running `file MYFILE.json`
 
 ### Caveats
 𝑸: Is . really a JSON pretty-printer?
@@ -179,10 +200,7 @@ TZ=EST jq1.6 -cn 'now|strflocaltime("%Y-%m-%dT%H:%M:%S EST")'
 TZ=Asia/Shanghai jq1.6 -nr '1543200371|strflocaltime("%Y-%m-%dT%H:%M:%S %Z")'
 2018-11-26T10:46:11 CST
 ```
-𝑸: My file contains valid JSON, so why does jq give the error message: "parse error: Invalid numeric literal at EOF at line 1 ..."
 
-**A**: The encoding of the file might not be valid for JSON text, which is defined as a sequence of Unicode code points. jq currently requires the text be encoded as UTF-8 (and therefore allows ASCII). Note that the default encoding used in PowerShell when redirecting terminal output to a file is UTF-16.
-If you need to convert from one encoding to another, consider using `iconv`, or if you are using Windows, try pasting your JSON into Notepad and saving the file as a UTF-8 file. 
 
 𝑸: How can I "zip" two arrays together?  Why doesn't jq have a "zip" function for zipping together two arrays?
 
