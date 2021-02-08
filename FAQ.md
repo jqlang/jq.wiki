@@ -1350,7 +1350,7 @@ produces:
 { "a" : 1 }
 ```
 
-For further information, see http://deron.meranda.us/python/demjson/
+For further information, see https://pypi.org/project/demjson/
 
 ##### json5
 
