@@ -955,6 +955,9 @@ produces (1, 2)
 See also the jq [[Cookbook]] and [[How-to:-Avoid-Pitfalls]].
 
 #### Editor Bindings
+𝑸: What bindings are available for emacs?
+
+**A**: https://melpa.org/#/jq-mode
 
 𝑸: What bindings are available for vim?
 
