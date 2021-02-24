@@ -176,6 +176,18 @@ For example:
 
 If concurrency is an issue, you will probably want to use `flock` or `chflags uchg`.
 
+𝑸: Given an array, A, and a filter, f, what is an efficient way to find the least integer, $i,
+such that (A[$i]|f) == $x?
+
+***A***: With the following stream-oriented filter, you would write: `index_by(A[]; f == $x)`
+on the understanding that null is returned if there is no such $i.
+```
+# For compatibility with index/1, index_by returns null if f is always falsey.
+def index_by(stream; f):
+  label $out
+  | foreach stream as $s (-1; .+1; if ($s|f) then ., break $out else empty end) // null;
+```
+
 𝑸: Given an array, A, containing an item, X, how can I find the least index of X in A? Why does `[[1]] | index([1])` return null rather than 0? Why does `[1,2] | index([1,2])` return 0 rather than null?
 
 **A**:  The simplest uniform method for finding the least index of X in an array is to query for [X] rather than X itself, that is: `index([X])`.  
