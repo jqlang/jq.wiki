@@ -1215,6 +1215,15 @@ If your jq does not have `walk/1`, simply include its definition (search for 'de
 
 **A**: jq uses the PCRE mode of the Oniguruma regex engine.  A copy of the relevant authoritative documentation is at [[Docs-for-Oniguruma-Regular-Expressions-(RE.txt)]]; the "master" version is at [RE](https://raw.githubusercontent.com/kkos/oniguruma/master/doc/RE).
 
+𝑸: How can I tell which version of Oniguruma has been included in a particular jq executable?
+
+***A***: On a Mac, using lldb:
+```
+$ lldb jq
+b main
+run
+p (char*) onig_version()
+```
 𝑸: How are named capture variables used?
 
 **A**: Here are three examples. It is assumed in all cases that the shell allows single quotation marks to be used for quoting a string.
