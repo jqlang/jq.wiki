@@ -1213,7 +1213,7 @@ If your jq does not have `walk/1`, simply include its definition (search for 'de
 
 𝑸: Where is the regex (regular expression) documentation?
 
-**A**: jq uses the PCRE mode of the Oniguruma regex engine.  A copy of the relevant authoritative documentation is at [[Docs-for-Oniguruma-Regular-Expressions-(RE.txt)]]; the "master" version is at [RE](https://raw.githubusercontent.com/kkos/oniguruma/master/doc/RE).
+**A**: jq uses the PCRE mode of the Oniguruma regex engine. The "master" version of the user documentation for the Oniguruma library is at [RE](https://raw.githubusercontent.com/kkos/oniguruma/master/doc/RE). A still-useful "snapshot" of this documentation is at [[Docs-for-Oniguruma-Regular-Expressions-(RE.txt)]].  See the following question about determining the version of the Oniguruma engine that has been included with a particular jq executable.
 
 𝑸: How can I tell which version of Oniguruma has been included in a particular jq executable?
 
@@ -1224,6 +1224,9 @@ b main
 run
 p (char*) onig_version()
 ```
+
+Using gdb, the debug commands are the same, but on a Mac, you may wish to run gdb under `sudo` to avoid "code sign" issues.
+
 𝑸: How are named capture variables used?
 
 **A**: Here are three examples. It is assumed in all cases that the shell allows single quotation marks to be used for quoting a string.
