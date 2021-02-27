@@ -1,5 +1,7 @@
 The home page for the Oniguruma user documentation is https://github.com/kkos/oniguruma/blob/master/doc/RE
 
+The copyright notice is at https://github.com/kkos/oniguruma/blob/master/COPYING
+
 The following is a snapshot of the RE documentation as of September 2007.  Your version of jq most probably incorporates a more recent version of the Oniguruma library.
 
 ```
