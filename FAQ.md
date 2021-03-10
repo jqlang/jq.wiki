@@ -1071,7 +1071,7 @@ Here, the first argument of the function call is the column name.
 **A**: It may be possible to convert the objects to JSON using `json5` (https://github.com/json5/json5), about which some further details are given below. Consider also using the `JSON.stringify()` function of your favorite JavaScript interpreter.
 
 
-𝑸:: What other jq-related projects are there?
+𝑸: What other jq-related projects are there?
 
 **A**:
 * https://github.com/fiatjaf/awesome-jq - a curated list of awesome jq tools and resources.
@@ -1098,7 +1098,7 @@ Note also that on Windows, `echo` is different from on other platforms. In short
 
 In the following:
 * **"1.4+"** refers to a sufficiently recent version of jq since the release of Version 1.4.
-* **"all versions"** refers to versions 1.3, 1.4, and 1.4+
+* **"all versions"** refers to versions 1.3 and later.
 
 𝑸: Is there a NEWS or Changelog file that documents when a particular feature was released?
 
