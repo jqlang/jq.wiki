@@ -1014,6 +1014,10 @@ See also the jq [[Cookbook]] and [[How-to:-Avoid-Pitfalls]].
 
 **A**: https://github.com/fiatjaf/jq-web - actually, a wrapper around a emscripten-compiled jq.
 
+𝑸: What language bindings are available for Perl?
+
+**A**: https://github.com/dxma/perl5-json-jq
+
 #### SQLite Bindings
 
 𝑸: What bindings are available for SQLite?
