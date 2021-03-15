@@ -1,4 +1,8 @@
-Since version 1.5 jq has a [library module system](https://stedolan.github.io/jq/manual/#Modules). Modules can be used with directive `import` or `include` from a search path. By now there is no common repository of jq modules and no official package manager to install jq modules. Both are discussed in the following issues:
+jq has a [library module system](https://stedolan.github.io/jq/manual/#Modules), which was introduced in version 1.5. 
+
+(A jq module is essentially a file that consists only of jq filter definitions (`def`s) and/or module directives for including (`include`) or importing (`import`) other modules.  See the link in the previous paragraph for further details.)
+
+Currently, there is no common repository of jq modules, nor is there an official jq package manager, but this page provides a listing of some jq modules and further information about package managers.  See also the following "issues" pages:
 
 * [*List of publicly released modules?*](https://github.com/stedolan/jq/issues/535)
 * [*Enhancement request: integrated package manager*](https://github.com/stedolan/jq/issues/491)
