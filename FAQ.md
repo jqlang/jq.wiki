@@ -560,7 +560,7 @@ There are alternatives that may be (very marginally) more efficient. Assuming th
 
 𝑸: How can I strip off those pesky double-quotation marks?
 
-**A**: To output top-level strings without quotation marks, consider using the "-r" (`--raw-output`) option of the jq command.  Often this option together with string interpolation, `join/1`, or `@tsv` can be used to achieve the desired effect.  If you want to remove the quotations marks while retaining the two-character sequence `\n` retained for embedded newlines, you might wish to use the -r option om conjunction with `gsub("\n"; "\\n")`.
+**A**: To output top-level strings without quotation marks, consider using the "-r" (`--raw-output`) option of the jq command.  Often this option together with string interpolation, `join/1`, or `@tsv` can be used to achieve the desired effect.  If you want to remove the quotations marks while retaining the two-character sequence `\n` for embedded newlines, you might wish to use the -r option in conjunction with `gsub("\n"; "\\n")`.
 
 Within a jq program, if s is a string that has outer quotation marks (e.g. "\"abc\"") then using a sufficiently recent version of jq, `s[1:-1]` will do the job; otherwise try `s | s[1:length-1]`.  
 
