@@ -62,3 +62,5 @@ Some links for OS X cross-compilation (no endorsement implied):
  - https://github.com/tpoechtrager/osxcross
 
 For debugging cross-compiled Windows executables there is https://github.com/rainers/cv2pdb; see also http://blog.morlad.at/blah/mingw_postmortem.
+
+For alternative way to cross-compile on a platform, the perl5 binding author has made a CMakeList.txt - https://github.com/dxma/perl5-alien-libjq/blob/master/jq/CMakeLists.txt. It is lack of certain feature support, such as dev version auto-fetch, distribution bundle, but can be used to make the executable itself and underlying dynamic/static library.
