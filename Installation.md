@@ -185,9 +185,9 @@ RUN wget --no-check-certificate https://raw.githubusercontent.com/stedolan/jq/ma
 The perl5 binding author has made it possible to compile jq from source using CMake. Both jq executable and static/dynamic library can be made via following steps:
 
    1. Install CMake latest executable binary on your host, add cmake command into PATH.
-   1. Download and extract jq latest source code into a local folder.
-   1. [not required for jq version >= 1.6] Download and extract oniguruma latest source code into $jq-<version>/modules/oniguruma. This is exact the same folder structure as in jq version 1.6 where oniguruma source is bundled together.
-   1. Clone/Download https://github.com/dxma/perl5-alien-libjq and copy all the files within the jq subfolder into $jq-<version> directory. They are all required things for CMake.
+   1. Download and extract jq latest source code into a local folder - $jq-version/.
+   1. [not required for jq version >= 1.6] Download and extract oniguruma latest source code into $jq-version/modules/oniguruma. This is exact the same folder structure as in jq version 1.6 where oniguruma source is bundled together.
+   1. Clone/Download https://github.com/dxma/perl5-alien-libjq and copy all the files within the jq subfolder into $jq-version/ directory. They are all required things for CMake.
    1. Execute cmake command with needed options. Nearly all options have the same name as in autoconf. A sample call can be found within the perl5 package - https://github.com/dxma/perl5-alien-libjq/blob/master/alienfile#L34
 
 Note the CMake support is still work in progress: such as MSVC support on Windows, jq document generation and other internal dev options. Check the latest copy of https://github.com/dxma/perl5-alien-libjq/blob/master/jq/CMakeLists.txt for 'TODO' and 'NOTE'.
