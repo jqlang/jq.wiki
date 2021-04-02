@@ -1136,7 +1136,7 @@ produces the stream: "a" "b". In jq 1.4 and later, the ordering is preserved.  N
 ```
 def equals_ignoring_case($t):
   def quote: gsub("(?<a>[|\\\\{}[\\]^$+*?.])"; "\\\(.a)");
-  test( $t|quote; "i");
+  test( "^\($t|quote)$"; "i");
 ```
 
 For regex matches, use the "i" flag with one of the regex filters available in jq 1.4+. 
