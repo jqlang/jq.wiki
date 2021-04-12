@@ -188,6 +188,8 @@ def index_by(stream; f):
   | foreach stream as $s (-1; .+1; if ($s|f) then ., break $out else empty end) // null;
 ```
 
+Note that `A | map(f) | index($x)` might differ from `index_by(A[]; f == $x)` because f might not always evaluate to a single JSON entity at every item in the array A.
+
 𝑸: Given an array, A, containing an item, X, how can I find the least index of X in A? Why does `[[1]] | index([1])` return null rather than 0? Why does `[1,2] | index([1,2])` return 0 rather than null?
 
 **A**:  The simplest uniform method for finding the least index of X in an array is to query for [X] rather than X itself, that is: `index([X])`.  
@@ -195,6 +197,8 @@ def index_by(stream; f):
 By contrast, the filter `index([1,2])` attempts to find `[1,2]` as a subsequence of contiguous items in the input array.  This is for uniformity with the behavior of `t | index(s)` where s and t are strings.
 
 If X is not an array, then `index([X])` may be abbreviated to `index(X)`.
+
+Since `index/1` is implemented in a computationally inefficient manner, writing `index_by(A[]; . == X)` may be preferable to writing `A | index([X])` under certain circumstances.
 
 𝑸: Which date-time functions are sensitive to environment variables?
 
