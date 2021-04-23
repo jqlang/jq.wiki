@@ -124,6 +124,14 @@ For a full listing of keywords and other details, see [Keywords](https://github.
 
 
 #### Bugs
+𝑸: Why does `implode` sometimes raise an assertion violation error?
+
+**A**: `implode` relies on assertions to detect and report errors.  For example:
+```
+jq -n '[-2] | implode'
+Assertion failed: (codepoint >= 0 && codepoint <= 0x10FFFF), function jvp_utf8_encode, file src/jv_unicode.c, line 101.
+```
+
 𝑸: What bugs were introduced in jq 1.6?
 
 **A**: `map_values(E)` sometimes produces incorrect results if E contains `?`, e.g. if E is `tostring? // null`
