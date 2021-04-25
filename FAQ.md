@@ -711,7 +711,7 @@ CSV files are trickier, firstly because there are several "standards", and secon
 
 One option is to use the "csv2json" program at https://github.com/fadado/CSV; this is both very fast and quite tolerant. Each CSV record in the input is converted into a JSON array except that by default, empty records in the input produce a JSON `null` value.
 
-Consider also using [cq](https://fadado.github.io/jqt/data.html#querying-data-files) for querying CSV; this package also supports YAML files. For more about YAML, see the Question about YAML elsewhere on this page, and similarly for HTML and TOML.
+Consider also using [cq](https://fadado.github.io/jqt/data.html#querying-data-files) and/or [jc](https://kellyjonbrazil.github.io/jc) for querying CSV; these packages also support YAML files. For more about YAML, see the Question about YAML elsewhere on this page, and similarly for HTML and TOML.
 
 Note that the kislyuk version of `yq` (https://github.com/kislyuk/yq) also includes an executable, `xq`, for handling XML.
 
