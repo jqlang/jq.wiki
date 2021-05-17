@@ -976,7 +976,9 @@ produces (1, 2)
 * "jq is sed for JSON": https://robots.thoughtbot.com/jq-is-sed-for-json
 * "jq for parsing JSON": http://www.compciv.org/recipes/cli/jq-for-parsing-json/
 
-See also the jq [[Cookbook]], [[How-to:-Avoid-Pitfalls]], and the examples at [Rosettacode.org](https://rosettacode.org/wiki/Category:Jq).
+See also the jq [[Cookbook]], 
+the [jq Language Description](https://github.com/stedolan/jq/wiki/jq-Language-Description),
+[[How-to:-Avoid-Pitfalls]], and the examples at [Rosettacode.org](https://rosettacode.org/wiki/Category:Jq).
 
 #### Editor Bindings
 𝑸: What bindings are available for emacs?
