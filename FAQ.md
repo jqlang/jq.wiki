@@ -421,13 +421,15 @@ Note that `walk` was only introduced as a builtin after jq 1.5 was released.  If
 ````
 # Apply f to composite entities recursively, and to atoms
 def walk(f):
-  . as $in
-  | if type == "object" then
-      reduce keys_unsorted[] as $key
-        ( {}; . + { ($key):  ($in[$key] | walk(f)) } ) | f
-  elif type == "array" then map( walk(f) ) | f
-  else f
-  end;
+  def w:
+    if type == "object"
+    then . as $in
+    | reduce keys[] as $key
+        ( {}; . + { ($key):  ($in[$key] | w) } ) | f
+    elif type == "array" then map( w ) | f
+    else f
+    end;
+  w;
 ````
 
 𝑸: How can I select a specific set of key-value pairs from a JSON object?  How can I use one object as a template for querying another? How can I delete keys from an embedded object?
