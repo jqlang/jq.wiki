@@ -1334,7 +1334,9 @@ Invocation:
 
     jq -n --stream -f program.jq input.json
 
-See the [jq Cookbook](https://github.com/stedolan/jq/wiki/Cookbook#processing-huge-json-texts) for further examples, and the jq manual for further details.
+The [jq Cookbook](https://github.com/stedolan/jq/wiki/Cookbook#processing-huge-json-texts) and the article
+[Handling Large JSON Files with Streaming](http://subtxt.in/library-data/2016/03/28/json_stream_jq) have
+further examples. See the jq manual for further details.  
 
 ### Processing not-quite-valid JSON
 
