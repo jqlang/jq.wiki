@@ -1,5 +1,8 @@
 The "Download" page for jq at http://stedolan.github.io/jq/download/ also includes instructions for installing jq from source.  Downloads are also available from https://github.com/stedolan/jq/releases, and the [FAQ](https://github.com/stedolan/jq/wiki/FAQ) includes supplementary information about installing jq.  
 
+For details about using 0install (Zero Install) to install jq, see 
+https://roscidus.com/0mirror/feeds/https/apps.0install.net/utils%23jq.xml/feed.html
+
 The above-mentioned resources should be regarded as the primary points of reference regarding installation of jq.
 
 See also https://repology.org/metapackage/jq/versions
@@ -191,4 +194,3 @@ The perl5 binding author has made it possible to compile jq from source using CM
    1. Execute cmake command with needed options. Nearly all options have the same name as in autoconf. A sample call can be found within the perl5 package - https://github.com/dxma/perl5-alien-libjq/blob/master/alienfile#L34
 
 Note the CMake support is still work in progress: such as MSVC support on Windows, jq document generation and other internal dev options. Check the latest copy of https://github.com/dxma/perl5-alien-libjq/blob/master/jq/CMakeLists.txt for 'TODO' and 'NOTE'.
-
