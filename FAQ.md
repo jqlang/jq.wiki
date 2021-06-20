@@ -51,7 +51,7 @@
 
 𝑸: What versions of jq are available using `0install` ("Zero Install")?  On what platforms?
 
-**A** See https://apps.0install.net/utils/jq.xml
+**A**: See https://apps.0install.net/utils/jq.xml
 
 𝑸: I have just upgraded jq while retaining a previous version, which was working properly before the upgrade.  Now, however, when running the previous version, I get the error message:
 
