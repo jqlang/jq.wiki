@@ -49,6 +49,10 @@
 
 **A**: A wide range of versions of jq are available as jq.exe files from Appveyor.  See the [Installation](Installation#windows-using-appveyor) page for further details.
 
+𝑸: What versions of jq are available using `0install` ("Zero Install")?  On what platforms?
+
+**A** See https://apps.0install.net/utils/jq.xml
+
 𝑸: I have just upgraded jq while retaining a previous version, which was working properly before the upgrade.  Now, however, when running the previous version, I get the error message:
 
 > dyld: Library not loaded: /usr/local/opt/oniguruma/lib/libonig.4.dylib
