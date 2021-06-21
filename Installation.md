@@ -11,12 +11,33 @@ Below are some "recipes", such as using Homebrew, or building from source.
 
 ****Note:**** If `make` fails because of ruby or python, try running `configure` with the `--disable-docs` command-line option.
 
+* [0install] (#0install)
 * [MacOS](#macos)
 * [Build from source](#or-build-from-source)
 * [Windows with choco](#windows-with-choco)
 * [Windows using Appveyor](#windows-using-appveyor)
 * [Windows 10 using linuxbrew](#windows-10-using-linuxbrew)
 * [With Docker](#with-docker)
+
+## 0install
+
+A convenient way to install one or more versions of jq on Linux, Windows or MacOS is to use "Zero Install".
+
+Assuming 0install itself has already been installed and that ~/bin/jq does not yet exist, the most recent version of jq 
+known to 0install can be installed by running:
+
+    0install add jq https://apps.0install.net/utils/jq.xml
+
+To add a particular version, say jq 1.4, you could use the incantation:
+
+    0install add --version=1.4 jq1.4 https://apps.0install.net/utils/jq.xml
+
+There are various ways to install 0install itself.  For example, at a bash or similar prompt, you could run:
+
+    curl -O https://get.0install.net/0install.sh && chmod +x 0install.sh
+    ./0install.sh
+
+and then follow the directions.  For further details, enter the above jq.xml URL in your browser.
 
 ## MacOS
 
