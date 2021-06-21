@@ -1,8 +1,5 @@
 The "Download" page for jq at http://stedolan.github.io/jq/download/ also includes instructions for installing jq from source.  Downloads are also available from https://github.com/stedolan/jq/releases, and the [FAQ](https://github.com/stedolan/jq/wiki/FAQ) includes supplementary information about installing jq.  
 
-For details about using 0install (Zero Install) to install jq, see 
-https://roscidus.com/0mirror/feeds/https/apps.0install.net/utils%23jq.xml/feed.html
-
 The above-mentioned resources should be regarded as the primary points of reference regarding installation of jq.
 
 See also https://repology.org/metapackage/jq/versions
@@ -11,17 +8,18 @@ Below are some "recipes", such as using Homebrew, or building from source.
 
 ****Note:**** If `make` fails because of ruby or python, try running `configure` with the `--disable-docs` command-line option.
 
-* [0install] (#0install)
+* [Zero Install] (#zero-install)
 * [MacOS](#macos)
-* [Build from source](#or-build-from-source)
+* [Build from source](#build-from-source)
 * [Windows with choco](#windows-with-choco)
 * [Windows using Appveyor](#windows-using-appveyor)
-* [Windows 10 using linuxbrew](#windows-10-using-linuxbrew)
+* [Windows 10 using homebrew](#windows-10-using-homebrew)
 * [With Docker](#with-docker)
 
-## 0install
 
-A convenient way to install one or more versions of jq on Linux, Windows or MacOS is to use "Zero Install".
+## Zero Install
+
+A convenient way to install one or more versions of jq on Linux, Windows or MacOS is to use 0install ("Zero Install").
 
 Assuming 0install itself has already been installed and that ~/bin/jq does not yet exist, the most recent version of jq 
 known to 0install can be installed by running:
@@ -37,7 +35,9 @@ There are various ways to install 0install itself.  For example, at a bash or si
     curl -O https://get.0install.net/0install.sh && chmod +x 0install.sh
     ./0install.sh
 
-and then follow the directions.  For further details, enter the above jq.xml URL in your browser.
+and then follow the directions.  For further details about which versions of jq are available via 0install, enter the above jq.xml URL in your browser.
+See also 
+https://roscidus.com/0mirror/feeds/https/apps.0install.net/utils%23jq.xml/feed.html
 
 ## MacOS
 
@@ -178,12 +178,12 @@ Then click on the version you want, or click on “LATEST BUILD”.
 
 Next, depending on whether you want a 32-bit or 64-bit version, click on one of the links under "JOB NAME", and then click on the "ARTIFACTS" link. 
 
-## Windows 10 using linuxbrew
+## Windows 10 using homebrew
 
 In brief:
 
 1) Install bash for Windows 10
-2) Install linuxbrew (http://linuxbrew.sh)
+2) Install homebrew for Linux (http://homebrew.sh)
 3) In a bash window, run: `brew install jq`
 
 ## With Docker
