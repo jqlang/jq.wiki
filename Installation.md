@@ -2,7 +2,7 @@ The "Download" page for jq at http://stedolan.github.io/jq/download/ also includ
 
 The above-mentioned resources should be regarded as the primary points of reference regarding installation of jq.
 
-The "version manager" asdf (https://asdf-vm.com/#/core-manage-asdf) can also be used for installation in Linux and MacOS environments.
+The asdf "version manager" ("one version manager to rule them all" - https://asdf-vm.com/#/core-manage-asdf) can also be used for installation in Linux and MacOS environments.
 
 See also https://repology.org/metapackage/jq/versions
 
