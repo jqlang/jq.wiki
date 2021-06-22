@@ -8,7 +8,7 @@ Below are some "recipes", such as using Homebrew, or building from source.
 
 ****Note:**** If `make` fails because of ruby or python, try running `configure` with the `--disable-docs` command-line option.
 
-* [Zero Install] (#zero-install)
+* [Zero Install](#zero-install)
 * [MacOS](#macos)
 * [Build from source](#build-from-source)
 * [Windows with choco](#windows-with-choco)
