@@ -761,7 +761,7 @@ foreach (inputs, null) as $line
 
 In jq 1.5 there is a `--stream` option that enables a streaming JSON parser, which allows huge JSON texts to be processed without requiring the entire JSON text to be read into memory.
 
-The jq FAQ shows how to use the jq streaming parser to convert a top-level JSON array into a stream of its elements.
+The [jq FAQ](https://github.com/stedolan/jq/wiki/FAQ#streaming-json-parser) show how to use the jq streaming parser to convert a top-level JSON array into a stream of its elements.
 
 In the following, we consider three other examples:
 
