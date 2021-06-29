@@ -987,6 +987,10 @@ the [jq Language Description](https://github.com/stedolan/jq/wiki/jq-Language-De
 [[How-to:-Avoid-Pitfalls]], and the examples at [Rosettacode.org](https://rosettacode.org/wiki/Category:Jq).
 
 #### Editor Bindings
+𝑸: What bindings are available for Atom?
+
+**A**: https://atom.io/packages/language-jq
+
 𝑸: What bindings are available for emacs?
 
 **A**: https://melpa.org/#/jq-mode
