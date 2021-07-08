@@ -976,9 +976,9 @@ Currently I use ncdu's json files very simply with things like `cat fd.json | gr
 After some tinkering and 'borrowing' snippets from elsewhere, I now have this:
 
 ````jq
-jq '.[3]\
-  | paths(scalars) as $p\
-  | [$p, getpath($p)]' -c
+jq -c '.[3]
+  | paths(scalars) as $p
+  | [$p, getpath($p)]'
 ````
 
 With the sample data this yields:
@@ -1001,13 +1001,13 @@ With the sample data this yields:
 
 This is promising: The indexing is more explicit, and I _think_ that it's possibly to discern folders and files because the latter's first array always ends in a zero.
 
-Another improvment:
+Another improvement:
 
 ````jq
-jq '.[3] \
-  | paths(scalars) as $p \
-  | [$p, getpath($p)] \
-  | [ .[0][0:-1], .[0][-1], .[1] ]' -c
+jq -c '.[3]
+  | paths(scalars) as $p
+  | [$p, getpath($p)]
+  | [ .[0][0:-1], .[0][-1], .[1] ]'
 ````
 
 Yields:
@@ -1033,11 +1033,11 @@ Now the index/level information is all in one array.
 Edit: with more IRC help, now each entry is in a single object:
 
 ````jq
-jq '[.[3] \
-  | paths(scalars) as $p \
-  | [$p, getpath($p)] \
-  | { keys: .[0][0:-1], ( .[0][-1] ): ( .[1] ) }] \
-  | group_by(.keys) \
+jq '[.[3]
+  | paths(scalars) as $p
+  | [$p, getpath($p)]
+  | { keys: .[0][0:-1], ( .[0][-1] ): ( .[1] ) }]
+  | group_by(.keys)
   | reduce . as $x (.[]; add)'
 ````
 
