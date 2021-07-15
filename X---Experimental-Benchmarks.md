@@ -107,11 +107,17 @@ sys  0.13s
 maxrss 223457280
 ```
 
-jq-1.6rc1 -f schema.jq jeopardy.json > jeopardy.schema.json
+jq-1.6 -f schema.jq jeopardy.json > jeopardy.schema.json
 ```
-user   8.26s
-sys    0.13s
-maxrss 223526912
+user        10.87
+sys          0.14
+maxrss  223322112
+```
+gojq -f schema.jq jeopardy.json > jeopardy.schema.json
+```
+user        25.92
+sys          2.32
+maxrss 3643469824 
 ```
 (4) null testzip.jq
 ```
