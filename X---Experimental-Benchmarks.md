@@ -99,6 +99,15 @@ sys     0.16
 maxrss  235171840
 ```
 
+(2 dasel) length jeopardy.json
+```
+dasel --length -f jeopardy.json
+216930
+user         1.04
+sys          0.17
+maxrss  317427712 
+```
+
 (3) schema.jq jeopardy.json
 ```
 jq-1.5 -f schema.jq jeopardy.json > jeopardy.schema.json
