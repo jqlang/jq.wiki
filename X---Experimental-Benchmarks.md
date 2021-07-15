@@ -91,6 +91,14 @@ sys	0.27s
 maxrss  372486144 
 ```
 
+(2 gojq) length jeopardy.json
+```
+216930
+user    1.04
+sys     0.16
+maxrss  235171840
+```
+
 (3) schema.jq jeopardy.json
 ```
 jq-1.5 -f schema.jq jeopardy.json > jeopardy.schema.json
@@ -99,8 +107,8 @@ sys  0.13s
 maxrss 223457280
 ```
 
-```
 jq-1.6rc1 -f schema.jq jeopardy.json > jeopardy.schema.json
+```
 user   8.26s
 sys    0.13s
 maxrss 223526912
