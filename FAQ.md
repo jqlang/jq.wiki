@@ -1079,8 +1079,9 @@ here is a very brief summary of some of the most important of these:
 
 - gojq does not currently support or respect the ordering of keys;
 - gojq supports unbounded-precision integer arithmetic;
-- gojq supports the reading and writing of YAML files, which is helpful for translation as well as for querying YAML documents using jq syntax and functionality;
-- jq handles "$-variables" in function signatures (definition headers) as implicit "as" statements, thus potentially causing surprises which gojq avoids.
+- gojq supports the reading and writing of YAML files, which is helpful for translation as well as for querying YAML documents using jq syntax and functionality.
+
+In addition, whereas jq handles "$-variables" in function signatures (definition headers) as implicit "as" statements (thus potentially causing surprises), gojq Version 0.12.4 handles them as formal arguments.  However, since the release of Version 0.12.4, gojq was changed to track jq's behavior.
 
 𝑸: How can I use jq for YAML instead of JSON?
 
