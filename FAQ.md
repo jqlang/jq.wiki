@@ -717,7 +717,7 @@ CSV files are trickier, firstly because there are several "standards", and secon
 
 One option is to use the "csv2json" program at https://github.com/fadado/CSV; this is both very fast and quite tolerant. Each CSV record in the input is converted into a JSON array except that by default, empty records in the input produce a JSON `null` value.
 
-Consider also using [cq](https://fadado.github.io/jqt/data.html#querying-data-files) and/or [jc](https://kellyjonbrazil.github.io/jc) for querying CSV; these packages also support YAML files. For more about YAML, see the Question about YAML elsewhere on this page, and similarly for HTML and TOML.
+Consider also using [cq](https://fadado.github.io/jqt/data.html#querying-data-files) and/or [jc](https://kellyjonbrazil.github.io/jc) for querying CSV; these packages also support YAML files, as does gojq. For more about YAML, see the Question about YAML elsewhere on this page, and similarly for HTML and TOML.
 
 Note that the kislyuk version of `yq` (https://github.com/kislyuk/yq) also includes an executable, `xq`, for handling XML.
 
@@ -1079,6 +1079,7 @@ here is a very brief summary of some of the most important of these:
 
 - gojq does not currently support or respect the ordering of keys;
 - gojq supports unbounded-precision integer arithmetic;
+- gojq supports the reading and writing of YAML files, which is helpful for translation as well as for querying YAML documents using jq syntax and functionality;
 - jq handles "$-variables" in function signatures (definition headers) as implicit "as" statements, thus potentially causing surprises which gojq avoids.
 
 𝑸: How can I use jq for YAML instead of JSON?
@@ -1087,6 +1088,8 @@ here is a very brief summary of some of the most important of these:
 * [yq](https://github.com/kislyuk/yq) transcodes YAML on standard input to JSON and pipes it to jq; yq can also translate JSON back to YAML. 
 
 * [y2j](https://github.com/wildducktheories/y2j) provides a wrapper called `yq` that uses Python to convert YAML to JSON, runs a jq filter on the JSON, and converts the result JSON back to YAML.
+
+* [gojq](https://github.com/itchyny/gojq) can read and write YAML texts, as well as JSON.
 
 * [any-json](https://www.npmjs.com/package/any-json) simply converts YAML to JSON.
 
