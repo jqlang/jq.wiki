@@ -717,7 +717,7 @@ CSV files are trickier, firstly because there are several "standards", and secon
 
 One option is to use the "csv2json" program at https://github.com/fadado/CSV; this is both very fast and quite tolerant. Each CSV record in the input is converted into a JSON array except that by default, empty records in the input produce a JSON `null` value.
 
-Consider also using [cq](https://fadado.github.io/jqt/data.html#querying-data-files) and/or [jc](https://kellyjonbrazil.github.io/jc) for querying CSV; these packages also support YAML files, as does gojq. For more about YAML, see the Question about YAML elsewhere on this page, and similarly for HTML and TOML.
+Consider also using [cq](https://fadado.github.io/jqt/data.html#querying-data-files) and/or [jc](https://kellyjonbrazil.github.io/jc) for querying CSV; these packages also support YAML files, as does [gojq](https://github.com/itchyny/gojq). For more about YAML, see the Question about YAML elsewhere on this page, and similarly for HTML and TOML.
 
 Note that the kislyuk version of `yq` (https://github.com/kislyuk/yq) also includes an executable, `xq`, for handling XML.
 
@@ -1074,7 +1074,7 @@ Here, the first argument of the function call is the column name.
 
 **A**: A Go implementation of jq, gojq, lives at https://github.com/itchyny/gojq.  Although for the most part it follows the jq specification very closely, there are several significant differences.  
 
-Most of the differences in functionality are described on the on the gojq README page, but for ease of reference,
+Most of the differences in functionality are described on the gojq README page, but for ease of reference,
 here is a very brief summary of some of the most important of these:
 
 - gojq does not currently support or respect the ordering of keys;
