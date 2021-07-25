@@ -1070,6 +1070,17 @@ Here, the first argument of the function call is the column name.
 * https://github.com/ljos/jq-mode - emacs major mode that also provides interactive editing of JSON files.
 * https://tio.run#jq - “Try it online”
 
+𝑸: Is there an alternative implementation of jq?  What are the differences between jq and gojq?
+
+**A**: A Go implementation of jq, gojq, lives at https://github.com/itchyny/gojq.  Although for the most part it follows the jq specification very closely, there are several significant differences.  
+
+Most of the differences in functionality are described on the on the gojq README page, but for ease of reference,
+here is a very brief summary of some of the most important of these:
+
+- gojq does not currently support or respect the ordering of keys;
+- gojq supports unbounded-precision integer arithmetic;
+- jq handles "$-variables" in function signatures (definition headers) as implicit "as" statements, thus potentially causing surprises which gojq avoids.
+
 𝑸: How can I use jq for YAML instead of JSON?
 
 **A**:
