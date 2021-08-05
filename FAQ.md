@@ -233,7 +233,7 @@ TZ=EST jq1.6 -cn 'now|strflocaltime("%Y-%m-%dT%H:%M:%S EST")'
 TZ=Asia/Shanghai jq1.6 -nr '1543200371|strflocaltime("%Y-%m-%dT%H:%M:%S %Z")'
 2018-11-26T10:46:11 CST
 ```
-**WARNING**: `strflocaltime` and `localtime` in jq version 1.6 and earlier have silent bugs. We suggest you check the results, e.g. using gojq, the Go implementation of jq, or use gojq instead.
+**WARNING**: `strflocaltime` in jq version 1.6 and earlier has silent bugs. We suggest you check any results involving `strflocaltime`, e.g. using gojq, the Go implementation of jq, or use gojq instead for such transformations.
 
 
 𝑸: How can I "zip" two arrays together?  Why doesn't jq have a "zip" function for zipping together two arrays?
