@@ -136,6 +136,11 @@ jq -n '[-2] | implode'
 Assertion failed: (codepoint >= 0 && codepoint <= 0x10FFFF), function jvp_utf8_encode, file src/jv_unicode.c, line 101.
 ```
 
+𝑸: What can I do about bugs related to time zones?
+
+**A**: `strflocaltime` in jq version 1.6 and earlier has silent bugs (see e.g. https://github.com/stedolan/jq/pull/2202).
+We suggest you check the results, e.g. using gojq, the Go implementation of jq, or use gojq instead for transformations involving "local time".
+
 𝑸: What bugs were introduced in jq 1.6?
 
 **A**: `map_values(E)` sometimes produces incorrect results if E contains `?`, e.g. if E is `tostring? // null`
