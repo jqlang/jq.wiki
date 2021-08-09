@@ -48,7 +48,7 @@ The JSONPath website includes a single-object "database" to illustrate JSONPath 
 </tr><tr><td> 			</td><td>.store.book[2]              		</td><td> the third book in the store
 </tr><tr><td>$..book[(@.length-1)]	</td><td>..&#124;objects.book[-1]			</td><td> the last-mentioned book amongst all books (*)
 
-</tr><tr><td>$..book[0,1]		</td><td>..&#124;objects.book//empty[0:2]	 	</td><td> the first two books (*)
+</tr><tr><td>$..book[0,1]		</td><td>..&#124;objects.book//empty&#124;.[0:2]	 	</td><td> the first two books (*)
 </tr><tr><td>			</td><td>.store.book[0:2]			</td><td> the first two books in the store			
 </tr><tr><td>$..book[?(@.isbn)] 	</td><td>..&#124;objects&#124;.book//empty &#124; .[] &#124;select(.isbn) </td><td> all books with an isbn number (*)
 </tr><tr><td>			</td><td>.store.book[] &#124; select(.isbn)          </td><td> all books in the store with an isbn number
