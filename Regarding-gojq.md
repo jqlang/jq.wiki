@@ -49,6 +49,8 @@ input_line_number
 * The gojq parser and interpreter can easily be incorporated into a
 Go project.
 
+* jq-1.6 does not support optional `else` but jqMaster and gojq does.
+
 Please see the gojq README for a more comprehensive description of the
 functional differences.
 
