@@ -22,6 +22,7 @@
 - **Tips**
     - [For JJ users](./For-JJ-users)
     - [For JSONPath users](./For-JSONPath-users)
+    - [Regarding gojq](./Regarding-gojq)
 - **Development**
     - [Cross compilation](./Cross-compilation)
     - [Development tips](./Development-tips)
