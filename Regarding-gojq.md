@@ -67,9 +67,6 @@ the point of memory exhaustion, which typically results in a somewhat
 bland failure message.  For computationally intensive tasks, gojq is
 generally slower and often much slower than jq.
 
-Note that TCO (tail-call optimization) in recent versions of gojq is
-superior to that in gojq-0.12.4.
-
 3. Bug fixes and support
 
 Currently, gojq is being maintained more actively than jq, and several
