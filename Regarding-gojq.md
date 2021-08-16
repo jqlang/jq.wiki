@@ -46,10 +46,14 @@ $__loc__
 input_filename
 input_line_number
 ```
-* The gojq parser and interpreter can easily be incorporated into a
-Go project.
 
-* jq-1.6 does not support optional `else` but jqMaster and gojq does.
+* The gojq parser and interpreter can easily be incorporated into a Go project.
+
+* In jq-1.6 and earlier, the "else" clause is required in an "if" expression, whereas in jqMaster and gojq it is optional.
+
+* `gsub` with a left-anchored regex can produce results that are probably unexpected when using jq, as illustrated by:
+
+    "aaa" | gsub("^a"; "b") #=> "bbb" in jq
 
 Please see the gojq README for a more comprehensive description of the
 functional differences.
