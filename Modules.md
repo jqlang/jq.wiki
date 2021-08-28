@@ -24,7 +24,7 @@ This is a non-exhaustive list of publicly available jq modules. Feel free to ext
 * https://github.com/nichtich/jq-wikidata
 * https://github.com/stanch/jq-modules
 * https://github.com/fadado/JBOL
-
+* https://github.com/trantor/jq-bencode
 ### Schema-related
 JSON Schema:
 * https://github.com/fadado/JBOL#jgen - schema inference
