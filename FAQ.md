@@ -845,6 +845,8 @@ For further details about using modules, see the jq manual and [Cookbook](https:
 
 **A**: For releases up to and including 1.6, the jq parser converts JSON numbers to IEEE 754 64-bit values, and the original JSON representation is lost. For numbers that are very large or very small in magnitude, the loss of precision will be significant.  On Oct 21, 2019, a commit was made that generally ensures that the "external" representation is retained except for superfluous leading 0s.
 
+Note that gojq, the Go implementation of jq, supports unbounded-precision integer arithmetic, and retains the full precision of integers but not floats.
+
 𝑸: Why do 1E1000 and `infinite` both print as 1.7976931348623157e+308 ? Why does `nan` print as `null`?
 
 **A**: For releases up to and including jq 1.6, the JSON number 1E1000 is represented internally as the IEEE 754 value for infinity, which prints as shown.  However, the jq expression `infinite == 1.7976931348623157e+308` returns `false`.  To test whether a jq numeric value is equal to `infinite`, you can use the filter `isinfinite`.  The jq filter `nan` evaluates to the IEEE value for NaN, which prints as `null`.
@@ -853,11 +855,13 @@ For further details about using modules, see the jq manual and [Cookbook](https:
 
 𝑸: What are the largest (smallest) numbers that jq can handle?  Does "overflow" cause an error?
 
-**A**: Currently, jq does not include "bigint" support.  Very large integers will be converted to a floating point approximation.  The largest number that can be reliably used as an integer is 2^53 (9,007,199,254,740,992).  The largest floating point value is about 1.79e+308 and the smallest is about 1e-323. 
+**A**: Currently, jq does not include "bigint" support, but gojq, the Go implementation of jq, does support unbounded-precision integer arithmetic.
+
+Versions up to and including 1.6 of the C implementation of jq convert very large integers to a floating point approximation on being read.  For these versions of jq, the largest number that can be reliably used as an integer is 2^53 (9,007,199,254,740,992).  The largest floating point value is about 1.79e+308 and the smallest is about 1e-323. 
 
 In general, arithmetic operations do not raise errors, except that in jq 1.5, division by 0 does result in an error.  In jq 1.4, 1/0 prints out as 1.7976931348623157e+308, and `0 * (1/0)` evaluates to `null`. 
 
-A basic "bigint" library is available at [Bigint.jq](https://gist.github.com/pkoppstein/d06a123f30c033195841).
+A basic "bigint" library using string representations of integers is available at [Bigint.jq](https://gist.github.com/pkoppstein/d06a123f30c033195841).
 
 𝑸: What mathematical functions are supported?
 
