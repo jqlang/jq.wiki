@@ -896,10 +896,9 @@ Note: As of Feb 13, 2017 (revision 1c806b), jq has a builtin function, `builtins
 **A**: https://github.com/stedolan/jq/blob/master/src/builtin.jq
 
 
-𝑸: How can I circumvent the limitation that `paths/1` does not generate paths to `null`?
+𝑸: How can I circumvent the limitation in jq 1.4 that `paths` does not generate paths to `null`?
 
-**A**: As of July 14 2016, the builtin version of `paths/1` does not generate paths to `null`.
-The following definition may be used instead:
+**A**: The following definition may be used instead:
 
 ```
 def allpaths:
