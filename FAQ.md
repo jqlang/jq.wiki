@@ -156,7 +156,7 @@ If the builtin def of `map_values` is not working, you could redefine it as:
 * For usage questions, try stackoverflow.com, where the `jq` tag is used for jq-related questions.
 You can browse jq questions at http://stackoverflow.com/questions/tagged/jq or google using the terms site:stackoverflow.com jq
 * Here at github, you can browse this wiki or use the github search engine to search "Issues".  If you believe you have found a bug that has not previously been reported, or if you have an enhancement request that has not already been made, then please open an issue at https://github.com/stedolan/jq/issues.
-* You can also try the #jq chatroom (http://irc.lc/freenode/%23jq/ and https://webchat.freenode.net/) on freenode IRC http://freenode.net/ 
+* You can also try the #jq chatroom on libera (https://web.libera.chat/; https://en.irc2go.com/webchat/?net=Libera.Chat&room=jq)
 
 𝑸: How can I access the value of a key with hyphens or `$` or other special characters in it?  Why does `.a.["$"] ` produce a syntax error?
 
