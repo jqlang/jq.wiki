@@ -23,6 +23,7 @@
     - [For JJ users](./For-JJ-users)
     - [For JSONPath users](./For-JSONPath-users)
     - [Regarding gojq](./Regarding-gojq)
+    - [Alternative jq implementations](https://github.com/stedolan/jq/wiki/Alternative-jq-implementations)
 - **Development**
     - [Cross compilation](./Cross-compilation)
     - [Development tips](./Development-tips)
