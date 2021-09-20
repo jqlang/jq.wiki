@@ -898,7 +898,7 @@ Note: As of Feb 13, 2017 (revision 1c806b), jq has a builtin function, `builtins
 
 𝑸: How can I circumvent the limitation that `leaf_paths` does not generate paths to `null`?
 
-**A**: Assuming your jq's `paths` includes paths to `nulll`, the following definition may be used instead:
+**A**: Assuming your jq's `paths` includes paths to `null`, the following definition may be used instead:
 ```
 def all_leaf_paths:
   paths as $p
