@@ -896,17 +896,23 @@ Note: As of Feb 13, 2017 (revision 1c806b), jq has a builtin function, `builtins
 **A**: https://github.com/stedolan/jq/blob/master/src/builtin.jq
 
 
-𝑸: How can I circumvent the limitation in jq 1.4 that `paths` does not generate paths to `null`?
+𝑸: How can I circumvent the limitation that `leaf_paths` does not generate paths to `null`?
 
-**A**: The following definition may be used instead:
+**A**: Assuming your jq's `paths` includes paths to `nulll`, the following definition may be used instead:
+```
+def all_leaf_paths:
+  paths as $p
+  | select( getpath($p) | type | IN("array", "object") | not )
+  | $p;
+```
 
+Note that jq's `paths` filter skips paths to `null`. In that case, you could replace `paths` in the above by `allpaths` defined as:
 ```
 def allpaths:
   def conditional_recurse(f):  def r: ., (select(.!=null) | f | r); r;
   path(conditional_recurse(.[]?)) | select(length > 0);
 ```
-
-This definition is written so that anyone who wants to define `conditional_recurse/1` as a top-level filter can easily do so. For reference:
+This definition of `allpaths` is written so that anyone who wants to define `conditional_recurse/1` as a top-level filter can easily do so. For reference:
 
 * the builtin `recurse(f)` is defined in terms of: `def r: (f | select | r);`
 * `conditional_recurse(f)` is defined in terms of: `def r: (select | f | r);`
@@ -918,7 +924,11 @@ See also [#1163](https://github.com/stedolan/jq/issues/1163)
 
 **A**: Yes, but the redefined builtin will only be effective with respect to invocations that occur after it has been redefined.
 
-For example, if you wanted to redefine `paths` in accordance with the definition of `allpaths` in the previous Q, you could simply add the appropriate definition (`def paths: ...`) before any invocation of `paths`.
+For example, if you wanted to redefine `paths` in accordance with the definition of `allpaths` in the previous Q, you could simply add the appropriate definition (`def paths: ...`) before any invocation of `paths`.  With a little care, you can even have your cake (the new definition) and eat it (have access to the old definition) by following the model:
+```
+def old_filter: filter;
+def filter: ....;
+```
 
 If you want to compare the performance of a builtin with an alternative definition, you can simply redefine it.  
 
