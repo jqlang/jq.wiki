@@ -1,3 +1,4 @@
 - [gojq](https://github.com/itchyny/gojq) - "Pure Go implementation of jq", go
 - [jaq](https://github.com/01mf02/jaq) - "A jq clone focussed on fast startup and simplicity", rust
 - [micro-jq](https://github.com/elastic/micro-jq) - "A small implementation of JQ", JavaScript
+- [xq](https://github.com/MiSawa/xq) - "Pure rust implementation of jq"
