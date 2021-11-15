@@ -1386,7 +1386,9 @@ further examples. See the jq manual for further details.
 with duplicate keys to an alternative format so that no information is lost?
 
 **A**: The JSON syntax formally allows objects with duplicate keys, and jq can accordingly read them, but the regular jq parser effectively ignores all but the last occurrence of each key within any given object.  
-jq's streaming parser, however, can be used to convert a JSON object with duplicate keys to an alternative format so that none of the values are lost.  This is illustrated at <https://stackoverflow.com/questions/36956590/json-fields-have-the-same-name>.
+jq's streaming parser, however, can be used to convert a JSON object with duplicate keys to an alternative format so that none of the values are lost.  This is illustrated at 
+<https://stackoverflow.com/questions/69968773/how-to-group-by-within-object-in-jq> and
+<https://stackoverflow.com/questions/36956590/json-fields-have-the-same-name>.
 
 𝑸: Does jq support the processing of invalid JSON?  Can jq be instructed to ignore comments?
 
