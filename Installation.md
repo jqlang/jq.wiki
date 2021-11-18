@@ -66,16 +66,32 @@ to the `configure` command.
 (a) If you do not need to install jq in "maintainer mode", then you could proceed as follows:
 
 ```
-# Ensure oniguruma, autoconf, automake and libtool are available, e.g. by running:
-$ brew install oniguruma autoconf automake libtool  
+## Part 1:
+# Ensure autoconf, automake and libtool are available, e.g. by running:
+$ brew install autoconf automake libtool  
 
+# You may also wish to install oniguruma at this point, e.g. by running: brew import oniguruma
+
+## Part 2:
 $ mkdir github		
 $ cd github		
 $ git clone https://github.com/stedolan/jq.git		
 $ cd jq
-$ autoreconf -i
-$ ./configure --disable-maintainer-mode
-$ make 
+
+## Part 3 - 
+## Option 1: use the "builtin" oniguruma
+cd modules/oniguruma
+autoreconf -fi
+cd ../..
+autoreconf -i
+./configure --with-oniguruma=builtin
+make
+
+## Option 2: use an alternative oniguruma
+autoreconf -i
+./configure --disable-maintainer-mode
+make
+ 
 ```
 
 (b) If you want to install jq in "maintainer mode", then you will need bison version 3, which 
