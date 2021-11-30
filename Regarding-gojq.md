@@ -31,6 +31,13 @@ only retains the precision of integer literals.
 * gojq always sorts the keys of JSON objects and has no
 'keys_unsorted' function.
 
+* gojq's JSON parser (as opposed to gojq's parser of jq programs) adheres more closely to the JSON standard. In particular, jq allows `NaN` and `Infinite` when reading JSON values, and ignores superfluous leading zeros in numbers. gojq on the other hand will interpret `000` as a stream of three zeros:
+```
+   $ gojq -n '[inputs]|length' <<< 000
+   3
+```
+Similarly, gojq's JSON parser will read `01` as 0 followed by 1, and `00.1` as 0 followed by 0.1.
+
 * jq's handling of "$-variables" in function definition headers
      is incorrect, and indeed gojq-0.12.4 implemented the intended
      semantics; this however introduced an unwanted discrepancy
@@ -39,7 +46,7 @@ only retains the precision of integer literals.
 
 * gojq supports YAML, both as input and as output.
 
-* Some documented jq filters are missing from gojq:
+* Some documented jq filters are (intentionally) missing from gojq:
 ```
 keys_unsorted
 $__loc__
