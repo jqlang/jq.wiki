@@ -33,7 +33,7 @@ Besides making use of the jq language, whenever referring to functions, sometime
 
 When we refer to “jq programs” we mean, programs written in the jq language.
 
-When we refer to the `jq(1)` command-line executable, we refer to it as the “jq command-line processor” or “jq(1)” — the “(1)” in “jq(1)” refers to the operating system manual section for commands.  The jq command-line processor compiles and executes jq programs, but the way the jq command-line processor and the jq program interact with the world depends on what command-line options are used — those are **not** covered here.  See the [jq documentation](http://stedolan.github.io/jq/manual/) for details.
+When we refer to the `jq(1)` command-line executable, we refer to it as the “jq command-line processor” or “jq(1)” — the “(1)” in “jq(1)” refers to the operating system manual section for commands.  The jq command-line processor compiles and executes jq programs, but the way the jq command-line processor and the jq program interact with the world depends on what command-line options are used — those are **not** covered here.  See the [jq documentation](https://stedolan.github.io/jq/manual/) for details.
 
 # The jq Language
 
