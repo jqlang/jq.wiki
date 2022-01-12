@@ -3,10 +3,10 @@
 This page describes some benchmarks and gives representative
 timings and "maxrss" (maximum resident set size) statistics.  
 
-Each "test" consists of a combination of a task, often given as a jq program,
+Each "test" consists of a combination of a task, typically a jq program,
 and some input data (possibly null).  The first test however
 involves the md5 program, first so that the md5 value of a particular
-JSON file can be shown, and to give a reference point for comparison.
+JSON file can be shown, and second to give a reference point for comparison.
 
 Each combination of task and input data is assigned a number, given in the form (N); 
 for example, the first "test" is:
@@ -23,6 +23,8 @@ This page is organized as follows:
 
 In the RESULTS section, the version of jq should be specified according to its tag,
 e.g. jq-1.5, jq-1.6rc1
+
+Unless otherwise noted, the version of gojq used is 0.12.6.
 
 ## SOURCES
 
@@ -48,7 +50,7 @@ Description: https://github.com/zemirco/sf-city-lots-json
 #### "schema.jq"
 * https://gist.github.com/pkoppstein/a5abb4ebef3b0f72a6ed (also available at archive.org)
 
-Note: in the tests, the last line of "schema.jq" has been uncommented, but see footnote [*1] below for alternatives.
+See [*1] for alternative ways to include this module.
 
 #### "testzip.jq"
     def zip(headers):
@@ -94,9 +96,10 @@ maxrss  372486144
 (2 gojq) length jeopardy.json
 ```
 216930
-user    1.04
-sys     0.16
-maxrss  235171840
+real         0.90
+user         0.89
+sys          0.12
+maxrss 234708992
 ```
 
 (2 dasel) length jeopardy.json
@@ -110,23 +113,23 @@ maxrss  317427712
 
 (3) schema.jq jeopardy.json
 ```
-jq-1.5 -f schema.jq jeopardy.json > jeopardy.schema.json
+jq-1.5 -L . --arg nullable true 'include "schema"; schema' jeopardy.json > jeopardy.schema.json
 user 7.10s
 sys  0.13s
-maxrss 223457280
+maxrss 223383552
 ```
 
-jq-1.6 -f schema.jq jeopardy.json > jeopardy.schema.json
+jq-1.6 -L . --arg nullable true 'include "schema"; schema' jeopardy.json > jeopardy.schema.json
 ```
-user        10.87
-sys          0.14
-maxrss  223322112
+user         8.94
+sys          0.16
+maxrss 223395840
 ```
-gojq -f schema.jq jeopardy.json > jeopardy.schema.json
+gojq -L . --arg nullable true 'include "schema"; schema' jeopardy.json > jeopardy.schema.json
 ```
-user        25.92
-sys          2.32
-maxrss 3643469824 
+user        13.98
+sys          0.57
+maxrss 1193697280
 ```
 (4) null testzip.jq
 ```
@@ -207,9 +210,10 @@ maxrss 1375899648
 
 (11) schema.jq citylots.json
 ```
-jq-1.5 -f schema.jq citylots.json > citylots.schema.json
-user       67.05s
-sys         1.10s
+jq-1.6 -L . --argjson nullable true 'include "schema"; schema' citylots.json > citylots.schema.json
+user        58.47
+sys          0.97
+maxrxx 1376256000
 maxrss 1375961088
 ```
 
@@ -251,11 +255,53 @@ maxrss 2084864
 }
 ```
 
+"citylots.schema.json"
+```
+{
+  "type": "string",
+  "features": [
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              "JSON"
+            ]
+          ]
+        ],
+        "type": "string"
+      },
+      "properties": {
+        "BLKLOT": "string",
+        "BLOCK_NUM": "string",
+        "FROM_ST": "string",
+        "LOT_NUM": "string",
+        "MAPBLKLOT": "string",
+        "ODD_EVEN": "string",
+        "STREET": "string",
+        "ST_TYPE": "string",
+        "TO_ST": "string"
+      },
+      "type": "string"
+    }
+  ]
+}
+```
 ## FOOTNOTES
-[*1] If you prefer to use schema.jq as it exists on the web,
-here are two alternative methods that can be considered:
 
-(a) jq -f <(cat schema.jq; echo schema) ...
-(b) jq 'include "schema"; schema' ...
+[*1]
+
+These examples use jq's -L option to specify that the module file schema.jq is in the present working directory (pwd).
+If the module file is not in the pwd, then one possibility would be to specify the directory using the -L option.
+An alternative would be to omit the -L option and to specify the directory in the `include` directive instead, as for example:
+
+jq --arg nullable true 'include "schema" {search: "."}; schema' jeopardy.json
 
 For further details about using `include`, see the jq documentation.
+
+An alternative way to use schema.jq would be to uncomment the very last line (i.e., so it reads `schema`),
+and then invoke jq or gojq with the -f option, e.g. as follows:
+
+jq --arg nullable true -f schema.jq INPUTFILE
+
+where INPUTFILE is the input file.
