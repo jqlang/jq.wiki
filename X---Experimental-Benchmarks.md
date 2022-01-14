@@ -31,7 +31,7 @@ Unless otherwise noted, the version of gojq used is 0.12.6.
 ### SOURCES: DATA
 "jeopardy.json" (aka JEOPARDY_QUESTIONS1.json) [54MB]
 
-* https://github.com/alicemaz/super_jeopardy/blob/master/JEOPARDY_QUESTIONS1.json
+* https://gitlab.cern.ch/slac_sandbox/ubjson/-/raw/504d419d3e6a4ab87488fcc750bb79c6f5471491/benchmarks/files/jeopardy/jeopardy.json
 * https://web.archive.org/web/20180222052746/https://raw.githubusercontent.com/alicemaz/super_jeopardy/master/JEOPARDY_QUESTIONS1.json
 * https://drive.google.com/file/d/0BwT5wj_P7BKXb2hfM3d2RHU1ckE/ 
 * gzipped: http://skeeto.s3.amazonaws.com/share/JEOPARDY_QUESTIONS1.json.gz 
