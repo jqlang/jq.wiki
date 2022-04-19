@@ -84,4 +84,4 @@ generally slower and often much slower than jq.
 
    Currently, gojq is being maintained more actively than jq, and several
 important bugs in jq (e.g. related to timezones) have been fixed in
-gojq.  These are summarized in the gojq README.  
+gojq.  These are summarized in the gojq README: https://github.com/itchyny/gojq/blob/main/README.md#difference-to-jq
