@@ -1,4 +1,4 @@
-## Frequently Asked Questions 
+# Frequently Asked Questions 
 
 * [FAQ and Wiki Authors](#faq-and-wiki-authors)
 * [Installation](#installation)
@@ -22,7 +22,7 @@
 * [Streaming JSON parser](#streaming-json-parser)
 * [Processing not-quite-valid JSON](#processing-not-quite-valid-json)
 
-### FAQ and Wiki Authors
+## FAQ and Wiki Authors
 
 **Q**: Who can edit the wiki, including this FAQ?
 
@@ -43,7 +43,7 @@
 
 **A**: Absolutely, please do!
 
-### Installation
+## Installation
 
 **Q**: On Windows, how can I install a more recent version of jq than is available using choco, without having to build from source?
 
@@ -81,7 +81,7 @@ If you have a recipe to share, please add it to the [[Installation]] page on thi
 
 **A**: See the main [README](https://github.com/stedolan/jq/blob/master/README.md) for jq, and the [[Installation]] wiki page.
 
-### Troubleshooting
+## Troubleshooting
 
 For installation-related questions, see the `Installation` section above.
 
@@ -101,7 +101,7 @@ If there is, then see if the problem can be resolved by renaming it, or check th
 If your shell has the `file` command, then you can check the encoding of the file
 by running `file MYFILE.json`
 
-### Caveats
+## Caveats
 **Q**: Is . really a JSON pretty-printer?
 
 **A**: Yes, but with the following caveats:
@@ -127,7 +127,7 @@ jqMaster -M -n '123456789123456789123456789123456789123456789123456789.0000|[.,t
 For a full listing of keywords and other details, see [Keywords](https://github.com/stedolan/jq/wiki/How-to:-Avoid-Pitfalls#keywords).
 
 
-#### Bugs
+## Bugs
 **Q**: Why does `implode` sometimes raise an assertion violation error?
 
 **A**: `implode` relies on assertions to detect and report errors.  For example:
@@ -148,7 +148,7 @@ We suggest you check the results, e.g. using gojq, the Go implementation of jq, 
 If the builtin def of `map_values` is not working, you could redefine it as: 
 `def map_values(f): with_entries(.value = (.value|f));`
 
-### General Questions
+## General Questions
 
 **Q**: Where can I get additional help?
 
@@ -839,7 +839,7 @@ A: If the rules for determining where jq will look for a module specified with t
 
 For further details about using modules, see the jq manual and [Cookbook](https://github.com/stedolan/jq/wiki/Cookbook).
 
-### Numbers
+## Numbers
 
 **Q**: Why does jq convert floating-point integers (such as 2.0) to plain integers (2)? Why isn't the precision of numbers preserved?  
 
@@ -887,7 +887,7 @@ Examples: `atan2(1;1), hypot(3;4), pow(2;3), remainder(5; -2)` yields:
 
 `nan/0` and `infinite/0` are also defined so that `nan | isnan` and `infinite | isinfinite` evaluate to `true`.
 
-### Definition of builtins
+## Definition of builtins
 
 Note: As of Feb 13, 2017 (revision 1c806b), jq has a builtin function, `builtins/0`, that produces an array of strings of the form "NAME/ARITY", one for each builtin function.
 
@@ -943,7 +943,7 @@ If you want to use `map_values/1` to delete keys without being dependent on havi
 
 You may wish to include this in your ~/.jq file or standard jq library.
 
-### "or" versus "//"
+## "or" versus "//"
 
 **Q**: What is the difference between the binary operators "or" and "//" ?
 
@@ -978,21 +978,21 @@ where `ai or B` evaluates to true if ai is truthy, and otherwise to the boolean 
 
     false or b1, false or b2, ...
 
-#### Example 1:
+### Example 1:
 
     (null,1) or (2,3)
  
 produces (true, true, true) - the first two values come from evaluating `null or (2,3)`, and the third comes from evaluating `1 or (2,3)`.
 
-#### Example 2:
+### Example 2:
 
     (null, 1, null,2) // (10, 20)
 
 produces (1, 2)
 
-### Related Resources
+## Related Resources
 
-#### Tutorials
+### Tutorials
 
 **Q**: What tutorials are available for jq?
 
@@ -1005,7 +1005,7 @@ See also the jq [[Cookbook]],
 the [jq Language Description](https://github.com/stedolan/jq/wiki/jq-Language-Description),
 [[How-to:-Avoid-Pitfalls]], and the examples at [Rosettacode.org](https://rosettacode.org/wiki/Category:Jq).
 
-#### Editor Bindings
+### Editor Bindings
 **Q**: What bindings are available for Atom?
 
 **A**: https://atom.io/packages/language-jq
@@ -1019,7 +1019,7 @@ the [jq Language Description](https://github.com/stedolan/jq/wiki/jq-Language-De
 **A**: https://github.com/vito-c/jq.vim
 
 
-#### Language Bindings
+### Language Bindings
 
 **Q**: What language bindings are available for Java?
 
@@ -1061,7 +1061,7 @@ the [jq Language Description](https://github.com/stedolan/jq/wiki/jq-Language-De
 
 **A**: https://github.com/dxma/perl5-json-jq
 
-#### SQLite Bindings
+### SQLite Bindings
 
 **Q**: What bindings are available for SQLite?
 
@@ -1075,7 +1075,7 @@ and enter a jq query such as:
 
 Here, the first argument of the function call is the column name.
 
-#### Projects
+### Projects
 
 **Q**: How can I use jq interactively?
 
@@ -1140,7 +1140,7 @@ In addition, whereas jq handles "$-variables" in function signatures (definition
 * [`jqnpm`](https://github.com/joelpurra/jqnpm), a proof-of-concept package manager for jq; see also [packages implemented for jqnpm](https://github.com/joelpurra/jqnpm/wiki).
 * [jqt](https://fadado.github.io/jqt/) is a template engine based on jq and pandoc.
 
-### Windows
+## Windows
 
 **Q**: Why doesn't `jq '.'` work?  Why aren't my jq commands being parsed properly?
 
@@ -1156,7 +1156,7 @@ Note also that on Windows, `echo` is different from on other platforms. In short
 * correct on Windows:       `echo "Hello" | jq ". + \" world\""`
 * correct on other planets: `echo '"Hello"' | jq '. + " world"'`
 
-### Notable Differences between Versions
+## Notable Differences between Versions
 
 In the following:
 * **"1.4+"** refers to a sufficiently recent version of jq since the release of Version 1.4.
@@ -1244,7 +1244,7 @@ Note that the consequences of including `empty` in the body of a `reduce` statem
 
 This behavior might also change, so caution should be exercised when including `empty` in this manner in the body of a `reduce` statement.
 
-### Support for Regular Expressions
+## Support for Regular Expressions
 
 Regex support was added soon after the release of jq 1.4.
 
@@ -1322,7 +1322,7 @@ $ jq -n '"abc" | sub( "(?<head>^.)(?<tail>.*)"; "\(.head)-\(.tail)")'
 
 **A**: https://github.com/kkos/oniguruma 
 
-### Streaming JSON parser
+## Streaming JSON parser
 
 **Q**: How to handle huge JSON texts?
 
@@ -1380,7 +1380,7 @@ The [jq Cookbook](https://github.com/stedolan/jq/wiki/Cookbook#processing-huge-j
 [Handling Large JSON Files with Streaming](http://subtxt.in/library-data/2016/03/28/json_stream_jq) have
 further examples. See the jq manual for further details.  
 
-### Processing not-quite-valid JSON
+## Processing not-quite-valid JSON
 
 **Q**: Can jq process objects with duplicate keys?  Can jq help convert objects
 with duplicate keys to an alternative format so that no information is lost?
@@ -1415,7 +1415,7 @@ Here are brief descriptions of some other command-line tools that can be used to
 convert "not-quite JSON" to JSON. Some of these can also be used to remove
 comments.  
 
-##### relaxed-json
+### relaxed-json
 
 For "Plain Old JavaScript objects", consider https://github.com/phadej/relaxed-json
 
@@ -1427,11 +1427,11 @@ or:
 
     sudo npm install -g relaxed-json
 
-##### strip-json-comments
+### strip-json-comments
 
      npm install --global strip-json-comments-cli
 
-##### jsonlint 
+### jsonlint 
 
 The `jsonlint` script provided by the python *demjson* package (`pip install demjson`)
 can be used as a JSON rectifier by invoking it with the -S and -f
@@ -1452,7 +1452,7 @@ produces:
 
 For further information, see https://pypi.org/project/demjson/
 
-##### json5
+### json5
 
 json5 is a command-line tool for converting JSON5 (a superset of JSON that is also a subset of Javascript) to JSON.  In brief:
 
@@ -1466,7 +1466,7 @@ Note that `json5 -c FILENAME.SUFFIX` will generate FILENAME.SUFFIX.json if "SUFF
 
 Documentation on JSON5 and json5 is at http://json5.org/
 
-##### any-json
+### any-json
 
 [any-json](https://www.npmjs.com/package/any-json) purports to support the transmogrification of the following formats to JSON:
 cson, csv, hjson, ini, json5, xls, xlsx, xml, yaml.
@@ -1491,7 +1491,7 @@ Output:
 ]
 ```
 
-##### hjson
+### hjson
 
 The [hjson](http://hjson.org) website describes a tool, also called hjson, for converting from hjson to JSON.  In brief:
 
