@@ -906,7 +906,7 @@ def all_leaf_paths:
   | $p;
 ```
 
-Note that in jq 1.4 and jq 1.5, the `paths` filter skips paths to `null`. To include paths to `null` when using these versions, you could use, for example, use `allpaths` defined as:
+Note that in jq 1.4 and jq 1.5, the `paths` filter skips paths to `null`. To include paths to `null` when using these versions, you could, for example, use `allpaths` defined as:
 ```
 def allpaths:
   def conditional_recurse(f):  def r: ., (select(.!=null) | f | r); r;
