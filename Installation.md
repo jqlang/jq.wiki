@@ -201,7 +201,7 @@ Next, depending on whether you want a 32-bit or 64-bit version, click on one of 
 In brief:
 
 1) Install bash for Windows 10
-2) Install homebrew for Linux (http://homebrew.sh)
+2) Install homebrew for Linux (http://brew.sh)
 3) In a bash window, run: `brew install jq`
 
 ## With Docker
