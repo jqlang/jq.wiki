@@ -725,6 +725,16 @@ One option is to use the "csv2json" program at https://github.com/fadado/CSV; th
 
 Consider also using [cq](https://fadado.github.io/jqt/data.html#querying-data-files) and/or [jc](https://kellyjonbrazil.github.io/jc) for querying CSV; these packages also support YAML files, as does [gojq](https://github.com/itchyny/gojq). For more about YAML, see the Question about YAML elsewhere on this page, and similarly for HTML and TOML.
 
+faq ["Format-Agnostic-jQ"](https://github.com/jzelinskie/faq) supports:
+
+* BSON
+* Bencode
+* JSON
+* Property Lists
+* TOML
+* XML
+* YAML
+
 Note that the kislyuk version of `yq` (https://github.com/kislyuk/yq) also includes an executable, `xq`, for handling XML.
 
 See also the previously mentioned [recipe](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json).
