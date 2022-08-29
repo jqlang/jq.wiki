@@ -442,6 +442,10 @@ def walk(f):
   w;
 ````
 
+**𝑸**: How can I use jq as a template engine?
+
+**A**: See https://github.com/stedolan/jq/wiki/Cookbook#using-jq-as-a-template-engine
+
 **𝑸**: How can I select a specific set of key-value pairs from a JSON object?  How can I use one object as a template for querying another? How can I delete keys from an embedded object?
 
 **A**: (1) If the goal is to create an object with a set of specific keys known ahead of time, consider this example:
