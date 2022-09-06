@@ -92,7 +92,7 @@ For installation-related questions, see the `Installation` section above.
 **𝑸**: My JSON is valid but I am getting an error message beginning "jq: error:". What is wrong?
 
 **A**: First check whether there is a file named .jq in your HOME directory (~/.jq).
-If there is, then see if the problem can be resolved by renaming it, or check that it contains valid JSON, e.g. by running `jq empty ~/.jq`.
+If there is, then see if the problem can be resolved by renaming it.  After renaming it, you can check that it contains valid jq by running `jq -n -f RENAMED_FILE`.
 
 **𝑸**: My file contains valid JSON, so why does jq give the error message: "parse error: Invalid numeric literal at EOF at line 1 ..."
 
