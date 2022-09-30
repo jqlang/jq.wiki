@@ -8,6 +8,7 @@ TOC
 * [Backtracking (`empty`) in Assignment RHS Expressions and Reductions](#backtracking-empty-in-assignment-rhs-expressions-and-reductions)
 * [Multi-arity Functions and Comma/Semi-colon Confusability](#multi-arity-functions-and-commasemi-colon-confusability)
 * [`index/1` is byte-oriented but `match/1` is codepoint-oriented](#index1-is-byte-oriented-but-match1-is-codepoint-oriented)
+* [If A and B are arrays, `B|.[A]` is the same as `B|indices(A)`](#if-a-and-b-are-arrays-then-b-a-is-the-same-as-b-indices-a)
 
 ### Keywords
 The fact that jq has keywords such as `if` and `end` has various implications, some of which may not be obvious.  In particular:
@@ -129,3 +130,16 @@ For example:
     ["aéb",3]
     $ jq -cn '"a\u00e9b" | match("b").offset'
     2 
+
+
+### If A and B are arrays, `B|.[A]` is the same as `B|indices(A)`
+If A and B are JSON arrays, then `B|.[A]` asks for the sorted array of ALL the indices, $i, such that .[0:$i] + A is an initial subarray of B.  This has implications for `B|index(A)` as well.
+
+Examples:
+```
+jq -nc '[0,1,2,3,4,1,2] | .[[1,2]]'
+[1,5]
+
+jq -nc '[0,1,2,3,4,1,2] | index([[1,2]])
+1
+```
