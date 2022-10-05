@@ -45,6 +45,10 @@
 
 ## Installation
 
+**𝑸**: How can I install jq with assertion-checking turned off?  How can I improve jq's performance?
+
+**A**: One way is to make jq from source after adding the -DNDEBUG flag to the DEFS variable in the Makefile.  Be sure to run `make clean` before running `make` with this flag in effect.  Note also that enhancements made to jq since the release of version 1.6 significantly improve performance in many cases.
+
 **𝑸**: On Windows, how can I install a more recent version of jq than is available using choco, without having to build from source?
 
 **A**: A wide range of versions of jq are available as jq.exe files from Appveyor.  See the [Installation](Installation#windows-using-appveyor) page for further details.
