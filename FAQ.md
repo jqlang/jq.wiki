@@ -1396,9 +1396,10 @@ Invocation:
 
     jq -n --stream -f program.jq input.json
 
-The [jq Cookbook](https://github.com/stedolan/jq/wiki/Cookbook#processing-huge-json-texts) and the article
-[Handling Large JSON Files with Streaming](http://subtxt.in/library-data/2016/03/28/json_stream_jq) have
-further examples. See the jq manual for further details.  
+See also the [jq Cookbook](https://github.com/stedolan/jq/wiki/Cookbook#processing-huge-json-texts),
+the stackoverflow.com page [How to read a 100gb file with jq](https://stackoverflow.com/questions/74076187), the article
+[Handling Large JSON Files with Streaming](http://subtxt.in/library-data/2016/03/28/json_stream_jq), and of course
+the [jq manual](https://stedolan.github.io/jq/manual/).  
 
 ## Processing not-quite-valid JSON
 
