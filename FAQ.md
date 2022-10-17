@@ -435,9 +435,18 @@ Note that `walk` was only introduced as a builtin after jq 1.5 was released.  If
 ````
 # Apply f to composite entities recursively, and to atoms
 def walk(f):
-  def w: if type == "array" then map(w) elif type == "object" then map_values(w) else . end | f;
+  def w:
+    if type == "array" then map(w)
+    elif type == "object"
+    then . as $in
+    | reduce keys_unsorted[] as $key
+        ( {}; . + { ($key):  ($in[$key] | walk(f)) } )
+    else .
+    end | f;
   w;
 ````
+
+(This is an optimized version.)
 
 **𝑸**: How can I use jq as a template engine?
 
