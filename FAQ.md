@@ -438,7 +438,7 @@ def walk(f):
   def w:
     if type == "object"
     then . as $in
-    | reduce keys[] as $key
+    | reduce keys_insorted[] as $key
         ( {}; . + { ($key):  ($in[$key] | w) } ) | f
     elif type == "array" then map( w ) | f
     else f
