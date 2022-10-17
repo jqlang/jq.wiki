@@ -759,11 +759,40 @@ foreach (inputs, null) as $line
 
 ## Processing huge JSON texts
 
-In jq 1.5 there is a `--stream` option that enables a streaming JSON parser, which allows huge JSON texts to be processed without requiring the entire JSON text to be read into memory.
+jq incorporates a so-called "streaming parser" so that it can process
+very large (and even certain types of arbitrarily large) JSON files
+without requiring very much memory.  This parser, which has been
+available since the release of version 1.5, is activated by jq's
+"--stream" command-line option.
 
-The [jq FAQ](https://github.com/stedolan/jq/wiki/FAQ#streaming-json-parser) show how to use the jq streaming parser to convert a top-level JSON array into a stream of its elements.
+Unfortunately, the streaming parser is somewhat cumbersome to use, and
+can be very slow, so before delving into examples, it is worth
+emphasizing that when dealing with one or more very large (perhaps
+more than 10GB) monolithic JSON blobs, it is usually better to use
+some other tool in conjunction with jq.  For example, it often makes
+sense to use such a tool to extract the relevant portions of a large
+blob, or to break it up into smaller pieces, for subsequent processing
+by jq.
 
-In the following, we consider three other examples:
+In particular, [jstream](https://github.com/bcicen/jstream) and
+[jm](https://github.com/pkoppstein/jm) both work very nicely in
+conjunction with jq, especially when dealing with ginormous files.
+When used in this way, they are both very easy to use.
+
+For example, consider the task of converting a top-level JSON array
+into a stream of its elements. The [jq
+FAQ](https://github.com/stedolan/jq/wiki/FAQ#streaming-json-parser)
+shows how this can be done using jq's streaming parser.  By contrast,
+this can be accomplished very simply by running `jm` or `jstream -d 1`. 
+
+jm has the added advantage of having a mode which preserves the numerical
+accuracy of all JSON numbers (not just integers).
+
+In the following, we consider three other tasks and how they can be
+accomplished using jq's streaming parser alone, and using jm alone.
+The point of these examples is primarily to illustrate how jq's streaming parser
+can be used.  In practice, if jm or jstream is available, it would
+probably be simpler to use one of them for simple tasks such as these.
 
 ### (a) a single JSON object with no arrays
 
@@ -778,7 +807,10 @@ In the following, we consider three other examples:
 ```shell
 jq -c --stream '. as $in | select(length == 2) | {}|setpath($in[0]; $in[1])' # stream of leaflets
 ```
-
+or:
+```
+jm -s
+```
 **Output:**
 
 ```jsonc
@@ -803,6 +835,10 @@ jq -nc --stream '
     fromstream( 1|truncate_stream(inputs)
       |  select(length>1)
       | .[0] |= .[1:] )'
+```
+or
+```
+jm /a
 ```
 
 **Output:**
@@ -836,7 +872,10 @@ jq -nc --stream '
       (.emit // empty), $in) ) ;
   atomize(inputs)
 ```
-
+or
+```
+jm -s
+```
 **Output:**
 
 ```jsonc
