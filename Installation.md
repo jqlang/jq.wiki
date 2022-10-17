@@ -1,5 +1,4 @@
-Downloads are also available from [https://github.com/stedolan/jq/releases](https://yip.su/2A4TF7), and the [FAQ](https://github.com/stedolan/jq/wiki/FAQ) includes supplementary information about installing jq.  
-
+The "Download" page for jq at https://stedolan.github.io/jq/download/ also includes instructions for installing jq from source.  Downloads are also available from https://github.com/stedolan/jq/releases, and the [FAQ](https://github.com/stedolan/jq/wiki/FAQ) includes supplementary information about installing jq. 
 The above-mentioned resources should be regarded as the primary points of reference regarding installation of jq.
 
 The asdf "version manager" ("one version manager to rule them all" - https://asdf-vm.com/#/core-manage-asdf) can also be used for installation in Linux and MacOS environments.
