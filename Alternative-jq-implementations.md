@@ -4,3 +4,4 @@
 - [micro-jq](https://github.com/elastic/micro-jq) - "A small implementation of JQ", JavaScript
 - [xq](https://github.com/MiSawa/xq) - "Pure rust implementation of jq" (WIP as of August 2022)
 - [yq](https://github.com/mikefarah/yq) - yq uses jq-like syntax but works with yaml files as well as json, xml, properties, csv and tsv.
+- [jqjq](https://github.com/wader/jqjq) - jq implementation of jq
