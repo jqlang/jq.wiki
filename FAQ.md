@@ -155,7 +155,7 @@ This bug affects `map_values` because it is implemented using `|=`; for example:
 
 * `{a:0} | map_values(tostring?)` incorrectly evaluates to `{}`.
 
-If your builtin def of `map_values` is not working, you can simply redefine it in your program as: 
+This bug was [fixed](https://github.com/stedolan/jq/commit/e74eab828e658de3eca089f82b84fb67ed4c3a75) in November 2019, but if your builtin def of `map_values` is not working, you can simply redefine it in your program as: 
 `def map_values(f): with_entries(.value = (.value|f));`
 
 ## General Questions
