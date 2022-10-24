@@ -147,9 +147,15 @@ We suggest you check the results, e.g. using gojq, the Go implementation of jq, 
 
 **𝑸**: What bugs were introduced in jq 1.6?
 
-**A**: `map_values(E)` sometimes produces incorrect results if E contains `?`, e.g. if E is `tostring? // null`
+**A**: `|=` can produce incorrect results when used in conjunction with `try ... catch ...` or the postfix `?` operator; for example:
 
-If the builtin def of `map_values` is not working, you could redefine it as: 
+* `{a:[1,2]} | .a |= try sort` incorrectly evaluates to `{}`.
+
+This bug affects `map_values` because it is implemented using `|=`; for example:.
+
+* `{a:0} | map_values(tostring?)` incorrectly evaluates to `{}`.
+
+If your builtin def of `map_values` is not working, you can simply redefine it in your program as: 
 `def map_values(f): with_entries(.value = (.value|f));`
 
 ## General Questions
