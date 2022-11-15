@@ -42,6 +42,35 @@ def amp(E): . as $in | E | $in;
 def neg(E): select( [E] == [] );
 ```
 
+## Example 0 - Balanced Square Brackets
+
+A string consisting of nothing but square brackets ("[" and "]") may be said to be "balanced" if 
+the repeated application of `gsub("[[][]]"; "")` yields the empty string.  The PEG grammar
+for such strings leads to the following jq program for checking whether a string of square brackets
+is balanced.  See the Appendix for the def of `consume`.
+```
+# end of string
+def eos:
+  select((.remainder|length == 0));
+
+# a single expression
+def balancedExpression: 
+  consume("[[]") | (balancedExpression // .) | consume("[]]") ;
+
+# The empty string is balanced:
+def balanced:
+  star(balancedExpression) | eos;
+```
+```
+def isBalanced:
+  {remainder: .} | (balanced | true) // false;
+```
+
+Example:
+```
+("", "[][]", "[[[[]", "]]][[[" )
+| isBalanced
+```
 ## Example 1 - `a^n b^n c^n : n >= 1`
 
 Following the article on [PEGs](https://en.wikipedia.org/wiki/Parsing_expression_grammar),
