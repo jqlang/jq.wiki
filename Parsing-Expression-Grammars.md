@@ -13,6 +13,13 @@ jq also has the machinery required to add parameterized non-terminals, as illust
 the third example below.
 
 For an introduction to Parsing Expression Grammars, see for example https://en.wikipedia.org/wiki/Parsing_expression_grammar
+### Table of Contents
+* [Transcribing a PEG grammar to jq](./transcribing-a-peg-grammar-to-jq)
+* [Example 0: Balanced Square Brackets](./example-0---balanced-square-brackets)
+* [Example 1: a^n b^n c^n : n >= 1](./example-1---an-bn-cn--n--1)
+* [Example 2: arithmetic](./example-2---arithmetic)
+* [Example 3: [a-z]+ing](./example-3---a-zing)
+* [Example 4: CSV-to-JSON](./example-4---csv-to-json)
 
 ## Transcribing a PEG grammar to jq
 
@@ -42,7 +49,7 @@ def amp(E): . as $in | E | $in;
 def neg(E): select( [E] == [] );
 ```
 
-## Example 0 - Balanced Square Brackets
+## Example 0: Balanced Square Brackets
 
 A string consisting of nothing but square brackets ("[" and "]") may be said to be "balanced" if 
 the repeated application of `gsub("[[][]]"; "")` yields the empty string.  To obtain a jq program
@@ -69,7 +76,7 @@ Example:
 ("", "[][]", "[[[[]", "]]][[[" )
 | isBalanced
 ```
-## Example 1 - `a^n b^n c^n : n >= 1`
+## Example 1: `a^n b^n c^n : n >= 1`
 
 Following the article on [PEGs](https://en.wikipedia.org/wiki/Parsing_expression_grammar),
 the PEG for the string expressions `a^n b^n c^n` where n >= 1 can be
@@ -160,7 +167,7 @@ defs.  This is illustrated in the next example, also taken from the
 Wikipedia article.
 
 
-## Example 2 - arithmetic
+## Example 2: arithmetic
 
 As presented in the aforementioned Wikipedia article, a PEG for
 recognizing simple arithmetic expressions for addition, subtraction,
