@@ -45,17 +45,15 @@ def neg(E): select( [E] == [] );
 ## Example 0 - Balanced Square Brackets
 
 A string consisting of nothing but square brackets ("[" and "]") may be said to be "balanced" if 
-the repeated application of `gsub("[[][]]"; "")` yields the empty string.  The PEG grammar
-for such strings leads to the following jq program for checking whether a string of square brackets
-is balanced.  See the Appendix for the def of `consume`.
+the repeated application of `gsub("[[][]]"; "")` yields the empty string.  To obtain a jq program
+that checks whether or not a string of square brackets is balanced can be directly derived from a literal
+transcription of a PEG grammar for such strings as follows.  
+The definitions of the generic `eos` (end-of-string) and `consume` filters are given in the Appendix. 
 ```
-# end of string
-def eos:
-  select((.remainder|length == 0));
 
 # a single expression
 def balancedExpression: 
-  consume("[[]") | (balancedExpression // .) | consume("[]]") ;
+  consume("[[]") | optional(balancedExpression) | consume("[]]") ;
 
 # The empty string is balanced:
 def balanced:
@@ -257,6 +255,10 @@ So the PEG grammar now looks like the corresponding regular expression:
 
 # Appendix - Helper Functions
 ```
+# end of string
+def eos:
+  select((.remainder|length == 0));
+
 def eval:
   if type == "array" then
     if length == 0 then null
