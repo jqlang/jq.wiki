@@ -251,7 +251,30 @@ So the PEG grammar now looks like the corresponding regular expression:
 
     Aplus_B( atoz; ing )
      
- 
+## Example 4: CSV-to-JSON
+
+Here is a PEG-based program for converting a string of comma-separated values to a JSON array of the corresponding fields.
+This program can be used as simple CSV-to-TSV translator by adding a call to `@tsv`.  The definitions of the
+helper functions (`parse` and `consume`) are given in the Appendix.
+```
+# White space
+def ws: consume(" *");
+
+def quoted_field_content:
+  parse("((\"\")|([^\"]))*")
+  | .result[-1] |= gsub("\"\""; "\"");
+
+def unquoted_field: parse("[^,\"]*");
+
+def quoted_field: consume("\"") | quoted_field_content | consume("\"");
+
+def field: (ws | quoted_field | ws) // unquoted_field;
+
+def record: field | star(consume(",") | field);
+
+def csv2json:
+  {remainder: .} | record | .result;
+``` 
 
 # Appendix - Helper Functions
 ```
