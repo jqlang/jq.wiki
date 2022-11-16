@@ -20,6 +20,7 @@ For an introduction to Parsing Expression Grammars, see for example https://en.w
 * [Example 2: arithmetic](#example-2-arithmetic)
 * [Example 3: [a-z]+ing](#example-3-a-zing)
 * [Example 4: CSV-to-JSON](#example-4-csv-to-json)
+* [Appendix - Helper Functions](#appendix---helper-functions)
 
 ## Transcribing a PEG grammar to jq
 
