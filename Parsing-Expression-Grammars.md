@@ -14,12 +14,12 @@ the third example below.
 
 For an introduction to Parsing Expression Grammars, see for example https://en.wikipedia.org/wiki/Parsing_expression_grammar
 ### Table of Contents
-* [Transcribing a PEG grammar to jq](./transcribing-a-peg-grammar-to-jq)
-* [Example 0: Balanced Square Brackets](#example-0---balanced-square-brackets)
-* [Example 1: a^n b^n c^n : n >= 1](#example-1---an-bn-cn--n--1)
-* [Example 2: arithmetic](#example-2---arithmetic)
-* [Example 3: [a-z]+ing](#example-3---a-zing)
-* [Example 4: CSV-to-JSON](#example-4---csv-to-json)
+* [Transcribing a PEG grammar to jq](#transcribing-a-peg-grammar-to-jq)
+* [Example 0: Balanced Square Brackets](#example-0-balanced-square-brackets)
+* [Example 1: a^n b^n c^n : n >= 1](#example-1-an-bn-cn--n--1)
+* [Example 2: arithmetic](#example-2-arithmetic)
+* [Example 3: [a-z]+ing](#example-3-a-zing)
+* [Example 4: CSV-to-JSON](#example-4-csv-to-json)
 
 ## Transcribing a PEG grammar to jq
 
