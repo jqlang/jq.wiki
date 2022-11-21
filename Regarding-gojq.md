@@ -45,7 +45,7 @@ only retains the precision of integer literals.
      is incorrect, and indeed gojq-0.12.4 implemented the intended
      semantics; this however introduced an unwanted discrepancy
      between jq and gojq, and as of this writing, gojq now mimics jq's
-     faulty handling of these "$-variables".
+     faulty handling of these "$-variables". (See https://github.com/itchyny/gojq/issues/107)
 
    * gojq supports YAML, both as input and as output.
 
