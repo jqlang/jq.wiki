@@ -10,7 +10,7 @@ PEG grammar, can be achieved with either no or only minimal changes to
 the transcribed grammar. This is illustrated in the second example below.
 
 jq also has the machinery required to add parameterized non-terminals, as illustrated in
-the third example below.
+Example 3 below.
 
 For an introduction to Parsing Expression Grammars, see for example https://en.wikipedia.org/wiki/Parsing_expression_grammar
 ### Table of Contents
