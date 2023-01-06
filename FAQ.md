@@ -1091,15 +1091,28 @@ the [jq Language Description](https://github.com/stedolan/jq/wiki/jq-Language-De
 
 **𝑸**: What bindings are available for SQLite?
 
-**A**: [Datasette](https://datasette.readthedocs.io/en/stable/index.html) has a jq binding for SQLite. 
+**A**:
+* [sqlite_jq](https://github.com/mgdm/sqlite-jq) is an SQLite extension based on gojq, the Go implementation of jq.
 
-Specifically, the [datasette-jq plugin](https://github.com/simonw/datasette-jq) adds a custom SQL function for filtering and transforming values from JSON columns using jq. To see it in action, visit 
+* [Datasette](https://datasette.readthedocs.io/en/stable/index.html) has a jq binding for SQLite. 
+
+The sqlite_jq extension adds an SQLite function `jq(JSON, JQ)` and a table-valued function `jq_each(JSON, JQ)`.  
+
+The `jq` function can be used for exploration of a column of JSON values, as well as to extract data.
+
+The `jq_each` function can be used to import data from a JSON file. For example, assuming the file `airline_routes.json` contains a single object, it can be imported as singleton key-value objects as follows:
+```
+insert into raw_data select * from jq_each(readfile('airline_routes.json'),
+  '.[]|to_entries[] | {(.key): .value}');
+```
+For further details, see https://mgdm.net/weblog/using-jq-in-sqlite/
+
+
+The [datasette-jq plugin](https://github.com/simonw/datasette-jq) adds a custom SQL function for filtering and transforming values from JSON columns using jq. To see it in action, visit 
 https://datasette-jq-demo.datasette.io/ 
 and enter a jq query such as:
 
     select jq(info, "[.info.author, (.info|length)]") from packages limit 10;
-
-Here, the first argument of the function call is the column name.
 
 ### Projects
 
