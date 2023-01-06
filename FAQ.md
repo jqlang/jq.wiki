@@ -857,6 +857,24 @@ The key to producing JSON Lines is the -c ("compact") option.  To convert a JSON
 
     jq -s -c 'sort_by(.id)[]'
 
+**𝑸**: How can I use jq to import JSON into an SQLite database?
+
+**A**: One way is to use sqlite3, the SQLite CLI. The main idea is to use `.mode line` in conjunction with the `.import` command.
+
+For example, suppose `input.json` contains a JSON array, each top-level item of which is to become a row in a table named `input`.
+One could proceed as follows:
+```
+sqlite> create table input (
+    json JSON
+);
+sqlite> .mode line
+sqlite> .import "|jq -c .[] input.json" input
+sqlite> select * from input limit 1;
+ json = {"key_one":1,"key_two":2,"key_three":3}
+sqlite> 
+```
+See also the sqlite_jq SQLite extension described below.
+
 **𝑸**: Why is jq not loading my module correctly?
 
 A: If the rules for determining where jq will look for a module specified with the `include` or `import` directive are not working in your favor, consider specifying the pathname as part of the directive itself, e.g.
