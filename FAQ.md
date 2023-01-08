@@ -859,7 +859,7 @@ The key to producing JSON Lines is the -c ("compact") option.  To convert a JSON
 
 **𝑸**: How can I pipe the output from non-JSON data in POSTGRESQL to jq?
 
-**A**: Use `row_to_json' in conjunction with the -t flag:
+**A**: Use `row_to_json` in conjunction with the `-t` flag:
 
     psql ${pg_uri} -c 'SELECT row_to_json(t) FROM (SELECT * FROM two_rows) t;' -t
 
@@ -879,7 +879,7 @@ sqlite> select * from input limit 1;
  json = {"key_one":1,"key_two":2,"key_three":3}
 sqlite> 
 ```
-See also the sqlite_jq SQLite extension described below.
+For very large JSON files, you might wish to use jq's "streaming parser", i.e. the `--stream` option. See also the `sqlite_jq` SQLite extension described below.
 
 **𝑸**: Why is jq not loading my module correctly?
 
