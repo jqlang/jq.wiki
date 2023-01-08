@@ -1116,7 +1116,7 @@ the [jq Language Description](https://github.com/stedolan/jq/wiki/jq-Language-De
 
 The sqlite_jq extension adds an SQLite function `jq(JSON, JQ)` and a table-valued function `jq_each(JSON, JQ)`.  
 
-The `jq` function can be used for exploration of a column of JSON values, as well as to extract data, and in `CREATE INDEX` functions, e.g.:
+The `jq` function can be used for exploration of a column of JSON values, as well as to extract data, and in `CREATE INDEX` statements, e.g.:
 
     CREATE INDEX name_index ON json_data ( jq(json, '.name') COLLATE NOCASE );
 
