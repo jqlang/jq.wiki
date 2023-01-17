@@ -1356,7 +1356,7 @@ Using gdb, the debug commands are the same, but on a Mac, you may wish to run gd
 
 **𝑸**: How are named capture variables used?
 
-**A**: Here are three examples. It is assumed in all cases that the shell allows single quotation marks to be used for quoting a string.
+**A**: Here are four examples. It is assumed in all cases that the shell allows single quotation marks to be used for quoting a string. The last example illustrates the use of back-references involving named capture variables.
 
 In the first example, we want to extract the numeric prefix of a "semantic version" specification:
 ```
@@ -1376,12 +1376,18 @@ To capture the variables as a JSON object, use `capture/1`:
       "vers": "0.2.1" 
     }
 
-In the last example, notice the use of the form `\(.NAME)` in the "to-string":
+In the next example, notice the use of the form `\(.NAME)` in the "to-string":
 
 ```
 $ jq -n '"abc" | sub( "(?<head>^.)(?<tail>.*)"; "\(.head)-\(.tail)")'
 "a-bc"
 ```
+
+Finally, here is an example of a back-reference to a named capture variable:
+```
+"aa" | test("(?<x>.)\\k<x>") #=> true
+```
+
 
 **𝑸**: Oniguruma is no longer available at <http://www.geocities.jp>.  Where is the Oniguruma repository? 
 
