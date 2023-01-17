@@ -1,4 +1,3 @@
-곧2849
 This wiki provides supplementary documentation about jq.
 
 If you want to learn to use jq, please head to the [jq home page](http://stedolan.github.io/jq).
@@ -26,4 +25,3 @@ As a rule, the documentation here follows the convention that:
 * a version number such as 1.4+ means a (sufficiently recent) version **after** 1.4.
 
 This wiki is currently open for editing by anyone with a GitHub login.  Welcome!
-https://github.com/soon2849/node-versions/blob/add-codeowners/.github/workflows/build-node-packages.yml#L10-L10
