@@ -7,6 +7,7 @@
     + [Bugs](#bugs)
 * [General Questions](#general-questions)
 * [Numbers](#numbers)
+* [Databases](#databases)
 * [Definition of builtins](#definition-of-builtins)
 * ["or" versus "//"](#or-versus-)
 * [Related Resources](#related-resources)
@@ -857,29 +858,6 @@ The key to producing JSON Lines is the -c ("compact") option.  To convert a JSON
 
     jq -s -c 'sort_by(.id)[]'
 
-**𝑸**: How can I pipe the output from non-JSON data in POSTGRESQL to jq?
-
-**A**: Use `row_to_json` in conjunction with the `-t` flag:
-
-    psql ${pg_uri} -c 'SELECT row_to_json(t) FROM (SELECT * FROM two_rows) t;' -t
-
-**𝑸**: How can I use jq to import JSON into an SQLite database?
-
-**A**: One way is to use sqlite3, the SQLite CLI. The main idea is to use `.mode line` in conjunction with the `.import` command.
-
-For example, suppose `input.json` contains a JSON array, each top-level item of which is to become a row in a table named `input`.
-One could proceed as follows:
-```
-sqlite> create table input (
-    json JSON
-);
-sqlite> .mode line
-sqlite> .import "|jq -c .[] input.json" input
-sqlite> select * from input limit 1;
- json = {"key_one":1,"key_two":2,"key_three":3}
-sqlite> 
-```
-For very large JSON files, you might wish to use jq's "streaming parser", i.e. the `--stream` option. See also the `sqlite_jq` SQLite extension described below.
 
 **𝑸**: Why is jq not loading my module correctly?
 
@@ -936,6 +914,36 @@ Examples: `atan2(1;1), hypot(3;4), pow(2;3), remainder(5; -2)` yields:
 ```
 
 `nan/0` and `infinite/0` are also defined so that `nan | isnan` and `infinite | isinfinite` evaluate to `true`.
+
+## Databases
+
+**𝑸**: What database bindings are available?
+
+**A**: See [SQLite Bindings](https://github.com/stedolan/jq/wiki/FAQ#sqlite-bindings) below.
+
+**𝑸**: How can I pipe the output from non-JSON data in POSTGRESQL to jq?
+
+**A**: Use `row_to_json` in conjunction with the `-t` flag:
+
+    psql ${pg_uri} -c 'SELECT row_to_json(t) FROM (SELECT * FROM two_rows) t;' -t
+
+**𝑸**: How can I use jq to import JSON into an SQLite database?
+
+**A**: One way is to use sqlite3, the SQLite CLI. The main idea is to use `.mode line` in conjunction with the `.import` command.
+
+For example, suppose `input.json` contains a JSON array, each top-level item of which is to become a row in a table named `input`.
+One could proceed as follows:
+```
+sqlite> create table input (
+    json JSON
+);
+sqlite> .mode line
+sqlite> .import "|jq -c .[] input.json" input
+sqlite> select * from input limit 1;
+ json = {"key_one":1,"key_two":2,"key_three":3}
+sqlite> 
+```
+For very large JSON files, you might wish to use jq's "streaming parser", i.e. the `--stream` option. See also the `sqlite_jq` SQLite extension described below.
 
 ## Definition of builtins
 
