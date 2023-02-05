@@ -131,7 +131,32 @@ jqMaster -M -n '123456789123456789123456789123456789123456789123456789.0000|[.,t
 
 For a full listing of keywords and other details, see [Keywords](https://github.com/stedolan/jq/wiki/How-to:-Avoid-Pitfalls#keywords).
 
+**𝑸**: What are some regex-related discrepancies between jq and gojq?
 
+**A**: jq's `gsub` basically applies `sub` iteratively, and can sometimes match `\n` with `$`. This leads to some discrepancies with other regex engines. Here are two examples:
+```
+echo gsub:
+for jq in jq gojq
+do
+    echo $jq : $($jq -n '"aaa" | gsub("^a"; "b")' )
+done
+
+echo test:
+
+for jq in jq gojq
+do
+    echo $jq : $($jq -n '"abc\n" | test("c$")')
+done
+```
+Output:
+```
+gsub:
+jq : "bbb"
+gojq : "baa"
+test:
+jq : true
+gojq : false
+```
 ## Bugs
 **𝑸**: Why does `implode` sometimes raise an assertion violation error?
 
