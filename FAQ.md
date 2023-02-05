@@ -133,7 +133,7 @@ For a full listing of keywords and other details, see [Keywords](https://github.
 
 **𝑸**: What are some regex-related discrepancies between jq and gojq?
 
-**A**: jq's `gsub` basically applies `sub` iteratively, and can sometimes match `\n` with `$`. This leads to some discrepancies with other regex engines. Here are two examples:
+**A**: jq's `gsub` basically applies `sub` iteratively, and jq's regex engine will sometimes match `\n` with `$`. These characteristics lead to some discrepancies with other regex engines. Here are two examples:
 ```
 echo gsub:
 for jq in jq gojq
