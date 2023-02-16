@@ -1137,7 +1137,7 @@ the [jq Language Description](https://github.com/stedolan/jq/wiki/jq-Language-De
 
 **𝑸**: What language bindings are available for node.js?
 
-**A**: https://github.com/sanack/node-jq
+**A**: https://github.com/sanack/node-jq and https://github.com/port-labs/jq-node-bindings
 
 **𝑸**: What language bindings are available for browsers?
 
