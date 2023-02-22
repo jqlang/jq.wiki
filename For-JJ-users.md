@@ -4,6 +4,8 @@
 JJ uses a ["Path Syntax"](https://github.com/tidwall/gjson#path-syntax) that has some similarity to jq but there are significant differences.  Here are some JJ queries together with equivalent jq expressions, assuming the input is a single JSON object. In some cases, additional translations are shown or indicated following a "#".
 
 ```
+@this              >>  .
+@this.0            >>  .[0]
 name.last          >>  .name.last
 age                >>  .age
 children           >>  .children
@@ -23,11 +25,16 @@ friends.#[age>45]#.last            >> .friends[] | select(.age > 45) | .last
 friends.#[first%"D*"].last         >> .friends[] | first(select(.first|startswith("D"))) | .last  # or test("^D")
 ```
 
+### Streaming an array
+The equivalent of `jq .[] <<< [1,2,3]` is:
+```
+jj -l @this <<< [1,2,3]
+```
 ### Semantic Differences [PRELIMINARY]
 The following listing is probably incomplete.
 * `Repeated Keys` -
 If a key is repeated within a single object, JJ retrieves the first corresponding value whereas the regular jq parser ignores all but the last; however, the streaming jq parser can be used to ascertain all the given values.
-* `Numbers` - jq translates JSON numbers into IEEE 754 64-bit numbers, thus ensuring consistency, whereas
+* `Numbers` - jq up to and including jq 1.6 translates JSON numbers into IEEE 754 64-bit numbers and thereafter preserves precision of numeric literals, thus ensuring consistency, whereas
 JJ generally retains the numerical representation of numbers, but is sometimes inconsistent, e.g.
 
 ```
