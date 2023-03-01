@@ -117,7 +117,7 @@ One character, big difference.
 
 Given strings as input, the `index` family of filters (`index`, `rindex`,
 `indices`) return byte-oriented offsets.  For codepoint-oriented
-offsets, either use the array-oriented versions of these filters, or use `match/1` or `match/2`.  
+offsets, one can use the array-oriented versions of these filters, or `match/1` or `match/2`, or the definition of `myindex` given below.  
 
 For example:
 
@@ -131,7 +131,21 @@ For example:
     $ jq -cn '"a\u00e9b" | match("b").offset'
     2 
 
+```
+# codepoint-oriented version of `index/1` for strings
+# e.g. ("”#a" | myindex("#a")) yields 1
+def myindex($string):
+  ($string|length) as $sl
+  | if $sl > length
+    then null
+    else
+      explode as $x
+      | ($string|explode) as $s
+      | first(range(0; 1 + length - $sl) as $i
+              | select($x[$i: $sl+$i] == $s) | $i) // null 
+  end;
 
+```
 ### If A and B are arrays, `B|.[A]` is the same as `B|indices(A)`
 If A and B are JSON arrays, then `B|.[A]` asks for the sorted array of ALL the indices, $i, such that .[0:$i] + A is an initial subarray of B.  This has implications for `B|index(A)` as well.
 
