@@ -253,6 +253,10 @@ If X is not an array, then `index([X])` may be abbreviated to `index(X)`.
 
 Since `index/1` is implemented in a computationally inefficient manner, writing `index_by(A[]; . == X)` may be preferable to writing `A | index([X])` under certain circumstances.
 
+**𝑸**: Why does `index` return the wrong integer index when given a string with non-ASCII characters? Why does `"”#a" | index("#a")` yield 3 instead of 1?
+
+**A**: `index/1` is byte-oriented when processing strings.  See [[How-to:-Avoid-Pitfalls#index1-is-byte-oriented-but-match1-is-codepoint-oriented]]
+
 **𝑸**: Which date-time functions are sensitive to environment variables?
 
 ***A:*** `strflocaltime` and `localtime `in jq 1.6rc1 depend on the TZ (time-zone) environment variable, e.g.:
