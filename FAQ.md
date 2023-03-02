@@ -967,7 +967,7 @@ sqlite> create table input (
     json JSON
 );
 sqlite> .mode line
-sqlite> .separator '\t'
+sqlite> .separator "\t"
 sqlite> .import "|jq -c .[] input.json" input
 sqlite> select * from input limit 1;
  json = {"key_one":1,"key_two":2,"key_three":3}
