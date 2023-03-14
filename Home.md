@@ -1,4 +1,4 @@
-This wiki provides supplementary documentation about jq.
+This wiki provides supplementary documentation about jq. 
 
 If you want to learn to use jq, please head to the [jq home page](http://stedolan.github.io/jq).
 There you will find an overview, a tutorial, and a [manual](https://stedolan.github.io/jq/manual/).
