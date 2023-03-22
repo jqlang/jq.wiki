@@ -132,7 +132,7 @@ A symbol (in any context other than where it gets defined) always effectively ap
 
 Functions are defined with `def IDENT: BODY;` or `def IDENT(arg0; arg1; ..; argN): BODY;`.  Any reference to the function’s name in the body is bound to the same, which then allows recursion.  The arguments are themselves also functions bound to the expressions passed in at where the defined function is applied.  Function definitions can be included just about everywhere (e.g., `... | def foo: ...; ...`).
 
-E.g., in the body of a function defined as `def cond(c; t; f): if c then t else f end;` the function symbols `c`, `t`, and `f`, are bound to the first, second, and third argument expressions, respectively, and the name of the function, `cond` with ariness 2, is made visible to all jq code that follows its definition.
+E.g., in the body of a function defined as `def cond(c; t; f): if c then t else f end;` the function symbols `c`, `t`, and `f`, are bound to the first, second, and third argument expressions, respectively, and the name of the function, `cond` with ariness 3, is made visible to all jq code that follows its definition.
 
 Note well that `foo`, `foo(expr)`, `foo(expr0; expr1)`, and so on, are all different functions.  The number of arguments passed determines which `foo` is applied.  We can and do refer to the first as `foo/0`, the next as `foo/1`, and so on.
 
