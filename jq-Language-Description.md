@@ -227,7 +227,7 @@ jq does not have lazy evaluation as such.  But because all function arguments ar
 Consider the `limit/2` builtin function: it outputs the first `$n` values of its second argument thunk:
 
 ```
-$ time jq -cn '[limit(5; range(1000000)|range(1000000))]'
+$ time jq -cn '[limit(5; range(1000000))]'
 [0, 1, 2, 3, 4]
 
 real    0m0.02s
