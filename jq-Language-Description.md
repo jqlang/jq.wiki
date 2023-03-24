@@ -340,7 +340,7 @@ Given a datum like `{"a":{"b":[{"c":0},{"d":1}]}}` we can have path expressions 
  - `..` => matches all paths in the input
  - `.a.b[0].c` => matches the path to the value `0`
  - `.a.b[1].d` => matches the path to the value `1`
- - `.a[]b[][]` => matches all the paths in this input
+ - `.a[][][]` => matches all the leaf paths in this input
  - `.a.b|..`   => matches all paths below `.a.b`
 
 and so on.
