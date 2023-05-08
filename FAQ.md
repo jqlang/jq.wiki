@@ -1449,7 +1449,13 @@ $
 
 Notice the use of the "-n" option.  
 
-More generally: 
+Here's how to use the streaming parser to access the value of a top-level key, say `$key`:
+```
+jq -n --arg key "$key" --stream 'first(fromstream( (inputs | select(.[0][0] == $key)), [[$key]] ))
+
+```
+
+To "splat" an array (i.e. run the equivalent of `jq -c '.[]'`): 
 
 ```
 $ echo '[{"foo":"bar"},99,null,{"foo":"baz"}]' |
@@ -1461,7 +1467,7 @@ null
 $ 
 ```
 
-Here is another example.  Suppose we want to extract some information from certain JSON objects in a very large JSON document.  For the sake of specificity, let's consider the case where the following would be appropriate except for the size of the JSON document:
+Here's a more complex example.  Suppose we want to extract some information from certain JSON objects in a very large JSON document.  For the sake of specificity, let's consider the case where the following would be appropriate except for the size of the JSON document:
 
     .. | objects | select(.class=="FINDME"?) | .id
 
