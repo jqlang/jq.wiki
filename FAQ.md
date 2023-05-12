@@ -1096,7 +1096,7 @@ the [jq Language Description](https://github.com/stedolan/jq/wiki/jq-Language-De
 ### Editor Bindings
 **𝑸**: What bindings are available for Atom?
 
-**A**: https://atom.io/packages/language-jq
+**A**: https://atom.io/packages/language-jq - Broken link
 
 **𝑸**: What bindings are available for emacs?
 
