@@ -1094,10 +1094,6 @@ the [jq Language Description](https://github.com/stedolan/jq/wiki/jq-Language-De
 [[How-to:-Avoid-Pitfalls]], and the examples at [Rosettacode.org](https://rosettacode.org/wiki/Category:Jq).
 
 ### Editor Bindings
-**𝑸**: What bindings are available for Atom?
-
-**A**: https://atom.io/packages/language-jq - Broken link
-
 **𝑸**: What bindings are available for emacs?
 
 **A**: https://melpa.org/#/jq-mode
@@ -1425,6 +1421,40 @@ $ jq -n '"abc" | sub( "(?<head>^.)(?<tail>.*)"; "\(.head)-\(.tail)")'
 Finally, here is an example of a back-reference to a named capture variable:
 ```
 "aa" | test("(?<x>.)\\k<x>") #=> true
+```
+
+***𝑸***: How are parenthesized groupings used in `scan`? Can such groupings be nested?
+
+***A***: If the regex argument of `scan` includes one or more parenthesized groups, then each array
+in the resultant stream includes one item per group.  This also applies to nested groups.
+
+For example, suppose we wish to use `scan/1` to parse strings of the form `(key: *value *)*`
+where no key contains ":" and no value contains a space, the goal being to produce a stream of arrays of
+the form: [key, value]
+
+This could be done by
+```
+scan( "([^:]+): *([^ ]+) *" )
+```
+For example:
+```
+input: "a:b c:d e:f"
+output:
+["a","b"]
+["c","d"]
+["e","f"]
+```
+
+If we wished to retain the entire "key: *value" string as well, we could use the jq expression:
+```
+scan( "(([^:]+): *([^ ]+)) *" )
+```
+
+Using the same input as above, the output would be:
+```
+["a:b","a","b"]
+["c:d","c","d"]
+["e:f","e","f"]
 ```
 
 
