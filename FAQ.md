@@ -68,7 +68,7 @@ What can I do?
 
 **𝑸**: What are the pre-requisites for compiling and installing jq from GitHub?
 
-**A**: To create a jq executable from source requires a C development environment, preferably with a recent version of bison (3.0 or newer), but if you can't get a recent-enough bison you can use the `--disable-maintainer-mode` option to `./configure`.  See <http://stedolan.github.io/jq/download> for details.  To get regexp support you'll also need to have Oniguruma installed.
+**A**: To create a jq executable from source requires a C development environment, preferably with a recent version of bison (3.0 or newer), but if you can't get a recent-enough bison you can use the `--disable-maintainer-mode` option to `./configure`.  See <http://jqlang.github.io/jq/download> for details.  To get regexp support you'll also need to have Oniguruma installed.
 
 
 **𝑸**: How do I install oniguruma?
@@ -84,7 +84,7 @@ If you have a recipe to share, please add it to the [[Installation]] page on thi
 
 **𝑸**: Are there any complete recipes for installing jq from source?
 
-**A**: See the main [README](https://github.com/stedolan/jq/blob/master/README.md) for jq, and the [[Installation]] wiki page.
+**A**: See the main [README](https://github.com/jqlang/jq/blob/master/README.md) for jq, and the [[Installation]] wiki page.
 
 ## Troubleshooting
 
@@ -123,13 +123,13 @@ jqMaster -M -n '123456789123456789123456789123456789123456789123456789.0000|[.,t
   
 **𝑸**: Can jq be used as a JSON validator?
 
-**A**: Strictly speaking, no. Although jq is fairly strict about what it accepts as JSON, there is currently no "strict" mode, and jq will quietly accept some not-strictly-valid JSON texts, e.g. `00` is mapped to `0`.  See also the subsection on [numbers](https://github.com/stedolan/jq/wiki/FAQ#numbers) below.  However jq can be very helpful in pinpointing discrepancies from JSON.
+**A**: Strictly speaking, no. Although jq is fairly strict about what it accepts as JSON, there is currently no "strict" mode, and jq will quietly accept some not-strictly-valid JSON texts, e.g. `00` is mapped to `0`.  See also the subsection on [numbers](https://github.com/jqlang/jq/wiki/FAQ#numbers) below.  However jq can be very helpful in pinpointing discrepancies from JSON.
 
 **𝑸**: Are there restrictions on variable names? Why does the use of $end result in a “syntax error”?
 
 **A**: Reserved words such as `end` cannot be used as $-variable names.  Sorry😱
 
-For a full listing of keywords and other details, see [Keywords](https://github.com/stedolan/jq/wiki/How-to:-Avoid-Pitfalls#keywords).
+For a full listing of keywords and other details, see [Keywords](https://github.com/jqlang/jq/wiki/How-to:-Avoid-Pitfalls#keywords).
 
 **𝑸**: What are some regex-related discrepancies between jq and gojq?
 
@@ -168,7 +168,7 @@ Assertion failed: (codepoint >= 0 && codepoint <= 0x10FFFF), function jvp_utf8_e
 
 **𝑸**: What can I do about bugs related to time zones?
 
-**A**: `strflocaltime` in jq version 1.6 and earlier has silent bugs (see e.g. https://github.com/stedolan/jq/pull/2202).
+**A**: `strflocaltime` in jq version 1.6 and earlier has silent bugs (see e.g. https://github.com/jqlang/jq/pull/2202).
 We suggest you check the results, e.g. using gojq, the Go implementation of jq, or use gojq instead for transformations involving "local time".
 
 **𝑸**: What bugs were introduced in jq 1.6?
@@ -181,7 +181,7 @@ This bug affects `map_values` because it is implemented using `|=`; for example:
 
 * `{a:0} | map_values(tostring?)` incorrectly evaluates to `{}`.
 
-This bug was [fixed](https://github.com/stedolan/jq/commit/e74eab828e658de3eca089f82b84fb67ed4c3a75) in November 2019, but if your builtin def of `map_values` is not working, you can simply redefine it in your program as: 
+This bug was [fixed](https://github.com/jqlang/jq/commit/e74eab828e658de3eca089f82b84fb67ed4c3a75) in November 2019, but if your builtin def of `map_values` is not working, you can simply redefine it in your program as: 
 `def map_values(f): with_entries(.value = (.value|f));`
 
 ## General Questions
@@ -191,7 +191,7 @@ This bug was [fixed](https://github.com/stedolan/jq/commit/e74eab828e658de3eca08
 **A**:
 * For usage questions, try stackoverflow.com, where the `jq` tag is used for jq-related questions.
 You can browse jq questions at http://stackoverflow.com/questions/tagged/jq or google using the terms site:stackoverflow.com jq
-* Here at github, you can browse this wiki or use the github search engine to search "Issues".  If you believe you have found a bug that has not previously been reported, or if you have an enhancement request that has not already been made, then please open an issue at https://github.com/stedolan/jq/issues.
+* Here at github, you can browse this wiki or use the github search engine to search "Issues".  If you believe you have found a bug that has not previously been reported, or if you have an enhancement request that has not already been made, then please open an issue at https://github.com/jqlang/jq/issues.
 * You can also try the #jq chatroom on libera (https://web.libera.chat/; https://en.irc2go.com/webchat/?net=Libera.Chat&room=jq)
 
 **𝑸**: How can I access the value of a key with hyphens or `$` or other special characters in it?  Why does `.a.["$"] ` produce a syntax error?
@@ -301,7 +301,7 @@ This approach is applicable so long as none of the values contains a newline cha
       "2"
     ]
 
-As of February 25, 2017, a variable number of JSON arguments can be passed to jq on the command line using the "--args" and/or "--jsonargs" command-line options.  See the [manual](https://stedolan.github.io/jq/manual/) for details.
+As of February 25, 2017, a variable number of JSON arguments can be passed to jq on the command line using the "--args" and/or "--jsonargs" command-line options.  See the [manual](https://jqlang.github.io/jq/manual/) for details.
 
 **𝑸**: Is jq's `sort` stable?
 
@@ -396,7 +396,7 @@ def
 abc
 ```
 
-Note that values passed in in this manner are always strings. Recent versions of jq also have the `--argjson` option. See the [jq manual](http://stedolan.github.io/jq/manual/) for further options and details.  
+Note that values passed in in this manner are always strings. Recent versions of jq also have the `--argjson` option. See the [jq manual](http://jqlang.github.io/jq/manual/) for further options and details.  
 
 (2) Careful use of quotation marks can also be helpful, e.g.
 
@@ -486,7 +486,7 @@ def walk(f):
 
 **𝑸**: How can I use jq as a template engine?
 
-**A**: See https://github.com/stedolan/jq/wiki/Cookbook#using-jq-as-a-template-engine
+**A**: See https://github.com/jqlang/jq/wiki/Cookbook#using-jq-as-a-template-engine
 
 **𝑸**: How can I select a specific set of key-value pairs from a JSON object?  How can I use one object as a template for querying another? How can I delete keys from an embedded object?
 
@@ -565,7 +565,7 @@ To delete all occurrences of a particular value, use array subtraction as it ret
 
 **𝑸**: How can I merge two JSON objects?
 
-**A**: The `+` operator can always be used to merge two objects, but `+` resolves conflicts simply by ignoring the conflicting values in the left-hand-side operand.  The `*` operator is also available (see the [jq Manual](https://stedolan.github.io/jq/manual/#Builtinoperatorsandfunctions) for details).  To resolve conflicting values, say v1 and v2, by combining the two values into an array, see [this gist](https://gist.github.com/pkoppstein/5eac78d3e9618cfabd7d).  The "combine" filter defined there achieves commutativity and associativity by using "unique".  See also the next Q&A.
+**A**: The `+` operator can always be used to merge two objects, but `+` resolves conflicts simply by ignoring the conflicting values in the left-hand-side operand.  The `*` operator is also available (see the [jq Manual](https://jqlang.github.io/jq/manual/#Builtinoperatorsandfunctions) for details).  To resolve conflicting values, say v1 and v2, by combining the two values into an array, see [this gist](https://gist.github.com/pkoppstein/5eac78d3e9618cfabd7d).  The "combine" filter defined there achieves commutativity and associativity by using "unique".  See also the next Q&A.
 
 **𝑸**: How can I convert an array of objects into an object of corresponding arrays? How can I meld an array of objects, $a, into a single object with keys, $k, such that .[$k][$i] is $a[$i][$k]?
 
@@ -687,7 +687,7 @@ Then the value of `$x` in the jq program would be the string "123".
 
 **𝑸**: How can I modify some or all of the keys in a JSON entity, no matter how deeply nested? How can I rename keys programmatically?
 
-**A**: If your jq has `walk/1` as a builtin, then it can be used as described below; otherwise, you can simply include its definition (available on this page or, for example, from https://github.com/stedolan/jq/blob/master/src/builtin.jq) in your jq script.
+**A**: If your jq has `walk/1` as a builtin, then it can be used as described below; otherwise, you can simply include its definition (available on this page or, for example, from https://github.com/jqlang/jq/blob/master/src/builtin.jq) in your jq script.
 
 The following filter recursively walks the input JSON entity, changing each encountered key, k, to (`k|filter`), where "filter" is the specified filter, which may be any jq expression. The usual clobbering rules regarding duplicate object keys apply.
 
@@ -763,7 +763,7 @@ yields:
     $ jq -R -s 'split("\n") | map( split("\t") )'
 
 This simply produces an array of arrays, each representing one row.  If the first row contains headers, and if it is desired to produce an array of objects with the headers as keys, then see the
-[Cookbook](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json)
+[Cookbook](https://github.com/jqlang/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json)
 
 CSV files are trickier, firstly because there are several "standards", and secondly because of certain intrinsic potential complexities.  
 
@@ -783,7 +783,7 @@ faq ["Format-Agnostic-jQ"](https://github.com/jzelinskie/faq) supports:
 
 Note that the kislyuk version of `yq` (https://github.com/kislyuk/yq) also includes an executable, `xq`, for handling XML.
 
-See also the previously mentioned [recipe](https://github.com/stedolan/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json).
+See also the previously mentioned [recipe](https://github.com/jqlang/jq/wiki/Cookbook#convert-a-csv-file-with-headers-to-json).
 
 To process other formats, please use the appropriate transmogrification tools.  Often a Google search using terms such as bcor2json or msgpack2json will yield some nuggets.
 
@@ -894,7 +894,7 @@ A: If the rules for determining where jq will look for a module specified with t
 
     include "foo" {search: "~/jq/library"};
 
-For further details about using modules, see the jq manual and [Cookbook](https://github.com/stedolan/jq/wiki/Cookbook).
+For further details about using modules, see the jq manual and [Cookbook](https://github.com/jqlang/jq/wiki/Cookbook).
 
 ## Numbers
 
@@ -948,7 +948,7 @@ Examples: `atan2(1;1), hypot(3;4), pow(2;3), remainder(5; -2)` yields:
 
 **𝑸**: What database bindings are available?
 
-**A**: See [SQLite Bindings](https://github.com/stedolan/jq/wiki/FAQ#sqlite-bindings) below.
+**A**: See [SQLite Bindings](https://github.com/jqlang/jq/wiki/FAQ#sqlite-bindings) below.
 
 **𝑸**: How can I pipe the output from non-JSON data in POSTGRESQL to jq?
 
@@ -981,7 +981,7 @@ Note: As of Feb 13, 2017 (revision 1c806b), jq has a builtin function, `builtins
 
 **𝑸**: How can I view the definition of a jq builtin function?
 
-**A**: https://github.com/stedolan/jq/blob/master/src/builtin.jq
+**A**: https://github.com/jqlang/jq/blob/master/src/builtin.jq
 
 
 **𝑸**: How can I circumvent the limitation that `leaf_paths` does not generate paths to `null`?
@@ -1005,7 +1005,7 @@ This definition of `allpaths` is written so that anyone who wants to define `con
 * the builtin `recurse(f)` is defined in terms of: `def r: (f | select | r);`
 * `conditional_recurse(f)` is defined in terms of: `def r: (select | f | r);`
 
-See also [#1163](https://github.com/stedolan/jq/issues/1163)
+See also [#1163](https://github.com/jqlang/jq/issues/1163)
 
 
 **𝑸**: Is it possible to redefine jq builtins?
@@ -1084,13 +1084,13 @@ produces (1, 2)
 
 **𝑸**: What tutorials are available for jq?
 
-* The "official" tutorial: https://stedolan.github.io/jq/tutorial/
+* The "official" tutorial: https://jqlang.github.io/jq/tutorial/
 * "Reshaping JSON with jq": http://programminghistorian.org/lessons/json-and-jq
 * "jq is sed for JSON": https://robots.thoughtbot.com/jq-is-sed-for-json
 * "jq for parsing JSON": http://www.compciv.org/recipes/cli/jq-for-parsing-json/
 
 See also the jq [[Cookbook]], 
-the [jq Language Description](https://github.com/stedolan/jq/wiki/jq-Language-Description),
+the [jq Language Description](https://github.com/jqlang/jq/wiki/jq-Language-Description),
 [[How-to:-Avoid-Pitfalls]], and the examples at [Rosettacode.org](https://rosettacode.org/wiki/Category:Jq).
 
 ### Editor Bindings
@@ -1264,9 +1264,9 @@ In the following:
 
 **𝑸**: Is there a NEWS or Changelog file that documents when a particular feature was released?
 
-**A**: https://github.com/stedolan/jq/blob/master/NEWS
+**A**: https://github.com/jqlang/jq/blob/master/NEWS
 
-See also https://github.com/stedolan/jq/releases
+See also https://github.com/jqlang/jq/releases
 
 **𝑸**: In which versions of jq is the ordering of the keys of an object preserved?
 
@@ -1522,10 +1522,10 @@ Invocation:
 
     jq -n --stream -f program.jq input.json
 
-See also the [jq Cookbook](https://github.com/stedolan/jq/wiki/Cookbook#processing-huge-json-texts),
+See also the [jq Cookbook](https://github.com/jqlang/jq/wiki/Cookbook#processing-huge-json-texts),
 the stackoverflow.com page [How to read a 100gb file with jq](https://stackoverflow.com/questions/74076187), the article
 [Handling Large JSON Files with Streaming](http://subtxt.in/library-data/2016/03/28/json_stream_jq), and of course
-the [jq manual](https://stedolan.github.io/jq/manual/).  
+the [jq manual](https://jqlang.github.io/jq/manual/).  
 
 ## Processing not-quite-valid JSON
 
