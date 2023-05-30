@@ -452,11 +452,11 @@ Then we put it all together: wrapping it on a filter is left as an exercise for 
                       "value": $row[.key]}) )
 ```
 
-_(This recipe is from [#623](https://github.com/stedolan/jq/issues/623).)_
+_(This recipe is from [#623](https://github.com/jqlang/jq/issues/623).)_
 
 ## Delete elements from objects recursively
 
-A straightforward and general way to delete key/value pairs from all objects, no matter where they occur, is to use `walk/1`. (If your jq does not have `walk/1`, then you can copy its definition from https://github.com/stedolan/jq/blob/master/src/builtin.jq)
+A straightforward and general way to delete key/value pairs from all objects, no matter where they occur, is to use `walk/1`. (If your jq does not have `walk/1`, then you can copy its definition from https://github.com/jqlang/jq/blob/master/src/builtin.jq)
 
 For example, to delete all "foo" keys, you could use the filter: 
 
@@ -466,7 +466,7 @@ walk(if type == "object" then del(.foo) else . end)
 
 It may also be possible to use the `recurse` builtin, as shown in the following example.
 
-Let's take the [`recurse` example](http://stedolan.github.io/jq/manual/#recurse) from the manual, and add a bunch of useless `{"foo": "bar"}` to it:
+Let's take the [`recurse` example](http://jqlang.github.io/jq/manual/#recurse) from the manual, and add a bunch of useless `{"foo": "bar"}` to it:
 
 ```jsonc
 {"name": "/", "foo": "bar", "children": [
@@ -508,11 +508,11 @@ If, instead of blacklisting `foo`, you'd rather whitelist `name` and `children`,
 recurse(.children[]) |= {name, children}
 ```
 
-_(This recipe is from [#263](https://github.com/stedolan/jq/issues/263).)_
+_(This recipe is from [#263](https://github.com/jqlang/jq/issues/263).)_
 
 ## Extract Specific Data for While Loop in Shell Script
 
-Thanks to @pkoppstein and @wtlangford in Issue [#663](https://github.com/stedolan/jq/issues/663), I (@RickCogley) was able to finalize a shell script to pull descriptive metadata from a database of ours, which has a REST interface. 
+Thanks to @pkoppstein and @wtlangford in Issue [#663](https://github.com/jqlang/jq/issues/663), I (@RickCogley) was able to finalize a shell script to pull descriptive metadata from a database of ours, which has a REST interface. 
 
 This cookbook entry makes use of `curl`, `while read` loops, and of course `jq` in a bash shell script. Once the JSON metadata files are output, they can be `git push`ed to a git repo, and diffed to see how the database settings change over time. 
 
@@ -781,7 +781,7 @@ When used in this way, they are both very easy to use.
 
 For example, consider the task of converting a top-level JSON array
 into a stream of its elements. The [jq
-FAQ](https://github.com/stedolan/jq/wiki/FAQ#streaming-json-parser)
+FAQ](https://github.com/jqlang/jq/wiki/FAQ#streaming-json-parser)
 shows how this can be done using jq's streaming parser.  By contrast,
 this can be accomplished very simply by running `jm` or `jstream -d 1`. 
 
@@ -883,7 +883,7 @@ jm -s
 {"b":[3,4]} 
 ```
 
-For further information about the streaming parser, see the jq Manual and the [FAQ](https:/stedolan/jq/wiki/FAQ#streaming-json-parser).
+For further information about the streaming parser, see the jq Manual and the [FAQ](https:/jqlang/jq/wiki/FAQ#streaming-json-parser).
 
 ## List keys used in any object in a list
 
@@ -927,7 +927,7 @@ Key points:
 
 ### Example 1: `~/.jq/library/library.jq`
 
-1. Copy the definition of `walk/1` to `$HOME/.jq/library/library.jq` (see e.g. https://github.com/stedolan/jq/blob/master/src/builtin.jq)
+1. Copy the definition of `walk/1` to `$HOME/.jq/library/library.jq` (see e.g. https://github.com/jqlang/jq/blob/master/src/builtin.jq)
 
 2. Invoke jq:
 
@@ -937,7 +937,7 @@ jq 'include "library"; walk(if type == "object" then del(.foo) else . end)' <<< 
 
 ### Example 2: `~/jq/library.jq`
 
-1. Copy the definition of `walk/1` to `$HOME/jq/library.jq` (see e.g. https://github.com/stedolan/jq/blob/master/src/builtin.jq)
+1. Copy the definition of `walk/1` to `$HOME/jq/library.jq` (see e.g. https://github.com/jqlang/jq/blob/master/src/builtin.jq)
 
 2. Invoke jq with the `-L` option:
 
