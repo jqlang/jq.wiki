@@ -1102,6 +1102,10 @@ the [jq Language Description](https://github.com/jqlang/jq/wiki/jq-Language-Desc
 
 **A**: https://github.com/vito-c/jq.vim
 
+**𝑸**: What bindings are available for gedit/gtksourceview?
+
+**A**: https://github.com/XHawk87/gtksourceview-jq-definition
+
 
 ### Language Bindings
 **𝑸**: What language bindings are available for Rust?
