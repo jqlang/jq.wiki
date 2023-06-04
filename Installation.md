@@ -1,4 +1,4 @@
-The "Download" page for jq at https://stedolan.github.io/jq/download/ also includes instructions for installing jq from source.  Downloads are also available from https://github.com/stedolan/jq/releases, and the [FAQ](https://github.com/stedolan/jq/wiki/FAQ) includes supplementary information about installing jq. 
+The "Download" page for jq at https://jqlang.github.io/jq/download/ also includes instructions for installing jq from source.  Downloads are also available from https://github.com/stedolan/jq/releases, and the [FAQ](https://github.com/stedolan/jq/wiki/FAQ) includes supplementary information about installing jq. 
 
 The above-mentioned resources should be regarded as the primary points of reference regarding installation of jq.
 
@@ -75,7 +75,7 @@ $ brew install autoconf automake libtool
 ## Part 2:
 $ mkdir github		
 $ cd github		
-$ git clone https://github.com/stedolan/jq.git		
+$ git clone https://github.com/jqlang/jq.git		
 $ cd jq
 
 ## Part 3 - 
@@ -111,7 +111,7 @@ Finally:
 ```
 $ mkdir github		
 $ cd github		
-$ git clone https://github.com/stedolan/jq.git		
+$ git clone https://github.com/jqlang/jq.git		
 $ cd jq; autoreconf -i ; ./configure ; make 
 ```
 
@@ -169,7 +169,7 @@ sudo make install
 ```
 
 **Build jq**
-Note: to cross-compile for a different OS/platform (e.g., Windows) see [Cross-compile](https://github.com/stedolan/jq/wiki/Cross-compilation).
+Note: to cross-compile for a different OS/platform (e.g., Windows) see [Cross-compile](https://github.com/jqlang/jq/wiki/Cross-compilation).
 ```
 cd ~/jq
 autoreconf -i
@@ -190,7 +190,7 @@ Note that jq version 1.5 has a bug on Windows that causes it to crash when given
 ## Windows using Appveyor
 There was a time when a wide range of versions of jq was available as jq.exe files from Appveyor. 
 As of February 2023, these have "expired", but if you want to explore the current
-state of things, visit https://ci.appveyor.com/project/stedolan/jq/history
+state of things, visit https://ci.appveyor.com/project/jqlang/jq/history
 
 If you can locate the "LATEST BUILD" button or a suitable version, then proceed accordingly.
 Next, click on one of the links under "JOB NAME" (depending on whether you want a 32-bit or 64-bit version), 
@@ -210,9 +210,9 @@ In brief:
 ```
 ENV JQ_VERSION='1.5'
 
-RUN wget --no-check-certificate https://raw.githubusercontent.com/stedolan/jq/master/sig/jq-release.key -O /tmp/jq-release.key && \
-    wget --no-check-certificate https://raw.githubusercontent.com/stedolan/jq/master/sig/v${JQ_VERSION}/jq-linux64.asc -O /tmp/jq-linux64.asc && \
-    wget --no-check-certificate https://github.com/stedolan/jq/releases/download/jq-${JQ_VERSION}/jq-linux64 -O /tmp/jq-linux64 && \
+RUN wget --no-check-certificate https://raw.githubusercontent.com/jqlang/jq/master/sig/jq-release.key -O /tmp/jq-release.key && \
+    wget --no-check-certificate https://raw.githubusercontent.com/jqlang/jq/master/sig/v${JQ_VERSION}/jq-linux64.asc -O /tmp/jq-linux64.asc && \
+    wget --no-check-certificate https://github.com/jqlang/jq/releases/download/jq-${JQ_VERSION}/jq-linux64 -O /tmp/jq-linux64 && \
     gpg --import /tmp/jq-release.key && \
     gpg --verify /tmp/jq-linux64.asc /tmp/jq-linux64 && \
     cp /tmp/jq-linux64 /usr/bin/jq && \
