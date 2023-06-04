@@ -190,7 +190,7 @@ Note that jq version 1.5 has a bug on Windows that causes it to crash when given
 ## Windows using Appveyor
 There was a time when a wide range of versions of jq was available as jq.exe files from Appveyor. 
 As of February 2023, these have "expired", but if you want to explore the current
-state of things, visit https://ci.appveyor.com/project/jqlang/jq/history
+state of things, visit https://ci.appveyor.com/project/stedolan/jq/history
 
 If you can locate the "LATEST BUILD" button or a suitable version, then proceed accordingly.
 Next, click on one of the links under "JOB NAME" (depending on whether you want a 32-bit or 64-bit version), 
