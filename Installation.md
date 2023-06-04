@@ -1,4 +1,4 @@
-The "Download" page for jq at https://jqlang.github.io/jq/download/ also includes instructions for installing jq from source.  Downloads are also available from https://github.com/stedolan/jq/releases, and the [FAQ](https://github.com/stedolan/jq/wiki/FAQ) includes supplementary information about installing jq. 
+The "Download" page for jq at https://jqlang.github.io/jq/download/ also includes instructions for installing jq from source.  Downloads are also available from https://github.com/jqlang/jq/releases, and the [FAQ](https://github.com/jqlang/jq/wiki/FAQ) includes supplementary information about installing jq. 
 
 The above-mentioned resources should be regarded as the primary points of reference regarding installation of jq.
 
