@@ -1142,7 +1142,13 @@ the [jq Language Description](https://github.com/jqlang/jq/wiki/jq-Language-Desc
 
 **𝑸**: What language bindings are available for node.js?
 
-**A**: https://github.com/sanack/node-jq and https://github.com/port-labs/jq-node-bindings
+**A**: 
+
+* https://github.com/g6123/node-libjq
+
+* https://github.com/sanack/node-jq
+
+* https://github.com/port-labs/jq-node-bindings
 
 **𝑸**: What language bindings are available for browsers?
 
