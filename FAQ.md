@@ -894,6 +894,10 @@ A: If the rules for determining where jq will look for a module specified with t
 
     include "foo" {search: "~/jq/library"};
 
+You can also use `$ORIGIN` when specifying the value in the search path; `$ORIGIN` will be replaced by the name of the directory in which the jq executable exists.  For example, if the jq executable you are using is in ~/bin, and library.jq is in ~/lib, you could write:
+
+    include "library" {search: "$ORIGIN/../lib"};
+
 For further details about using modules, see the jq manual and [Cookbook](https://github.com/jqlang/jq/wiki/Cookbook).
 
 ## Numbers
