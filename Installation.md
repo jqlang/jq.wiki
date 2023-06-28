@@ -99,8 +99,8 @@ can be made available by running:
 
 ```
 $ brew install bison
-# Ensure that this bison has priority, e.g. perhaps by running:
-# ln -s /usr/local/bin/bison ~/bin/bison
+# Ensure that this bison has priority than the system version.
+$ export PATH="$(brew --prefix)/opt/bison/bin:$PATH"
 ```
 
 Next, use `brew` to install or upgrade `oniguruma`, `autoconf`, `automake` and `libtool` as required, e.g.:
