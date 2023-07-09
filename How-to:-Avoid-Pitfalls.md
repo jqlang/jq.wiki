@@ -9,7 +9,7 @@ TOC
 * [Multi-arity Functions and Comma/Semi-colon Confusability](#multi-arity-functions-and-commasemi-colon-confusability)
 * [`index/1` is byte-oriented but `match/1` is codepoint-oriented](#index1-is-byte-oriented-but-match1-is-codepoint-oriented)
 * [If A and B are arrays, `B|.[A]` is the same as `B|indices(A)`](#if-a-and-b-are-arrays-then-b-a-is-the-same-as-b-indices-a)
-* [Overriding Operator Definitions]
+* [Overriding Operator Definitions](#overriding-operator-definitions)
 
 ### Keywords
 The fact that jq has keywords such as `if` and `end` has various implications, some of which may not be obvious.  In particular:
