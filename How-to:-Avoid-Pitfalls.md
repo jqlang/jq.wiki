@@ -9,6 +9,7 @@ TOC
 * [Multi-arity Functions and Comma/Semi-colon Confusability](#multi-arity-functions-and-commasemi-colon-confusability)
 * [`index/1` is byte-oriented but `match/1` is codepoint-oriented](#index1-is-byte-oriented-but-match1-is-codepoint-oriented)
 * [If A and B are arrays, `B|.[A]` is the same as `B|indices(A)`](#if-a-and-b-are-arrays-then-b-a-is-the-same-as-b-indices-a)
+* [Overriding Operator Definitions]
 
 ### Keywords
 The fact that jq has keywords such as `if` and `end` has various implications, some of which may not be obvious.  In particular:
@@ -157,3 +158,17 @@ jq -nc '[0,1,2,3,4,1,2] | .[[1,2]]'
 jq -nc '[0,1,2,3,4,1,2] | index([[1,2]])
 1
 ```
+
+### Overriding Operator Definitions
+
+Overriding operator definitions is possible but probably ill-advised if for no other reason
+than that the results can be surprising because of compile-time constant-folding.
+Consider, for example, what happens when we override `+` as follows:
+```
+def myplus($a;$b): _plus($a;$b);
+
+def _plus($a;$b): [ myplus($a;$b) ];
+```
+
+We might expect that the expression `1+2` would now evaluate to [3] but, because the constant-folding
+occurs before the new definition becomes effective, it will instead evaluate to `3`.
