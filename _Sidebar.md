@@ -14,6 +14,7 @@
 - **jq Internals**
     - [Introduction](./Internals:-introduction)
     - [Backtracking](./Internals:-backtracking)
+    - [jv](./C-API:-jv)
     - [Block representation](./Internals:-block-representation)
     - [jq Assignment operators](./Internals:-jq-Assigment-Operators)
     - [jq Path expressions](./Internals:-jq-Path-Expressions)
