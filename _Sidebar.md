@@ -12,11 +12,11 @@
     - [Avoid Pitfalls](./How-to:-Avoid-Pitfalls)
     - [Implement Finite State Machines in jq](./Finite-State-Machines-in-jq)
 - **jq Internals**
+    - [Introduction](./Internals:-introduction)
     - [Backtracking](./Internals:-backtracking)
     - [Block representation](./Internals:-block-representation)
     - [jq Assignment operators](./Internals:-jq-Assigment-Operators)
     - [jq Path expressions](./Internals:-jq-Path-Expressions)
-    - [Introduction](./Internals:-introduction)
     - [The compiler](./Internals:-the-compiler)
     - [The interpreter](./Internals:-the-interpreter)
     - [The linker](./Internals:-the-linker)
