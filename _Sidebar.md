@@ -14,6 +14,7 @@
 - **jq Internals**
     - [Backtracking](./Internals:-backtracking)
     - [Block representation](./Internals:-block-representation)
+    - [jq Assignment operators](./Internals:-jq-Assigment-Operators)
     - [Introduction](./Internals:-introduction)
     - [The compiler](./Internals:-the-compiler)
     - [The interpreter](./Internals:-the-interpreter)
