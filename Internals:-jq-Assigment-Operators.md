@@ -74,6 +74,8 @@ The jq-coded builtin `_assign` implements the jq-coded part of the `=` assignmen
 def _assign(paths; $value): reduce path(paths) as $p (.; setpath($p; $value));
 ```
 
+`_assign` is pretty self-explanatory.
+
 The jq-coded builtin `_modify` implements the jq-coded part of all the other assignment operators:
 
 ```jq
@@ -99,5 +101,9 @@ def _modify(paths; update):
 ```
 
 The `$$$$v` thing is an internal-only hack where evaluating `$$$$v` produces `$v`'s value, but also sets `$v` to `null` so that the next invocation of `$$$$v` or `$v` produces `null`.  This is done to avoid holding on to a reference that would cause copy-on-write behavior that would make `_modify` accidentally quadratic.
+
+In English we're reducing over the `paths` using an array as the reduction stat containing `.` and an initially empty array of paths to delete.  For any path for which `update` produces a value, we take the first value and alter `.` to set that value at that path.  For any path for which `update` produces no value (`empty`), we add that path to the array of paths to delete.  Once the reduction completes we then delete all the paths queued up for deletion.  We delay deletions because otherwise we risk deleting array elements incorrectly because we generally traverse array elements from the first to the last, but if we delete any non-last element then the indices of the remaining elements will decrement, which in turn causes subsequent deletions to be off.
+
+What's really tricky here is that we need to make sure we have just one reference to the reduction state when we get to `setpath([0] + $p; $v)` (where `update` produced a value) or `setpath([1, (.[1] | length)]; $p)` (where `update` was `empty` so we're queuing up a deletion of that path).  We also need to have only one reference to the value to be altered.
 
 TBD: Explain more.
