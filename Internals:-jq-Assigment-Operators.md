@@ -66,7 +66,7 @@ Ok, let's translate all of this to English:
 
 The difference between `//=` and other `op=` assignments is that `//` is block-coded in `gen_definedor()` while the `op`s are builtins like `_plus`.  `//` could have been jq-coded, but it's not.
 
-# Assignments in the jq-coded helpers
+# jq-coded assignment helpers
 
 The jq-coded builtin `_assign` implements the jq-coded part of the `=` assignment operator:
 
@@ -74,7 +74,7 @@ The jq-coded builtin `_assign` implements the jq-coded part of the `=` assignmen
 def _assign(paths; $value): reduce path(paths) as $p (.; setpath($p; $value));
 ```
 
-`_assign` is pretty self-explanatory.
+`_assign` is pretty self-explanatory.  All it does is reduce over the paths setting the given value at each path.  It helps to first see the `yacc`/`bison`/compiler side of things (see above).
 
 The jq-coded builtin `_modify` implements the jq-coded part of all the other assignment operators:
 
