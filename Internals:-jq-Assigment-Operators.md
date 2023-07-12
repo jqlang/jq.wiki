@@ -1,3 +1,15 @@
+# Assignment semantics recap
+
+> As with all internals pages, reader familiarity with the jq language is assumed.
+
+In jq all data and all bindings are "immutable".  But there is in fact a way to appear to mutate data: use assignment operators, or low-level builtins like `setpath/2` to produce _new_ values that are the same as the original value mutated as requested, with copy-on-write semantics.  The new values produced by assignments (and `setpath()`) are only visible "to the right" of the assignment expression.  E.g., in `stuff | (((.a |= more_stuff) | even_more_stuff), last_stuff)` the value produced by the assignment is only visible to `even_more_stuff`, and when that backtracks the changes will be "undone", and `last_stuff` will see the unmodified value.
+
+jq internally depends critically on the `jv` API implementing a copy-on-write abstraction, and for performance jq depends critically on the `jv` API mutating values _in place_ when those values have just one reference.
+
+> Note that the `,` operator retains a reference to `.` while the left-hand side (LHS) of the `,` is executing so that it can pass that to the right-hand side (RHS) when the LHS is done.  It can be hard to "see" when jq is holding on to a reference to a value such that a mutation of that value will incur a copy.  Having to always copy a value in a reduction would ruin performance.
+
+Every assignment in jq can be modeled as a call to a function with two arguments: one being a path expression matching paths to be udpated, and the other being a value expression that produces values to set at the matching paths.
+
 # Assignments in the compiler and in the block representation
 
 The jq assigment operators `=`, `//=`, `<op>=` (e.g., `+=`, `-=`, etc.), and `|=` are very special.  They're not like assignments in most languages -- they are just another kind of jq expression that produces zero, one, or more values, but the values produced are the input with the changes denoted by the right-hand side (RHS) to the left-hand side (LHS) of the input to the assignment.
@@ -118,3 +130,4 @@ The `$$$$name` syntax is currently meant for internal-use only, and is a variant
 - [Update-assignment `//=` always evaluates right-hand-side #2410](https://github.com/jqlang/jq/issues/2410)
 - [Bug using `+=` #1508 ](https://github.com/jqlang/jq/issues/1508)
 - [Consider adding `<op>==` or `<op>:=` assignment operators with semantics closer to `|=`'s #2708](https://github.com/jqlang/jq/issues/2708)
+- [`reduce` performance is poor #2707](https://github.com/jqlang/jq/issues/2707)
