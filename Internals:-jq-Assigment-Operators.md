@@ -1,3 +1,5 @@
+# Assignments in the compiler and in the block representation
+
 The jq assigment operators `=`, `//=`, `<op>=` (e.g., `+=`, `-=`, etc.), and `|=` are very special.  They're not like assignments in most languages -- they are just another kind of jq expression that produces zero, one, or more values, but the values produced are the input with the changes denoted by the right-hand side (RHS) to the left-hand side (LHS) of the input to the assignment.
 
 The LHS is very special: it is a path expression (TODO: add wiki page about path expressions), which is an expression consisting only of sub-expressions like `.a`, if/then/else with path expressions as the actions, and/or calls to functions whose bodies are path expressions.
@@ -63,3 +65,39 @@ Ok, let's translate all of this to English:
   - call `_modify` (the heart of modify-assign operators) with the input to the LHS as the first argument and a second argument that amounts to `. // $tmp` where `$tmp` is the gensym'ed binding mentione above
 
 The difference between `//=` and other `op=` assignments is that `//` is block-coded in `gen_definedor()` while the `op`s are builtins like `_plus`.  `//` could have been jq-coded, but it's not.
+
+# Assignments in the jq-coded helpers
+
+The jq-coded builtin `_assign` implements the jq-coded part of the `=` assignment operator:
+
+```jq
+def _assign(paths; $value): reduce path(paths) as $p (.; setpath($p; $value));
+```
+
+The jq-coded builtin `_modify` implements the jq-coded part of all the other assignment operators:
+
+```jq
+def _modify(paths; update):
+    reduce path(paths) as $p ([., []];
+        . as $dot
+      | null
+      | label $out
+      | ($dot[0] | getpath($p)) as $v
+      | (
+          (   $$$$v
+            | update
+            | (., break $out) as $v
+            | $$$$dot
+            | setpath([0] + $p; $v)
+          ),
+          (
+              $$$$dot
+            | setpath([1, (.[1] | length)]; $p)
+          )
+        )
+    ) | . as $dot | $dot[0] | delpaths($dot[1]);
+```
+
+The `$$$$v` thing is an internal-only hack where evaluating `$$$$v` produces `$v`'s value, but also sets `$v` to `null` so that the next invocation of `$$$$v` or `$v` produces `null`.  This is done to avoid holding on to a reference that would cause copy-on-write behavior that would make `_modify` accidentally quadratic.
+
+TBD: Explain more.
