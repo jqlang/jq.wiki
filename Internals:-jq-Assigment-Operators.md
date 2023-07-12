@@ -106,4 +106,6 @@ In English we're reducing over the `paths` using an array as the reduction stat 
 
 What's really tricky here is that we need to make sure we have just one reference to the reduction state when we get to `setpath([0] + $p; $v)` (where `update` produced a value) or `setpath([1, (.[1] | length)]; $p)` (where `update` was `empty` so we're queuing up a deletion of that path).  We also need to have only one reference to the value to be altered.
 
+> See #2706.
+
 TBD: Explain more.
