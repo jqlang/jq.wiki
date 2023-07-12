@@ -106,6 +106,11 @@ In English we're reducing over the `paths` using an array as the reduction stat 
 
 What's really tricky here is that we need to make sure we have just one reference to the reduction state when we get to `setpath([0] + $p; $v)` (where `update` produced a value) or `setpath([1, (.[1] | length)]; $p)` (where `update` was `empty` so we're queuing up a deletion of that path).  We also need to have only one reference to the value to be altered.
 
-> See #2706.
+# Relevant issues
+
+- [`|=` still holds on to a reference on the value to be modified #2706 ](https://github.com/jqlang/jq/issues/2706)
+- [Update-assignment `//=` always evaluates right-hand-side #2410](https://github.com/jqlang/jq/issues/2410)
+- [Bug using `+=` #1508 ](https://github.com/jqlang/jq/issues/1508)
+- [Consider adding `<op>==` or `<op>:=` assignment operators with semantics closer to `|=`'s #2708](https://github.com/jqlang/jq/issues/2708)
 
 TBD: Explain more.
