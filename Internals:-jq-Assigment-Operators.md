@@ -106,6 +106,12 @@ In English we're reducing over the `paths` using an array as the reduction stat 
 
 What's really tricky here is that we need to make sure we have just one reference to the reduction state when we get to `setpath([0] + $p; $v)` (where `update` produced a value) or `setpath([1, (.[1] | length)]; $p)` (where `update` was `empty` so we're queuing up a deletion of that path).  We also need to have only one reference to the value to be altered.
 
+# Internal use only special form: `$$$$binding`
+
+In jq `$name` bindings are a) lexically scoped, b) immutable.  This presents a problem in reductions where one may wish to have a binding and then also somehow not hold on to an extra reference to the bound value.
+
+The `$$$$name` syntax is currently meant for internal-use only, and is a variant of `$name` which run produces the named value _and also_ replaces the binding with `null`.  This is done by generating a `LOADVN` instruction instead of a `LOAD` instruction as `$name` would do.  Some jq special forms already use `LOADVN` (and related instructions like `STOREVN`), but those are not available directly to jq code because immutability is a central concept in jq.  Still, when faced with rewriting `_modify/2` in C in the compiler, it was an easy call to add `$$$$v`!  But we retain the right to remove `$$$$v` at any time, so be warned and do not use it.
+
 # Relevant issues
 
 - [`|=` still holds on to a reference on the value to be modified #2706 ](https://github.com/jqlang/jq/issues/2706)
