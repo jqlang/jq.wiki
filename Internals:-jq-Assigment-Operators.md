@@ -112,5 +112,3 @@ What's really tricky here is that we need to make sure we have just one referenc
 - [Update-assignment `//=` always evaluates right-hand-side #2410](https://github.com/jqlang/jq/issues/2410)
 - [Bug using `+=` #1508 ](https://github.com/jqlang/jq/issues/1508)
 - [Consider adding `<op>==` or `<op>:=` assignment operators with semantics closer to `|=`'s #2708](https://github.com/jqlang/jq/issues/2708)
-
-TBD: Explain more.
