@@ -539,21 +539,23 @@ Note that `path(expr)`, though very special, is not a special form.  `path(expr)
 
 ## Operators Priority
 
+Order: from highest precedence to lowest.
+
 | Operator | Associativity | Description |
 | -------- | ------------- | ----------- |
-| `(...)` | &nbsp; | scope delimiter and grouping operator |
-| <code>&#124;</code> | right | compose/sequence two filters |
-| `,` | left | concatenate/alternate two filters |
-| `//` | right | coerces `null`, `false` and `empty` to an alternative value |
-| `=` <code>&#124;=</code> `+=` `-=` `*=` `/=` `%=` `//=` | nonassoc | assign; update |
-| `or` | left | boolean &ldquo;or&rdquo; |
-| `and` | left | boolean &ldquo;and&rdquo; |
-| `==` `!=` `<` `>` `<=` `>=` | nonassoc | equivalence and precedence tests |
-| `+` `-` | left | polymorphic plus and minus |
-| `*` `/` `%` | left | polymorphic multiply and divide; modulo |
-| `-` | none | prefix negation |
-| `?` | none | postfix operator, coerces errors to `empty` |
 | `?//` | nonassoc | destructuring alternative operator |
+| `?` | none | postfix operator, coerces errors to `empty` |
+| `-` | none | prefix negation |
+| `*` `/` `%` | left | polymorphic multiply and divide; modulo |
+| `+` `-` | left | polymorphic plus and minus |
+| `==` `!=` `<` `>` `<=` `>=` | nonassoc | equivalence and precedence tests |
+| `and` | left | boolean &ldquo;and&rdquo; |
+| `or` | left | boolean &ldquo;or&rdquo; |
+| `=` <code>&#124;=</code> `+=` `-=` `*=` `/=` `%=` `//=` | nonassoc | assign; update |
+| `//` | right | coerces `null`, `false` and `empty` to an alternative value |
+| `,` | left | concatenate/alternate two filters |
+| <code>&#124;</code> | right | compose/sequence two filters |
+| `(...)` | &nbsp; | scope delimiter and grouping operator |
 
 # List of Built-in Functions
 
