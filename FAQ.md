@@ -52,7 +52,7 @@
 
 **𝑸**: On Windows, how can I install a more recent version of jq than is available using choco or scoop, without having to build from source?
 
-**A**: See the [Installation](Installation#windows-using-appveyor) page regarding homebrew and Appveyor.
+**A**: See the [Installation](Installation#windows-10-using-homebrew) page regarding homebrew.
 
 **𝑸**: What versions of jq are available using `0install` ("Zero Install")?  On what platforms?
 
