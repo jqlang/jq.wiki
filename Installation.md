@@ -194,6 +194,11 @@ In brief:
 2) Install homebrew for Linux (http://brew.sh)
 3) In a bash window, run: `brew install jq`
 
+To upgrade to the development version:
+
+    brew upgrade --fetch-HEAD jq
+
+
 ## With Docker
 ### Directly install the release binary with Dockerfile:
 
