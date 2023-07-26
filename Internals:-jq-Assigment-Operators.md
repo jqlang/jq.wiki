@@ -14,7 +14,7 @@ Every assignment in jq can be modeled as a call to a function with two arguments
 
 The jq assigment operators `=`, `//=`, `<op>=` (e.g., `+=`, `-=`, etc.), and `|=` are very special.  They're not like assignments in most languages -- they are just another kind of jq expression that produces zero, one, or more values, but the values produced are the input with the changes denoted by the right-hand side (RHS) to the left-hand side (LHS) of the input to the assignment.
 
-The LHS is very special: it is a path expression (TODO: add wiki page about path expressions), which is an expression consisting only of sub-expressions like `.a`, if/then/else with path expressions as the actions, and/or calls to functions whose bodies are path expressions.
+The LHS is very special: it is a [path expressions](./Internals:-jq-Path-Expressions), which is an expression consisting only of sub-expressions like `.a`, if/then/else with path expressions as the actions, and/or calls to functions whose bodies are path expressions.
 
 The RHS is some expression which, in the case of `|=` receives the _current_ value at the LHS in `.`, while in the other cases the RHS receives `.` (the input to the whole assignment expression).  The latter can be confusing.
 
