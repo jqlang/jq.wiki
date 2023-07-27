@@ -6,6 +6,7 @@
 - [Parsing Expression Grammars](./Parsing-Expression-Grammars)
 - [Docs for Oniguruma Regular Expressions (RE.txt)](./Docs-for-Oniguruma-Regular-Expressions-(RE.txt))
 - [Advanced Topics](./Advanced-Topics)
+- [Guide for Contributors](./Guide-for-Contributors)
 - **How To**
     - [Install jq](./Installation)
     - [Add built in functions](./How-To:-Add-built-in-functions)
