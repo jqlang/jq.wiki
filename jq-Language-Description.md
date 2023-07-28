@@ -43,7 +43,9 @@ All values are immutable (that is, they are copy-on-write), but the language mak
 
 Every expression is a closure, or “thunk”, if you wish, that gets applied to a singular input value.
 
-Every expression can be a generator that can produce zero, one, or more outputs.  Generator expressions are allowed in every context, and every context consumes all generator outputs with few exceptions (e.g., `first(generator)` will only produce the first output of the `generator` expression).  This is what we mean by "pervasive backtracking" -- it's everywhere.  Literal values are expressions that produce exactly one value (except for strings which interpolate expressions that generate more than one output).
+Every expression can be a generator that can produce zero, one, or more outputs.  Generator expressions are allowed in every context, and every context consumes all generator outputs with few exceptions (e.g., `first(generator)` will only produce the first output of the `generator` expression).
+
+Generators can run out of outputs, in which case program flow will backtrack to the nearest preceding generator that is still active, resuming it to produce the next result and resume forward program flow.  This is what we mean by "pervasive backtracking" -- it's everywhere.  Literal values are expressions that produce exactly one value (except for strings which interpolate expressions that generate more than one output).
 
 Functions can be defined by users.  Functions also get applied to a singular input value, but they may also get additional argument expressions.  A function's argument expressions are closures — or thunks if you wish.  Functions, incidentally, like expressions, are all closures in jq, as they close over their lexically-visible environments.
 
