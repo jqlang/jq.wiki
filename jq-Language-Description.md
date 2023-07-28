@@ -2,7 +2,7 @@
 1. [Notation](#notation)
 1. [The jq Language](#the-jq-language)
 1. [jq Program Structure and Basic Syntax](#jq-program-structure-and-basic-syntax)
-1. [Data Types](#data-yypes)
+1. [Data Types](#data-types)
 1. [Array and Object Accessors and Iterators](#array-and-object-accessors-and-iterators)
 1. [Lexical Symbol Bindings: Function Definitions and Data Symbol Bindings](#lexical-symbol-bindings-function-definitions-and-data-symbol-bindings)
 1. [Data Flow](#data-flow)
