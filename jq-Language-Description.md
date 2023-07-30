@@ -406,6 +406,8 @@ $ jq -cn 'def foo: .a.b; {a:{b:{c:0}}}|(foo.c += 1)'
 {"a":{"b":{"c":1}}}
 ```
 
+Note that `foo` here is a function whose body is a path expression, and that one would normally use such a function to _extract_ sub-values of `.`, but here jq is able to let assignments work with this function `foo` as if `foo` itself were a path expression!  This is what is termed "generalized variables": the ability to assign values through arbitrarily complex code (including function calls) that is otherwise only meant for _reading_.
+
 The `+=` assignment operator desugars to `lhs |= . + rhs`, and `|=` desugars into `_modify(lhs; rhs)`, and `_modify` is defined as (simplified):
 
 ```
