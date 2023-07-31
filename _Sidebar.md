@@ -19,6 +19,7 @@
     - [Block representation](./Internals:-block-representation)
     - [jq Assignment operators](./Internals:-jq-Assigment-Operators)
     - [jq Path expressions](./Internals:-jq-Path-Expressions)
+    - [jq Pipe operator](./Internals:-jq-Pipe-operator)
     - [The compiler](./Internals:-the-compiler)
     - [The interpreter](./Internals:-the-interpreter)
     - [The linker](./Internals:-the-linker)
