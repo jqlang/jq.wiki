@@ -37,3 +37,9 @@ When a function or program outputs a value it executes a `RET` instruction, and 
 When `jq_next()` returns `jv_invalid()` to indicate that the program is exhausted, the application can reset the program state and execute it again with a new input.
 
 Thus the jq processor simply does that: it loops over inputs running the jq program for each input, and for each input it loops over `jq_next()`.
+
+# Back to `|`
+
+So then joining two `block`s of jq program then simply causes the output of the one on the left to be at the top of the stack when the one on the right begins executing.
+
+`|` is _not_ where the interesting magic for generators and backtracking is!  The magic is as described above, in: a) stack save points, b) `FORK`, `EACH`, and `RANGE`, c) in `BACKTRACK` and `RET` and any instruction that can initiate backtracking, d) in builtin C-coded functions that can return a `jv_invalid()` (backtrack) or `jv_invalid_with_msg()` (error).
