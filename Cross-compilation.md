@@ -1,4 +1,4 @@
-This page describes how to cross-compile jq for Windows on Linux and similar.  A similar method could be used to cross-compile for OS X on Linux and similar.  It is also possible to "cross-compile" for the same OS/platform, which is helpful for scripting release production as every build can be done the same way, with the only differences being the `$PATH`, host triplets, and targets.
+This page describes how to cross-compile jq for Windows on Linux and similar.  To cross compile, use the `--host=` and `--target=` ./configure options to select a cross-compilation environment. A similar method could be used to cross-compile for OS X on Linux and similar.  It is also possible to "cross-compile" for the same OS/platform, which is helpful for scripting release production as every build can be done the same way, with the only differences being the `$PATH`, host triplets, and targets.
 
 This assumes `/home/build` is where cross-compilation tools like MinGW32 are found, as well as jq and Oniguruma workspaces.
 
