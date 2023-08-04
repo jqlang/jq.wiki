@@ -127,7 +127,7 @@ jqMaster -M -n '123456789123456789123456789123456789123456789123456789.0000|[.,t
 
 **𝑸**: Are there restrictions on variable names? Why does the use of $end result in a “syntax error”?
 
-**A**: Reserved words such as `end` cannot be used as $-variable names.  Sorry😱
+**A**: In jq 1.6 and earlier, reserved words such as `end` cannot be used as $-variable names.  Sorry😱
 
 For a full listing of keywords and other details, see [Keywords](https://github.com/jqlang/jq/wiki/How-to:-Avoid-Pitfalls#keywords).
 
