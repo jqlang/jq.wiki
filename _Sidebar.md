@@ -12,6 +12,10 @@
     - [Add built in functions](./How-To:-Add-built-in-functions)
     - [Avoid Pitfalls](./How-to:-Avoid-Pitfalls)
     - [Implement Finite State Machines in jq](./Finite-State-Machines-in-jq)
+ - **C API**
+    - [jq program invocation](./C-API:-jq-program-invocation)
+    - [jv](./C-API:-jv)
+    - [libjq](./C-API:-libjq)
 - **jq Internals**
     - [Introduction](./Internals:-introduction)
     - [Backtracking](./Internals:-backtracking)
@@ -36,7 +40,3 @@
     - [Docs and tests](./Docs-and-tests)
     - [Release Production](./Release-Production)
     - [X Experimental Benchmarks](./X---Experimental-Benchmarks)
-    - **C API**
-        - [jq program invocation](./C-API:-jq-program-invocation)
-        - [jv](./C-API:-jv)
-        - [libjq](./C-API:-libjq)
