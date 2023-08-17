@@ -1,18 +1,25 @@
-jv is jq's internal JSON library. All jv objects are immutable, which is a requirement if you want to implement jq's [backtracking](./Internals:-backtracking) while remaining approximately sane.
+`jv` is jq's internal JSON library. All jv objects are immutable, which is a requirement if you want to implement jq's [backtracking](./Internals:-backtracking) while remaining approximately sane.
+
+> The `jv`/`jq` APIs are public, mostly -- we've not made any stability commitments, but we're not likely to make breaking changes either.
 
 This means that functions operating on jv values tend to be referentially transparent: you can't pass an empty array to a function and expect it to be filled in when the function returns. If you want a function to return some information, it has to actually return a new object since it can't go modifying its arguments.
 
-This means that some of the API usage will look a little odd. For instance, the functions `jv_array_get` and `jv_array_set` can be used to get and set elements of an array. The usage of `jv_array_get` is fairly standard:
+This means that some of the API usage will look a little odd. For instance, the functions `jv_array_get()` and `jv_array_set()` can be used to get and set elements of an array. The usage of `jv_array_get()` is fairly standard:
 
+```C
     jv elem = jv_array_get(array, 42);
+```
 
-But to use `jv_array_set`, you have to know that it returns the new array. You can't ignore the return value.
+But to use `jv_array_set()`, you have to know that it returns the new array. You can't ignore the return value.
 
+```C
     array = jv_array_set(array, 42, elem);
+```
 
 ## Kinds
 
-The "kind" of a jv value is one of the following, defined in the enum `jv_kind`:
+The "kind" of a `jv` value is one of the following, defined in the enum `jv_kind`:
+
   - `JV_KIND_INVALID`
   - `JV_KIND_NULL`
   - `JV_KIND_FALSE`
@@ -22,7 +29,7 @@ The "kind" of a jv value is one of the following, defined in the enum `jv_kind`:
   - `JV_KIND_ARRAY`
   - `JV_KIND_OBJECT`
 
-All but the first represent normal JSON values. The next section explains invalid objects. You can check the kind of an object by calling `jv_get_kind`.
+All but the first represent normal JSON values. The next section explains invalid objects. You can check the kind of an object by calling `jv_get_kind()`.
 
 ## Errors
 
@@ -36,15 +43,15 @@ You may find it more convenient to use the higher-level functions from jv_aux.h,
 
 ## Memory management
 
-jv refcounts all heap-allocated objects. The usual objection to refcounting is that it fails when objects contain cycles. This is true. Luckily, due to the immutability of jv objects, it's impossible to create a cycle. 
+`jv` refcounts all heap-allocated objects. The usual objection to refcounting is that it fails when objects contain cycles. This is true. Luckily, due to the immutability of `jv` objects, it's impossible to create a cycle. 
 
 This is a pleasant property; as well as getting rid of pointer aliasing (a fertile source of bugs), it also limits us to acyclic heap structures. Since JSON does not support cyclic structures, this means that any jv object can be rendered as JSON.
 
-Most jv functions are said to "consume" their arguments. That is, once you have passed the arguments to the function you may no longer use them and their memory may be reused. For instance, in the `jv_array_get` example above, it is invalid to use the variable `array` after that line has executed. If you need to reuse a jv value, you can call `jv_copy` to get a second copy of it. `jv_copy` does not consume its argument.
+Most jv functions are said to "consume" their arguments. That is, once you have passed the arguments to the function you may no longer use them and their memory may be reused. For instance, in the `jv_array_get()` example above, it is invalid to use the variable `array` after that line has executed. If you need to reuse a jv value, you can call `jv_copy()` to get a second copy of it. `jv_copy()` does not consume its argument.
 
-It may seem like `jv_copy` does a deep copy of the object. It certainly behaves in this way, and if you keep that model in mind when writing jv code you'll get the right answer. However, jv_copy is in fact very cheap, see below for how it works.
+It may seem like `jv_copy()` does a deep copy of the object. It certainly behaves in this way, and if you keep that model in mind when writing jv code you'll get the right answer. However, jv_copy is in fact very cheap, see below for how it works.
 
-You must consume every jv value, otherwise there may be memory leaks (the [[tests|docs and tests]] won't pass if so, as they're run under valgrind). If you have nothing else to do with a value, pass it to `jv_free`, which consumes its argument and does nothing with it.
+You must consume every jv value, otherwise there may be memory leaks (the [[tests|docs and tests]] won't pass if so, as they're run under valgrind). If you have nothing else to do with a value, pass it to `jv_free()`, which consumes its argument and does nothing with it.
 
 ## Implementation
 
