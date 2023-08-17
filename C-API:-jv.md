@@ -1,10 +1,10 @@
-`jv` is jq's internal JSON library. All jv objects are immutable, which is a requirement if you want to implement jq's [backtracking](./Internals:-backtracking) while remaining approximately sane.
+`jv` is the C type of all jq values in jq's internal library, `libjq`. All `jv` values are immutable, which is a requirement if you want to implement jq's [backtracking](./Internals:-backtracking) while remaining approximately sane.
 
 > The `jv`/`jq` APIs are public, mostly -- we've not made any stability commitments, but we're not likely to make breaking changes either.
 
-This means that functions operating on jv values tend to be referentially transparent: you can't pass an empty array to a function and expect it to be filled in when the function returns. If you want a function to return some information, it has to actually return a new object since it can't go modifying its arguments.
+This means that functions operating on values of C type `jv` tend to be referentially transparent: you can't pass an empty array to a function and expect it to be filled in when the function returns.  If you want a function to return some information, it has to actually return a new object since it can't go modifying its arguments.
 
-This means that some of the API usage will look a little odd. For instance, the functions `jv_array_get()` and `jv_array_set()` can be used to get and set elements of an array. The usage of `jv_array_get()` is fairly standard:
+This means that some of the API usage will look a little odd.  For instance, the functions `jv_array_get()` and `jv_array_set()` can be used to get and set elements of an array. The usage of `jv_array_get()` is fairly standard:
 
 ```C
     jv elem = jv_array_get(array, 42);
@@ -15,6 +15,17 @@ But to use `jv_array_set()`, you have to know that it returns the new array. You
 ```C
     array = jv_array_set(array, 42, elem);
 ```
+
+`jv` values are reference-counted.  The `jv_*()` functions, with very few exceptions (see below) consume 1 reference for every argument of `jv` type, so in `array = jv_array_set(array, 42, elem);` the value of `array` is as if `jv_free()`ed by `jv_array_set()` which then returns a new value that we set on `array`, thus a sequence of these is correct:
+
+```C
+    jv array = jv_array();
+    array = jv_array_append(array, jv_number(0));
+    array = jv_array_append(array, jv_number(1));
+    array = jv_array_append(array, jv_number(2));
+```
+
+This is such a common pattern that there is a vararg macro for it, `JV_ARRAY()` for this.
 
 ## Kinds
 
@@ -29,14 +40,17 @@ The "kind" of a `jv` value is one of the following, defined in the enum `jv_kind
   - `JV_KIND_ARRAY`
   - `JV_KIND_OBJECT`
 
-All but the first represent normal JSON values. The next section explains invalid objects. You can check the kind of an object by calling `jv_get_kind()`.
+All but the first represent normal JSON values. The next section explains invalid objects. You can check the kind of an object by calling `jv_get_kind()` on that `jv`.
 
 ## Functions
 
 Memory management:
 
  - `jv jv_copy(jv)`
+   This "copies" the given `jv` value.  Actually it increments the value's reference count.
+
  - `void jv_free(jv)`
+   This frees the given `jv` value.  Actually it decrement's the value's reference count, freeing its resources only if the reference count falls to zero.
 
  - `jv_mem_alloc()`
  - `jv_mem_alloc_unguarded()`
@@ -50,23 +64,23 @@ Memory management:
 
 Scalar constructors:
 
- - `jv jv_null()`
+ - `jv jv_null(void)`
  - `jv jv_bool(int)`
- - `jv jv_true()`
- - `jv_false()`
- - `jv_invalid()`
+ - `jv jv_true(void)`
+ - `jv_false(void)`
+ - `jv_invalid(void)`
 
 Array functions:
 
- - `jv jv_array(void)`
- - `jv jv_array_append(jv, jv)`
- - `jv jv_array_concat(jv, jv)`
- - `jv jv_array_get(jv, int)`
+ - `jv jv_array(void)` (constructs an empty array)
+ - `jv jv_array_append(jv, jv)` (appends an item to an array)
+ - `jv jv_array_concat(jv, jv)` (concatenates two arrays)
+ - `jv jv_array_get(jv, int)` (returns the nth item from the array)
  - `jv jv_array_indexes(jv, jv)`
- - `jv jv_array_length(jv)`
- - `jv jv_array_set(jv, int, jv)`
- - `jv jv_array_sized(int)`
- - `jv jv_array_slice(jv, int, int)`
+ - `int jv_array_length(jv)` (returns the length of the array)
+ - `jv jv_array_set(jv, int, jv)` (sets the nth value in the array)
+ - `jv jv_array_sized(int)` (creates an empty array with space preallocated for as many items as requested)
+ - `jv jv_array_slice(jv, int, int)` (creates a new array that has a slice of the given array from the start to the end indices)
 
 Object functions:
 
