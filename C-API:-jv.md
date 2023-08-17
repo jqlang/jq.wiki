@@ -70,40 +70,40 @@ Array functions:
 
 Object functions:
 
- - `jv_object()`
- - `jv_object_delete()`
- - `jv_object_get()`
- - `jv_object_has()`
- - `jv_object_iter()`
- - `jv_object_iter_key()`
- - `jv_object_iter_next()`
- - `jv_object_iter_valid()`
- - `jv_object_iter_value()`
- - `jv_object_length()`
- - `jv_object_merge()`
- - `jv_object_merge_recursive()`
- - `jv_object_set()`
+ - `jv jv_object(void)`
+ - `jv jv_object_delete(jv, jv)`
+ - `jv jv_object_get(jv, jv)`
+ - `jv jv_object_has(jv, jv)`
+ - `int jv_object_iter()`
+ - `jv jv_object_iter_key(jv, int)`
+ - `int jv_object_iter_next()`
+ - `int jv_object_iter_valid()`
+ - `jv jv_object_iter_value(jv, int)`
+ - `jv jv_object_length(jv)`
+ - `jv jv_object_merge(jv, jv)`
+ - `jv jv_object_merge_recursive(jv, jv)`
+ - `jv jv_object_set(jv, jv, jv)`
 
 String functions:
 
- - `jv_string()`
- - `jv_string_append_buf()`
- - `jv_string_append_codepoint()`
- - `jv_string_append_str()`
- - `jv_string_concat()`
- - `jv_string_empty()`
- - `jv_string_explode()`
- - `jv_string_fmt()`
- - `jv_string_hash()`
- - `jv_string_implode()`
+ - `jv jv_string(const char *)`
+ - `jv jv_string_append_buf(jv, const char *, int)`
+ - `jv jv_string_append_codepoint(jv, uint32_t)`
+ - `jv jv_string_append_str(jv, const char *)`
+ - `jv jv_string_concat(jv, jv)`
+ - `jv jv_string_empty(int)`
+ - `jv jv_string_explode(jv)`
+ - `jv jv_string_fmt(const char *, ...)`
+ - `unsigned long jv_string_hash(jv)`
+ - `jv jv_string_implode()`
  - `jv_string_indexes()`
- - `jv_string_length_bytes()`
- - `jv_string_length_codepoints()`
- - `jv_string_sized()`
- - `jv_string_slice()`
- - `jv_string_split()`
- - `jv_string_value()`
- - `jv_string_vfmt()`
+ - `int jv_string_length_bytes()`
+ - `int jv_string_length_codepoints()`
+ - `jv jv_string_sized(const char *, int)`
+ - `jv jv_string_slice(jv, int, int)`
+ - `jv jv_string_split(jv, jv)`
+ - `const char *jv_string_value()`
+ - `jv jv_string_vfmt(const char *, va_list, ...)`
 
 Number functions:
 
