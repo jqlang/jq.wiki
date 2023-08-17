@@ -76,8 +76,8 @@ Object functions:
  - `jv jv_object_has(jv, jv)`
  - `int jv_object_iter()`
  - `jv jv_object_iter_key(jv, int)`
- - `int jv_object_iter_next()`
- - `int jv_object_iter_valid()`
+ - `int jv_object_iter_next(jv, int)`
+ - `int jv_object_iter_valid(jv, int)`
  - `jv jv_object_iter_value(jv, int)`
  - `jv jv_object_length(jv)`
  - `jv jv_object_merge(jv, jv)`
@@ -95,10 +95,10 @@ String functions:
  - `jv jv_string_explode(jv)`
  - `jv jv_string_fmt(const char *, ...)`
  - `unsigned long jv_string_hash(jv)`
- - `jv jv_string_implode()`
- - `jv_string_indexes()`
- - `int jv_string_length_bytes()`
- - `int jv_string_length_codepoints()`
+ - `jv jv_string_implode(jv)`
+ - `jv_string_indexes(jv, jv)`
+ - `int jv_string_length_bytes(jv)`
+ - `int jv_string_length_codepoints(jv)`
  - `jv jv_string_sized(const char *, int)`
  - `jv jv_string_slice(jv, int, int)`
  - `jv jv_string_split(jv, jv)`
@@ -107,11 +107,11 @@ String functions:
 
 Number functions:
 
- - `jv_number()`
- - `jv_number_get_literal()`
- - `jv_number_has_literal()`
- - `jv_number_value()`
- - `jv_number_with_literal()`
+ - `jv jv_number(double)`
+ - `const char *jv_number_get_literal(jv)`
+ - `int jv_number_has_literal(jv)`
+ - `double jv_number_value(jv)`
+ - `jv jv_number_with_literal(const char *)`
 
 "Invalid" `jv` functions:
 
@@ -122,13 +122,13 @@ Number functions:
 
 JSON parsing functions:
 
- - `jv_parse()`
- - `jv_parser_free()`
- - `jv_parser_new()`
- - `jv_parser_next()`
- - `jv_parser_remaining()`
- - `jv_parser_set_buf()`
- - `jv_parse_sized()`
+ - `jv jv_parse(const char *)`
+ - `void jv_parser_free(struct jv_parser *)`
+ - `struct jv_parser* jv_parser_new(int)`
+ - `jv jv_parser_next(struct jv_parser *)`
+ - `int jv_parser_remaining(struct jv_parser *)`
+ - `void jv_parser_set_buf(struct jv_parser *, const char *, int, int)`
+ - `jv jv_parse_sized(const char *, int)`
 
 JSON formatting functions:
 
@@ -148,24 +148,20 @@ Misc. utility functions
 
  - `jv jv_contains(jv, jv)`
  - `jv jv_delpaths(jv, jv)`
- - `jv_get()`
- - `jv_get_kind()`
- - `jv_getpath()`
- - `jv_get_refcnt()`
- - `jv_group()`
- - `jv_has()`
- - `jv_is_integer()`
- - `jv_keys()`
- - `jv_keys_unsorted()`
- - `jv_kind_name()`
- - `jv_load_file()`
- - `jv_set()`
- - `jv_setpath()`
- - `jv_sort()`
-
-## `jq` functions
-
-TBD.
+ - `jv jv_get(jv, jv)`
+ - `jv_kind jv_get_kind(jv)`
+ - `jv_getpath(jv, jv)`
+ - `int jv_get_refcnt(jv)`
+ - `jv jv_group(jv, jv)`
+ - `jv jv_has(jv, jv)`
+ - `int jv_is_integer(jv)`
+ - `jv jv_keys(jv)`
+ - `jv jv_keys_unsorted(kv)`
+ - `const char *jv_kind_name(jv_kind)`
+ - `jv jv_load_file()`
+ - `jv jv_set(jv, jv, jv)`
+ - `jv jv_setpath(jv, jv, jv)`
+ - `jv jv_sort(jv, jv)`
 
 ## Errors
 
