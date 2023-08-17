@@ -31,27 +31,170 @@ The "kind" of a `jv` value is one of the following, defined in the enum `jv_kind
 
 All but the first represent normal JSON values. The next section explains invalid objects. You can check the kind of an object by calling `jv_get_kind()`.
 
+## Functions
+
+Memory management:
+
+ - `jv jv_copy(jv)`
+ - `void jv_free(jv)`
+
+ - `jv_mem_alloc()`
+ - `jv_mem_alloc_unguarded()`
+ - `jv_mem_calloc()`
+ - `jv_mem_calloc_unguarded()`
+ - `jv_mem_free()`
+ - `jv_mem_realloc()`
+ - `jv_mem_strdup()`
+ - `jv_mem_strdup_unguarded()`
+ - `jv_nomem_handler()`
+
+Scalar constructors:
+
+ - `jv jv_null()`
+ - `jv jv_bool(int)`
+ - `jv jv_true()`
+ - `jv_false()`
+ - `jv_invalid()`
+
+Array functions:
+
+ - `jv jv_array(void)`
+ - `jv jv_array_append(jv, jv)`
+ - `jv jv_array_concat(jv, jv)`
+ - `jv jv_array_get(jv, int)`
+ - `jv jv_array_indexes(jv, jv)`
+ - `jv jv_array_length(jv)`
+ - `jv jv_array_set(jv, int, jv)`
+ - `jv jv_array_sized(int)`
+ - `jv jv_array_slice(jv, int, int)`
+
+Object functions:
+
+ - `jv_object()`
+ - `jv_object_delete()`
+ - `jv_object_get()`
+ - `jv_object_has()`
+ - `jv_object_iter()`
+ - `jv_object_iter_key()`
+ - `jv_object_iter_next()`
+ - `jv_object_iter_valid()`
+ - `jv_object_iter_value()`
+ - `jv_object_length()`
+ - `jv_object_merge()`
+ - `jv_object_merge_recursive()`
+ - `jv_object_set()`
+
+String functions:
+
+ - `jv_string()`
+ - `jv_string_append_buf()`
+ - `jv_string_append_codepoint()`
+ - `jv_string_append_str()`
+ - `jv_string_concat()`
+ - `jv_string_empty()`
+ - `jv_string_explode()`
+ - `jv_string_fmt()`
+ - `jv_string_hash()`
+ - `jv_string_implode()`
+ - `jv_string_indexes()`
+ - `jv_string_length_bytes()`
+ - `jv_string_length_codepoints()`
+ - `jv_string_sized()`
+ - `jv_string_slice()`
+ - `jv_string_split()`
+ - `jv_string_value()`
+ - `jv_string_vfmt()`
+
+Number functions:
+
+ - `jv_number()`
+ - `jv_number_get_literal()`
+ - `jv_number_has_literal()`
+ - `jv_number_value()`
+ - `jv_number_with_literal()`
+
+"Invalid" `jv` functions:
+
+ - `jv_invalid(void)`
+ - `jv jv_invalid_get_msg(jv)`
+ - `jv jv_invalid_has_msg(jv)`
+ - `jv jv_invalid_with_msg(jv)`
+
+JSON parsing functions:
+
+ - `jv_parse()`
+ - `jv_parser_free()`
+ - `jv_parser_new()`
+ - `jv_parser_next()`
+ - `jv_parser_remaining()`
+ - `jv_parser_set_buf()`
+ - `jv_parse_sized()`
+
+JSON formatting functions:
+
+ - `jv jv_dump(jv, int)`
+ - `jv jv_dumpf(jv, FILE *, int)`
+ - `jv jv_dump_string(jv, int)`
+ - `jv jv_dump_string_trunc(jv, char *, size_t)`
+ - `void jv_show(jv, int)` (mainly for use in debuggers)
+
+Comparison functions:
+
+ - `jv jv_cmp(jv, jv)`
+ - `jv jv_equal(jv, jv)`
+ - `jv_identical()`
+
+Misc. utility functions
+
+ - `jv jv_contains(jv, jv)`
+ - `jv jv_delpaths(jv, jv)`
+ - `jv_get()`
+ - `jv_get_kind()`
+ - `jv_getpath()`
+ - `jv_get_refcnt()`
+ - `jv_group()`
+ - `jv_has()`
+ - `jv_is_integer()`
+ - `jv_keys()`
+ - `jv_keys_unsorted()`
+ - `jv_kind_name()`
+ - `jv_load_file()`
+ - `jv_set()`
+ - `jv_setpath()`
+ - `jv_sort()`
+
+## `jq` functions
+
+TBD.
+
 ## Errors
 
-As well as the normal kinds of JSON values (array, bool, string, etc.), jv supports objects of kind `JV_KIND_INVALID`. Such objects are used to signal errors. Some of them carry error messages, which may be an arbitrary JSON value (you can check with `jv_invalid_has_msg` and retrieve it with `jv_invalid_get_msg`).
+As well as the normal kinds of JSON values (array, bool, string, etc.), jv supports objects of kind `JV_KIND_INVALID`. Such objects are used to signal errors. Some of them carry error messages, which may be an arbitrary JSON value (you can check with `jv_invalid_has_msg()` and retrieve it with `jv_invalid_get_msg()`).
 
-Generally, the kind-specific functions like `jv_array_get` require that their argument be of the correct kind, and trigger an assertion failure aborting the program if not. That is, the program will crash if you pass a string to `jv_array_get`: you must check that the argument is an array before using this function.
+Generally, the kind-specific functions like `jv_array_get()` require that their argument be of the correct kind, and trigger an assertion failure aborting the program if not. That is, the program will crash if you pass a string to `jv_array_get()`: you must check that the argument is an array before using this function.
 
-The functions are forgiving as long as the kinds are right. If you call jv_array_get with an out-of-bounds index, then you will get an object of kind JV_KIND_INVALID back. This definitely indicates an invalid index; it is impossible to store an object of kind JV_KIND_INVALID in an array (or in anything else, for that matter).
+The functions are forgiving as long as the kinds are right. If you call j`v_array_get()` with an out-of-bounds index, then you will get an object of kind `JV_KIND_INVALID` back. This definitely indicates an invalid index; it is impossible to store an object of kind `JV_KIND_INVALID` in an array (or in anything else, for that matter).
 
-You may find it more convenient to use the higher-level functions from jv_aux.h, which do more runtime error-checking and are implemented in terms of the primitives in jv.h. For instance, `jv_get` from jv_aux.h takes a value and an index. If the value is an array and the index is in-bounds, it returns the corresponding element. If the value is an object and the index is a valid string key, it returns the corresponding entry. Otherwise, it returns a JV_KIND_INVALID with a suitable error message.
+You may find it more convenient to use the higher-level functions from `<jv_aux.h>`, which do more runtime error-checking and are implemented in terms of the primitives in `<jv.h>`. For instance, `jv_get` from `<jv_aux.h>` takes a value and an index. If the value is an array and the index is in-bounds, it returns the corresponding element. If the value is an object and the index is a valid string key, it returns the corresponding entry. Otherwise, it returns a `JV_KIND_INVALID` with a suitable error message.
 
 ## Memory management
 
-`jv` refcounts all heap-allocated objects. The usual objection to refcounting is that it fails when objects contain cycles. This is true. Luckily, due to the immutability of `jv` objects, it's impossible to create a cycle. 
+`jv` refcounts all heap-allocated objects.  The usual objection to refcounting is that it fails when objects contain cycles.  This is true.  Luckily, due to the immutability of `jv` objects, it's impossible to create a cycle. 
 
-This is a pleasant property; as well as getting rid of pointer aliasing (a fertile source of bugs), it also limits us to acyclic heap structures. Since JSON does not support cyclic structures, this means that any jv object can be rendered as JSON.
+This is a pleasant property; as well as getting rid of pointer aliasing (a fertile source of bugs), it also limits us to acyclic heap structures.  Since JSON does not support cyclic structures, this means that any `jv` object can be rendered as JSON.
 
-Most jv functions are said to "consume" their arguments. That is, once you have passed the arguments to the function you may no longer use them and their memory may be reused. For instance, in the `jv_array_get()` example above, it is invalid to use the variable `array` after that line has executed. If you need to reuse a jv value, you can call `jv_copy()` to get a second copy of it. `jv_copy()` does not consume its argument.
+Most `jv` functions are said to "consume" their arguments. That is, once you have passed the arguments to the function you may no longer use them and their memory may be reused.  For instance, in the `jv_array_get()` example above, it is invalid to use the variable `array` after that line has executed. If you need to reuse a jv value, you can call `jv_copy()` to get a second copy of it. `jv_copy()` does not consume its argument.
 
 It may seem like `jv_copy()` does a deep copy of the object. It certainly behaves in this way, and if you keep that model in mind when writing jv code you'll get the right answer. However, jv_copy is in fact very cheap, see below for how it works.
 
 You must consume every jv value, otherwise there may be memory leaks (the [[tests|docs and tests]] won't pass if so, as they're run under valgrind). If you have nothing else to do with a value, pass it to `jv_free()`, which consumes its argument and does nothing with it.
+
+### Functions that do not decrement their `jv` arguments' references
+
+ - `jv_copy()` (naturally)
+ - `jv_string_value()`
+ - `jv_number_value()`
+ - `jv_show()`
 
 ## Implementation
 
