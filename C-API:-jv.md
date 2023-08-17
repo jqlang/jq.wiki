@@ -47,9 +47,11 @@ All but the first represent normal JSON values. The next section explains invali
 Memory management:
 
  - `jv jv_copy(jv)`
+
    This "copies" the given `jv` value.  Actually it increments the value's reference count.
 
  - `void jv_free(jv)`
+
    This frees the given `jv` value.  Actually it decrement's the value's reference count, freeing its resources only if the reference count falls to zero.
 
  - `jv_mem_alloc()`
