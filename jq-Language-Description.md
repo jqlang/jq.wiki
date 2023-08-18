@@ -310,9 +310,9 @@ Note that while the state update expression is running, jq does not retain any a
 
 A path expression is any expression which when given to `path(EXPR)`, does not yield an error.  This is a terrible description.  Let us try again.
 
-A path expression is any expression that is _ultimately_ passed to `path/1` and which is composed of array/object traversal operators, or function calls where their bodies (but not conditional expressions) all consist of path expressions.
+A path expression is any expression which is composed entirely of array/object traversal operators, conditionals `if ...` where the `then`/`else` branches are path expressions, function calls where their bodies (but not conditional expressions) all consist of path expressions, or path expressions chained with `|`.
 
-The purpose of path expressions is to enable the magical-seeming `path/1` built-in, and assignment forms (which are built on `path/1`).
+The purpose of defining "path expression" is to enable assignment forms (which are internally built on `path/1`).
 
 The `path(path_expression)` builtin outputs arrays of strings and numbers representing the paths in the input value matched by the given `path_expression`.  `path/1` is, essentially, a pattern-matching primitive.
 
