@@ -75,7 +75,7 @@ Scalar constructors:
 Array functions:
 
  - `jv jv_array(void)` (constructs an empty array)
- - `jv jv_array_append(jv, jv)` (appends an item to an array)
+ - `jv jv_array_append(jv, jv)` (appends the second item to an array)
  - `jv jv_array_concat(jv, jv)` (concatenates two arrays)
  - `jv jv_array_get(jv, int)` (returns the nth item from the array)
  - `jv jv_array_indexes(jv, jv)`
@@ -148,17 +148,17 @@ JSON parsing functions:
 
 JSON formatting functions:
 
- - `jv jv_dump(jv, int)`
- - `jv jv_dumpf(jv, FILE *, int)`
- - `jv jv_dump_string(jv, int)`
- - `jv jv_dump_string_trunc(jv, char *, size_t)`
- - `void jv_show(jv, int)` (mainly for use in debuggers)
+ - `jv jv_dump(jv, int)` (the `int` parameter is a flags field; the flags are from `enum jv_print_flags`)
+ - `jv jv_dumpf(jv, FILE *, int)` (ditto)
+ - `jv jv_dump_string(jv, int)` (ditto)
+ - `jv jv_dump_string_trunc(jv, char *, size_t)` (write a possibly-truncated, NUL-terminated JSON text to the given buffer)
+ - `void jv_show(jv, int)` (prints the JSON representation of the given value to `stdout`, mainly for use in debuggers)
 
 Comparison functions:
 
- - `jv jv_cmp(jv, jv)`
- - `jv jv_equal(jv, jv)`
- - `jv_identical()`
+ - `jv jv_cmp(jv, jv)` (comparator of two values)
+ - `jv jv_equal(jv, jv)` (checks if the two values are equal)
+ - `jv_identical(jv, jv)` (non-recursive equality predicate)
 
 Misc. utility functions
 
