@@ -310,19 +310,34 @@ Note that while the state update expression is running, jq does not retain any a
 
 A path expression is any expression which when given to `path(EXPR)`, does not yield an error.  This is a terrible description.  Let us try again.
 
-A path expression is any expression which is composed entirely of array/object traversal operators, conditionals `if ...` where the `then`/`else` branches are path expressions, function calls where their bodies (but not conditional expressions) all consist of path expressions, or path expressions chained with `|`.
+A path expression is any expression which is composed entirely of:
 
-The purpose of defining "path expression" is to enable assignment forms (which are internally built on `path/1`).
+ - array/object traversal operators (index computation operations, however, need not be path expressions),
+ - `if ...` where the `then`/`else` branches are path expressions (the condition expression, however, need not be a path expression),
+ - path expressions chained with `|`,
+ - `$binding` assignments (e.g., `(.+.) as $x | ...`), 
+ - multiple path expressions joined with `,`,
+and last but not least:
+ - function calls where their bodies all consist of path expressions.
 
-The `path(path_expression)` builtin outputs arrays of strings and numbers representing the paths in the input value matched by the given `path_expression`.  `path/1` is, essentially, a pattern-matching primitive.
+Every kind of expression not listed above is not a path expression and is an error to include in the left-hand side of an assignment, including:
 
-As we’ll see in [Assignments](#Assignments), the `path/1` built-in is essential to the construction of assignment operators.
+ - expressions using any of the binary operators `+`, `-`, `*`, `/`, `%`,
+ - expressions using the unary operator `-`,
+ - any reference to `$binding`s,
+ - any other expressions not listed here that are also not listed above as being path expressions.
 
 Not every expression is a path expression.  For example, `.a.b` is a path expression, but `.a + .b` is not!  `foo` is a path expression if and only if the body of function named `foo` is a path expression.
 
-Because in jq arguments to functions are thunks, it is not possible from local syntactic analysis to tell whether an expression must be a path expression — a function’s body might or might not pass a thunk to `path/1`.  One must either inspect the function’s documentation or its body.  Passing a non-path expression to `path/1` will yield a run-time error, so it is important to know which expressions must be path expressions.  As we’ll see in [Assignments](#Assignments), the left-hand side expressions of assignment forms **must** be path expressions.
+The purpose of defining "path expression" is to enable assignment forms.  The left-hand side expression of every assignment is always internally passed to `path/1`.
 
-(It should be possible for the jq compiler to determine if some expression is a path expression, and also to determine if a function argument must be a path expression, thus being able to report path expression errors at compile-time.  However, the jq compiler is not that smart at this point.)
+The `path/1` builtin (`path(path_expression)`) outputs arrays of strings and numbers representing the paths through the input value matched by the given `path_expression`.  `path/1` is, essentially, a pattern-matching primitive.  Thus `null | path(.a[0].b)` outputs `["a",0,"b"]`.  The assignment operators are syntactic sugar that use `path(left_hand_side)` to compute paths to then call `setpath/2` with to set new values at those paths in the input to the assignment.
+
+As we’ll see in [Assignments](#Assignments), the `path/1` built-in is essential to the construction of assignment operators.
+
+~Because in jq arguments to functions are thunks, it is not possible from local syntactic analysis to tell whether an expression must be a path expression — a function’s body might or might not pass a thunk to `path/1`.  One must either inspect the function’s documentation or its body.~  (It should be possible for the jq compiler to determine if some expression is a path expression, and also to determine if a function argument must be a path expression, thus being able to report path expression errors at compile-time.  However, the jq compiler is not that smart at this point.)
+
+Passing a non-path expression to `path/1` will yield a run-time error, so it is important to know which expressions must be path expressions.  As we’ll see in [Assignments](#Assignments), the left-hand side expressions of assignment forms **must** be path expressions.
 
 Path expressions, then include:
 
