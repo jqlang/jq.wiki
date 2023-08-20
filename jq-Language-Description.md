@@ -312,19 +312,29 @@ A path expression is any expression which when given to `path(EXPR)`, does not y
 
 A path expression is any expression which is composed entirely of:
 
+ - `.`
  - array/object traversal operators (index computation operations, however, need not be path expressions),
+    - the object/array iterator `.[]`
+    - `.[KEY_EXPR]` in all its variants, but note that `KEY_EXPR` itself need not be a path expression:
+      - `.ident`
+      - `."string key"`
+      - `.["string key"]`
+      - `.[INTEGER]`
+    - `.[start_index:end_index]` array slice operator
  - `if ...` where the `then`/`else` branches are path expressions (the condition expression, however, need not be a path expression),
  - path expressions chained with `|`,
  - `$binding` assignments (e.g., `(.+.) as $x | ...`), 
  - multiple path expressions joined with `,`,
+ - `empty`, `error`, and `break $label`,
 and last but not least:
- - function calls where their bodies all consist of path expressions.
+ - function calls where their bodies all consist of path expressions (even recursive functions).
 
 Every kind of expression not listed above is not a path expression and is an error to include in the left-hand side of an assignment, including:
 
  - expressions using any of the binary operators `+`, `-`, `*`, `/`, `%`,
  - expressions using the unary operator `-`,
  - any reference to `$binding`s,
+ - any literals,
  - any other expressions not listed here that are also not listed above as being path expressions.
 
 Not every expression is a path expression.  For example, `.a.b` is a path expression, but `.a + .b` is not!  `foo` is a path expression if and only if the body of function named `foo` is a path expression.
@@ -338,25 +348,6 @@ As we’ll see in [Assignments](#Assignments), the `path/1` built-in is essentia
 ~Because in jq arguments to functions are thunks, it is not possible from local syntactic analysis to tell whether an expression must be a path expression — a function’s body might or might not pass a thunk to `path/1`.  One must either inspect the function’s documentation or its body.~  (It should be possible for the jq compiler to determine if some expression is a path expression, and also to determine if a function argument must be a path expression, thus being able to report path expression errors at compile-time.  However, the jq compiler is not that smart at this point.)
 
 Passing a non-path expression to `path/1` will yield a run-time error, so it is important to know which expressions must be path expressions.  As we’ll see in [Assignments](#Assignments), the left-hand side expressions of assignment forms **must** be path expressions.
-
-Path expressions, then include:
-
- - `.[KEY_EXPR]` in all its variants, but note that `KEY_EXPR` itself need not be a path expression:
-   - `.ident`
-   - `."string key"`
-   - `.["string key"]`
-   - `.[INTEGER]`
- - the object/array iterator `.[]`
- - `select(CONDITIONAL)` is a path expression regardless of whether `CONDITIONAL` is
- - `if ... then ... elif ... then ... else ... end` is a path expression if all the branches are path expressions, regardless of whether the conditional expressions are path expressions
- - since `select(COND)` is `def select(cond): if cond then . else empty end;`, it follows that…
-    - the expression argument to `select/1` is not required to be a path expression
-    - `.` and `empty` are path expressions!
- - `..` desugars into `recurse`, which is `def recurse(f): def r: ., (f | r); r; def recurse: recurse(.[]?);`, which are path expressions, so `..` is a path expression
-
-Constant literals are _not_ path expressions.  Neither are any of the arithmetic operators, nor the unary minus operator.
-
-Some sub-expressions in path expressions are exempted from having to themselves be path expressions.  For example, conditionals are exempted, and so are value expressions in data symbol binding forms (including destructuring forms).  The next section lists these exemptions.
 
 Given a datum like `{"a":{"b":[{"c":0},{"d":1}]}}` we can have path expressions like:
 
