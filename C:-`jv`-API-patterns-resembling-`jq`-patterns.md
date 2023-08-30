@@ -1,5 +1,9 @@
 # This page should be for documenting patterns in C that resemble patterns in jq
 
+C is not jq.  A lot of jq patterns can't be replicated in C with the `jv` API, but some resemblance for some patterns can be had.
+
+# Array construction
+
 ## `[]`
 
 ```C
@@ -28,5 +32,6 @@ There's no nice jq equivalent of this, oddly:
     a = jv_array_append(a, v);
 ```
 
-## ...
-```
+# Object construction
+
+# Assignments
