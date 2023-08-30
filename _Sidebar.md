@@ -15,7 +15,7 @@
  - **C API**
     - [jq program invocation](./C-API:-jq-program-invocation)
     - [jv](./C-API:-jv)
-    - [jv patterns resembling jq patterns](./C-jv-API-patterns-resemblin-jq-patterns)
+    - [jv patterns resembling jq patterns](./C:-`jv`-API-patterns-resemblin-`jq`-patterns)
     - [libjq](./C-API:-libjq)
 - **jq Internals**
     - [Introduction](./Internals:-introduction)
