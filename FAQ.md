@@ -131,19 +131,19 @@ jqMaster -M -n '123456789123456789123456789123456789123456789123456789.0000|[.,t
 
 For a full listing of keywords and other details, see [Keywords](https://github.com/jqlang/jq/wiki/How-to:-Avoid-Pitfalls#keywords).
 
-**𝑸**: What are some regex-related discrepancies between jq and gojq?
+**𝑸**: What are some regex-related discrepancies between jq-1.6 and gojq?
 
-**A**: jq's `gsub` basically applies `sub` iteratively, and jq's regex engine will sometimes match `\n` with `$`. These characteristics lead to some discrepancies with other regex engines. Here are two examples:
+**A**: In jq version 1.6, `gsub` basically applies `sub` iteratively, and sometimes `\n` matches with `$`. These characteristics led to some discrepancies with other regex engines. Here are two examples:
 ```
 echo gsub:
-for jq in jq gojq
+for jq in jq-1.6 gojq
 do
     echo $jq : $($jq -n '"aaa" | gsub("^a"; "b")' )
 done
 
 echo test:
 
-for jq in jq gojq
+for jq in jq-1.6 gojq
 do
     echo $jq : $($jq -n '"abc\n" | test("c$")')
 done
@@ -151,10 +151,10 @@ done
 Output:
 ```
 gsub:
-jq : "bbb"
+jq-1.6 : "bbb"
 gojq : "baa"
 test:
-jq : true
+jq-1.6 : true
 gojq : false
 ```
 ## Bugs
