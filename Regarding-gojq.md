@@ -62,10 +62,10 @@ only retains the precision of integer literals.
 
    * In jq-1.6 and earlier, the "else" clause is required in an "if" expression, whereas in jqMaster and gojq it is optional.
 
-   * `gsub` with a left-anchored regex can produce results that are probably unexpected when using jq, as illustrated by:
+   * `gsub` with a left-anchored regex can produce results that are probably unexpected when using jq-1.6, as illustrated by:
 
      ```
-     "aaa" | gsub("^a"; "b") #=> "bbb" in jq
+     "aaa" | gsub("^a"; "b") #=> "bbb" in jq-1.6
      ```
 
      Please see the gojq README for a more comprehensive description of the
