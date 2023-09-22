@@ -5,3 +5,4 @@
 - [xq](https://github.com/MiSawa/xq) - "Pure rust implementation of jq" (WIP as of August 2022)
 - [yq](https://github.com/mikefarah/yq) - yq uses jq-like syntax but works with yaml files as well as json, xml, properties, csv and tsv.
 - [jqjq](https://github.com/wader/jqjq) - jq implementation of jq
+- [oq](https://github.com/Blacksmoke16/oq) - A performant, and portable jq wrapper to facilitate the consumption and output of formats other than JSON; using jq filters to transform the data.
