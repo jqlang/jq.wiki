@@ -372,7 +372,7 @@ See also the next Q.
 
 An alternative that might be indicative of what to do in other shells is to use `read -r` within a `while` loop. The following bash script populates an array, x, with JSON texts.  The key points are the use of the -c option, and the use of the bash idiom `while read -r value; do ... done < <(jq .......)`: 
 
-    #!/bin/bash
+    #!/bin/bash --
     x=()
     while read -r value
     do
@@ -671,7 +671,7 @@ For earlier versions of jq, you may be able to use a shebang line such as:
 
 As of December 2015, jq>1.5 also supports creating jq executables using `exec` as illustrated by the following:
  
-    #!/bin/sh
+    #!/bin/sh --
     # this next line is ignored by jq, which otherwise does not continue comments \
     exec jq -nef "$0" "$@"
     # jq code follows
