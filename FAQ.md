@@ -1129,6 +1129,7 @@ the [jq Language Description](https://github.com/jqlang/jq/wiki/jq-Language-Desc
 
     pip install jq # For details, see https://pypi.python.org/pypi/jq
     pip install pyjq # For details, see https://pypi.python.org/pypi/pyjq
+    pip install jqpy # For details, see https://baterflyrity.github.io/jqpy/
 
 **𝑸**: What language bindings are available for R?
 
