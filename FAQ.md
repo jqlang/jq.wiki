@@ -160,12 +160,15 @@ gojq : false
 ## Bugs
 **𝑸**: Why does `implode` sometimes raise an assertion violation error?
 
-**A**: `implode` relies on assertions to detect and report errors.  For example:
+**A**: Prior to jq 1.7, `implode` relied on assertions to detect and report errors.  For example:
 ```
-jq -n '[-2] | implode'
+jq-1.6 -n '[-2] | implode'
 Assertion failed: (codepoint >= 0 && codepoint <= 0x10FFFF), function jvp_utf8_encode, file src/jv_unicode.c, line 101.
 ```
-
+Using jq 1.7.1, the result is:
+```
+"�"
+```
 **𝑸**: What can I do about bugs related to time zones?
 
 **A**: `strflocaltime` in jq version 1.6 and earlier has silent bugs (see e.g. https://github.com/jqlang/jq/pull/2202).
@@ -173,11 +176,11 @@ We suggest you check the results, e.g. using gojq, the Go implementation of jq, 
 
 **𝑸**: What bugs were introduced in jq 1.6?
 
-**A**: `|=` can produce incorrect results when used in conjunction with `try ... catch ...` or the postfix `?` operator; for example:
+**A**: In jq 1.6, `|=` could produce incorrect results when used in conjunction with `try ... catch ...` or the postfix `?` operator; for example:
 
-* `{a:[1,2]} | .a |= try sort` incorrectly evaluates to `{}`.
+* `{a:[1,2]} | .a |= try sort` incorrectly evaluated to `{}`.
 
-This bug affects `map_values` because it is implemented using `|=`; for example:.
+This bug also affected `map_values` because it is implemented using `|=`; for example:
 
 * `{a:0} | map_values(tostring?)` incorrectly evaluates to `{}`.
 
