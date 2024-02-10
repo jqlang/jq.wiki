@@ -34,6 +34,7 @@
     - [For JSONPath users](./For-JSONPath-users)
     - [Regarding gojq](./Regarding-gojq)
     - [Alternative jq implementations](https://github.com/stedolan/jq/wiki/Alternative-jq-implementations)
+    - [bat language syntax](https://github.com/jqlang/jq/wiki/bat-language-syntax)
 - **Development**
     - [Cross compilation](./Cross-compilation)
     - [Development tips](./Development-tips)
