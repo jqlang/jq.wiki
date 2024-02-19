@@ -16,6 +16,7 @@ the following pages are a good start point:
 * [jq Cookbook](./Cookbook)
 * [Advanced Topics](./Advanced-Topics)
 * [jq Internals](./Internals:-introduction)
+* [Awesome jq - list of awesome jq tools and resources](https://github.com/fiatjaf/awesome-jq)↗
 
 Users should also peruse the [Pitfalls](./How-to:-Avoid-Pitfalls) page.
 
