@@ -209,8 +209,9 @@ You must consume every jv value, otherwise there may be memory leaks (the [[test
 ### Functions that do not decrement their `jv` arguments' references
 
  - `jv_copy()` (naturally)
- - `jv_borrowed()`
+ - `jv_borrow()`
  - `jv_is_borrowed()`
+ - `jv_unborrow()`
  - `jv_string_value()`
  - `jv_number_value()`
  - `jv_show()`
