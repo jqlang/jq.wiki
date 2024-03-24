@@ -91,55 +91,55 @@ Array functions:
 
 Object functions:
 
- - `jv jv_object(void)`
- - `jv jv_object_delete(jv, jv)`
- - `jv jv_object_get(jv, jv)`
- - `jv jv_object_has(jv, jv)`
- - `int jv_object_iter()`
- - `jv jv_object_iter_key(jv, int)`
- - `int jv_object_iter_next(jv, int)`
- - `int jv_object_iter_valid(jv, int)`
- - `jv jv_object_iter_value(jv, int)`
- - `jv jv_object_length(jv)`
- - `jv jv_object_merge(jv, jv)`
- - `jv jv_object_merge_recursive(jv, jv)`
- - `jv jv_object_set(jv, jv, jv)`
+ - `jv jv_object(void)` (constructs an empty object)
+ - `jv jv_object_delete(jv, jv)` (deletes a key from an object)
+ - `jv jv_object_get(jv, jv)` (returns the value for a key, or jv_invalid otherwise)
+ - `jv jv_object_has(jv, jv)` (checks if a key is in the object)
+ - `int jv_object_iter(jv)` (return a value for keeping track of iteration)
+ - `jv jv_object_iter_key(jv, int)` (return the key corresponding to an iteration value)
+ - `int jv_object_iter_next(jv, int)` (change to the next key value pair)
+ - `int jv_object_iter_valid(jv, int)` (check if an iteration value is valid)
+ - `jv jv_object_iter_value(jv, int)` (return the key corresponding to an iteration value)
+ - `jv jv_object_length(jv)` (returns the number of keys in the object)
+ - `jv jv_object_merge(jv, jv)` (copies keys from the second object, overwriting matching keys)
+ - `jv jv_object_merge_recursive(jv, jv)` (same as jv_object_merge(), but merges object values instead ov overwriting them)
+ - `jv jv_object_set(jv, jv, jv)` (sets a key in an object)
 
 String functions:
 
- - `jv jv_string(const char *)`
- - `jv jv_string_append_buf(jv, const char *, int)`
- - `jv jv_string_append_codepoint(jv, uint32_t)`
- - `jv jv_string_append_str(jv, const char *)`
- - `jv jv_string_concat(jv, jv)`
- - `jv jv_string_empty(int)`
- - `jv jv_string_explode(jv)`
- - `jv jv_string_fmt(const char *, ...)`
- - `unsigned long jv_string_hash(jv)`
- - `jv jv_string_implode(jv)`
- - `jv_string_indexes(jv, jv)`
- - `int jv_string_length_bytes(jv)`
- - `int jv_string_length_codepoints(jv)`
- - `jv jv_string_sized(const char *, int)`
- - `jv jv_string_slice(jv, int, int)`
- - `jv jv_string_split(jv, jv)`
- - `const char *jv_string_value()`
- - `jv jv_string_vfmt(const char *, va_list, ...)`
+ - `jv jv_string_empty(int)` (constructs an empty string)
+ - `jv jv_string(const char *)` (creates a string from a null terminated C string)
+ - `jv jv_string_append_buf(jv, const char *, int)` (appends n bytes from a C string)
+ - `jv jv_string_append_codepoint(jv, uint32_t)` (appends a single UTF-8 codepoint)
+ - `jv jv_string_append_str(jv, const char *)` (appends a null terminated C string)
+ - `jv jv_string_concat(jv, jv)` (concatenates two strings)
+ - `jv jv_string_explode(jv)` (returns an array of the UTF-8 codepoints in the string)
+ - `jv jv_string_fmt(const char *, ...)` (returns a formatted string just like printf())
+ - `unsigned long jv_string_hash(jv)` (returns the hash of the string)
+ - `jv jv_string_implode(jv)` (converts an array of UTF-8 codepoints into a string, replacing invalid codepoints)
+ - `jv_string_indexes(jv, jv)` (finds the indexes where the second string appears)
+ - `int jv_string_length_bytes(jv)` (returns the length of the string, in bytes in UTF-8 encoding)
+ - `int jv_string_length_codepoints(jv)` (returns the length of the string, in Unicode code points)
+ - `jv jv_string_sized(const char *, int)` (creates a string from n bytes of a C string)
+ - `jv jv_string_slice(jv, int, int)` (creates a new string that has a slice of the given string from the start to the end indices)
+ - `jv jv_string_split(jv, jv)` (splits a string by another string, or into UTF-8 codepoints if the second string is empty)
+ - `const char *jv_string_value()` (returns the null terminated UTF-8 C string)
+ - `jv jv_string_vfmt(const char *, va_list)` (same as jv_string_fmt() but takes a va_list)
 
 Number functions:
 
- - `jv jv_number(double)`
- - `const char *jv_number_get_literal(jv)`
- - `int jv_number_has_literal(jv)`
- - `double jv_number_value(jv)`
- - `jv jv_number_with_literal(const char *)`
+ - `jv jv_number(double)` (construct a number from a double)
+ - `const char *jv_number_get_literal(jv)` (return the literal value, if the number is decimal and not infinite, otherwise NULL)
+ - `int jv_number_has_literal(jv)` (is a number a decimal number instead of a double)
+ - `double jv_number_value(jv)` (get the value as a double)
+ - `jv jv_number_with_literal(const char *)` (create a number with a literal value)
 
 "Invalid" `jv` functions:
 
- - `jv_invalid(void)`
- - `jv jv_invalid_get_msg(jv)`
- - `jv jv_invalid_has_msg(jv)`
- - `jv jv_invalid_with_msg(jv)`
+ - `jv_invalid(void)` (construct an empty invalid value, used to trigger backtracking)
+ - `jv jv_invalid_get_msg(jv)` (get the message from an invalid value)
+ - `int jv_invalid_has_msg(jv)` (check if an invalid value has a message)
+ - `jv jv_invalid_with_msg(jv)` (construct an invalid value with a message, used as an error)
 
 JSON parsing functions:
 
@@ -163,22 +163,22 @@ Comparison functions:
 
  - `jv jv_cmp(jv, jv)` (comparator of two values)
  - `jv jv_equal(jv, jv)` (checks if the two values are equal)
- - `jv_identical(jv, jv)` (non-recursive equality predicate)
+ - `jv_identical(jv, jv)` (checks if the two values have the same memory representation)
 
 Misc. utility functions
 
- - `jv jv_contains(jv, jv)`
+ - `jv jv_contains(jv, jv)` (checks if a value is in another value)
  - `jv jv_delpaths(jv, jv)`
  - `jv jv_get(jv, jv)`
  - `jv_kind jv_get_kind(jv)`
  - `jv_getpath(jv, jv)`
- - `int jv_get_refcnt(jv)`
+ - `int jv_get_refcnt(jv)` (get the reference count)
  - `jv jv_group(jv, jv)`
  - `jv jv_has(jv, jv)`
  - `int jv_is_integer(jv)`
  - `jv jv_keys(jv)`
  - `jv jv_keys_unsorted(kv)`
- - `const char *jv_kind_name(jv_kind)`
+ - `const char *jv_kind_name(jv_kind)` (get a type name for a jv type)
  - `jv jv_load_file()`
  - `jv jv_set(jv, jv, jv)`
  - `jv jv_setpath(jv, jv, jv)`
