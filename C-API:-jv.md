@@ -52,22 +52,24 @@ Memory management:
 
  - `void jv_free(jv)`
 
-   This frees the given `jv` value.  Actually it decrement's the value's reference count, freeing its resources only if the reference count falls to zero.
+   This frees the given `jv` value.  Actually it decrements the value's reference count, freeing its resources only if the reference count falls to zero.
 
  - `jv jv_borrow(jv)`
    This sets the borrowed flag in the returned jv. The reference count of a borrowed jv is immutable improving performance and simplifying private functions.
 
  - `void jv_is_borrowed(jv)`
 
- - `jv_mem_alloc()`
- - `jv_mem_alloc_unguarded()`
- - `jv_mem_calloc()`
- - `jv_mem_calloc_unguarded()`
- - `jv_mem_free()`
- - `jv_mem_realloc()`
- - `jv_mem_strdup()`
- - `jv_mem_strdup_unguarded()`
- - `jv_nomem_handler()`
+ - `void* jv_mem_alloc(size_t)`
+   Like alloc(), but is guarded by a memory exhausted handler.
+ - `void* jv_mem_alloc_unguarded(size_t)`
+   Like jv_mem_alloc(), but doesn't have the handler.
+ - `void* jv_mem_calloc(size_t, size_t)`
+ - `void* jv_mem_calloc_unguarded(size_t, size_t)`
+ - `void jv_mem_free(void*)`
+ - `void* jv_mem_realloc(void*, size_t)`
+ - `char *jv_mem_strdup(const char *)`
+ - `char *jv_mem_strdup_unguarded(const char *)`
+ - `void jv_nomem_handler(jv_nomem_handler_f, void*)`
 
 Scalar constructors:
 
@@ -75,7 +77,7 @@ Scalar constructors:
  - `jv jv_bool(int)`
  - `jv jv_true(void)`
  - `jv_false(void)`
- - `jv_invalid(void)`
+ - `jv_invalid(void)` (see below, under "Invalid" `jv` functions)
 
 Array functions:
 
@@ -102,17 +104,17 @@ Object functions:
  - `jv jv_object_iter_value(jv, int)` (return the key corresponding to an iteration value)
  - `jv jv_object_length(jv)` (returns the number of keys in the object)
  - `jv jv_object_merge(jv, jv)` (copies keys from the second object, overwriting matching keys)
- - `jv jv_object_merge_recursive(jv, jv)` (same as jv_object_merge(), but merges object values instead ov overwriting them)
+ - `jv jv_object_merge_recursive(jv, jv)` (same as jv_object_merge(), but merges object values instead of overwriting them)
  - `jv jv_object_set(jv, jv, jv)` (sets a key in an object)
 
 String functions:
 
- - `jv jv_string_empty(int)` (constructs an empty string)
  - `jv jv_string(const char *)` (creates a string from a null terminated C string)
  - `jv jv_string_append_buf(jv, const char *, int)` (appends n bytes from a C string)
  - `jv jv_string_append_codepoint(jv, uint32_t)` (appends a single UTF-8 codepoint)
  - `jv jv_string_append_str(jv, const char *)` (appends a null terminated C string)
  - `jv jv_string_concat(jv, jv)` (concatenates two strings)
+ - `jv jv_string_empty(int)` (constructs an empty string)
  - `jv jv_string_explode(jv)` (returns an array of the UTF-8 codepoints in the string)
  - `jv jv_string_fmt(const char *, ...)` (returns a formatted string just like printf())
  - `unsigned long jv_string_hash(jv)` (returns the hash of the string)
@@ -136,20 +138,20 @@ Number functions:
 
 "Invalid" `jv` functions:
 
- - `jv_invalid(void)` (construct an empty invalid value, used to trigger backtracking)
+ - `jv_invalid(void)` (construct an empty invalid value, used to signal the end of a generator)
  - `jv jv_invalid_get_msg(jv)` (get the message from an invalid value)
  - `int jv_invalid_has_msg(jv)` (check if an invalid value has a message)
  - `jv jv_invalid_with_msg(jv)` (construct an invalid value with a message, used as an error)
 
 JSON parsing functions:
 
- - `jv jv_parse(const char *)`
- - `void jv_parser_free(struct jv_parser *)`
- - `struct jv_parser* jv_parser_new(int)`
- - `jv jv_parser_next(struct jv_parser *)`
- - `int jv_parser_remaining(struct jv_parser *)`
- - `void jv_parser_set_buf(struct jv_parser *, const char *, int, int)`
- - `jv jv_parse_sized(const char *, int)`
+ - `jv jv_parse(const char *)` (parse one JSON value from a null terminated C string)
+ - `void jv_parser_free(struct jv_parser *)` (destroy a parser data structure)
+ - `struct jv_parser* jv_parser_new(int)` (construct a parser data structure with flags)
+ - `jv jv_parser_next(struct jv_parser *)` (yield the next value from the parser)
+ - `int jv_parser_remaining(struct jv_parser *)` (returns the number of remaining characters)
+ - `void jv_parser_set_buf(struct jv_parser *, const char *, int, int)` (add a chunk of characters to parse with a length and if there's more)
+ - `jv jv_parse_sized(const char *, int)` (parse one JSON value from n characters of a buffer)
 
 JSON formatting functions:
 
@@ -167,22 +169,22 @@ Comparison functions:
 
 Misc. utility functions
 
- - `jv jv_contains(jv, jv)` (checks if a value is in another value)
- - `jv jv_delpaths(jv, jv)`
- - `jv jv_get(jv, jv)`
- - `jv_kind jv_get_kind(jv)`
- - `jv_getpath(jv, jv)`
+ - `jv jv_contains(jv, jv)` (recursively checks if a value is contained in another value)
+ - `jv jv_delpaths(jv, jv)` (delete values at paths in an object or array)
+ - `jv jv_get(jv, jv)` (same as jq a[b])
+ - `jv_kind jv_get_kind(jv)` (get the type of a value)
+ - `jv_getpath(jv, jv)` (get a value at a path)
  - `int jv_get_refcnt(jv)` (get the reference count)
- - `jv jv_group(jv, jv)`
- - `jv jv_has(jv, jv)`
- - `int jv_is_integer(jv)`
- - `jv jv_keys(jv)`
- - `jv jv_keys_unsorted(kv)`
+ - `jv jv_group(jv, jv)` (return an array of groups grouped by the keys)
+ - `jv jv_has(jv, jv)` (check if a value contains another value as a key)
+ - `int jv_is_integer(jv)` (check if a number is an integer)
+ - `jv jv_keys(jv)` (get a sorted array of keys of an array or object)
+ - `jv jv_keys_unsorted(kv)` (get an array of keys in an object) 
  - `const char *jv_kind_name(jv_kind)` (get a type name for a jv type)
- - `jv jv_load_file()`
- - `jv jv_set(jv, jv, jv)`
- - `jv jv_setpath(jv, jv, jv)`
- - `jv jv_sort(jv, jv)`
+ - `jv jv_load_file(const char *, int)` (load a file into a jv string or parse it as JSON)
+ - `jv jv_set(jv, jv, jv)` (same as jq a[b]=c)
+ - `jv jv_setpath(jv, jv, jv)` (set a value at a path)
+ - `jv jv_sort(jv, jv)` (sort an array with another array of keys)
 
 ## Errors
 
