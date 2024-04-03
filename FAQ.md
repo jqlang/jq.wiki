@@ -283,19 +283,18 @@ TZ=Asia/Shanghai jq1.6 -nr '1543200371|strflocaltime("%Y-%m-%dT%H:%M:%S %Z")'
 
 **A**: Use `transpose/0`, which has more functionality than the typical "zip" function.
 
-**𝑸**: How can a variable number of arguments be passed to jq?  How can a bash array of values be passed in to jq as a single argument?
+**𝑸**: How can a bash array of values be passed in to jq?
 
-**A**: Here is an example showing how embedded spaces in the values can be handled in the context of a bash shell:
+**A**: The simplest way to import a bash array of string values would be using the `--args` command-line option, as illustrated by this example:
 
-    $ x=(1 "a b" 2)
-    $ jq -n --argjson args "$(printf '%s\n' "${x[@]}" | jq -nR '[inputs]')" '$args'
-    [
-      "1",
-      "a b",
-      "2"
-    ]
+    $ declare -a output=($'abc\ndef' "x y z")
+    $ jq -c -n '$ARGS.positional' --args "${output[@]}"
+    ["abc\ndef","x y z"]
 
-This approach is applicable so long as none of the values contains a newline character.  To use NUL as the separator, consider:
+Notice that the embedded newline in the first string is correctly preserved.
+
+If your jq does not support the --args option, then one possibility would be to invoke jq twice, along the lines suggested
+by the following example, in which NUL is used as the separator:
 
     $ jq -n --argjson args "$(printf '%s\0' "${x[@]}" | jq -Rsc 'split("\u0000")')" '$args'
     [
@@ -304,7 +303,6 @@ This approach is applicable so long as none of the values contains a newline cha
       "2"
     ]
 
-As of February 25, 2017, a variable number of JSON arguments can be passed to jq on the command line using the "--args" and/or "--jsonargs" command-line options.  See the [manual](https://jqlang.github.io/jq/manual/) for details.
 
 **𝑸**: Is jq's `sort` stable?
 
