@@ -54,10 +54,6 @@ Memory management:
 
    This frees the given `jv` value.  Actually it decrements the value's reference count, freeing its resources only if the reference count falls to zero.
 
- - `jv jv_borrow(jv)`
-   This sets the borrowed flag in the returned jv. The reference count of a borrowed jv is immutable improving performance and simplifying private functions.
-
- - `void jv_is_borrowed(jv)`
 
  - `void* jv_mem_alloc(size_t)`
    Like alloc(), but is guarded by a memory exhausted handler.
@@ -211,9 +207,7 @@ You must consume every jv value, otherwise there may be memory leaks (the [[test
 ### Functions that do not decrement their `jv` arguments' references
 
  - `jv_copy()` (naturally)
- - `jv_borrow()`
- - `jv_is_borrowed()`
- - `jv_unborrow()`
+ - `jv_get_kind()`
  - `jv_string_value()`
  - `jv_number_value()`
  - `jv_show()`
