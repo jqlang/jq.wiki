@@ -1,4 +1,4 @@
-Here is how to make [bat](github.com/sharkdp/bat) able to syntax highlight jq files.
+Here is how to make [bat](https://github.com/sharkdp/bat) able to syntax highlight jq files.
 
 Sublime syntax file was created from https://github.com/wader/vscode-jq/blob/master/syntaxes/jq.tmLanguage.json using sublime.
 
