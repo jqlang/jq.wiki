@@ -16,6 +16,7 @@ Below are some "recipes", such as using Homebrew, or building from source.
 * [Windows with choco](#windows-with-choco)
 * [Windows 10 using homebrew](#windows-10-using-homebrew)
 * [With Docker](#with-docker)
+* [Flox](#flox)
 
 
 ## Zero Install
@@ -215,6 +216,30 @@ RUN wget --no-check-certificate https://raw.githubusercontent.com/jqlang/jq/mast
     rm -f /tmp/jq-release.key && \
     rm -f /tmp/jq-linux64.asc && \
     rm -f /tmp/jq-linux64
+```
+
+## Flox
+
+One can use Flox to install `jq` into their development environment on Linux, MacOS, and Windows through WSL.
+
+```console
+$ flox init
+✨ Created environment 'tmp.kAmqr3RpBT' (aarch64-darwin)
+
+Next:
+  $ flox search <package>    <- Search for a package
+  $ flox install <package>   <- Install a package into an environment
+  $ flox activate            <- Enter the environment
+  $ flox edit                <- Add environment variables and shell hooks
+
+$ flox install jq
+✅ 'jq' installed to environment 'tmp.bCViSurqsu'
+$ flox activate
+✅ You are now using the environment 'tmp.bCViSurqsu'.
+To stop using this environment, type 'exit'
+
+flox [tmp.bCViSurqsu] $ jq --version
+jq-1.7.1
 ```
 
 ## Build from source using CMake
