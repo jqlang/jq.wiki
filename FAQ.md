@@ -805,7 +805,7 @@ Example output:
 
     [["addresses","address_name","address_spec"],"USA"]
 
-**𝑸**: Is there a way to have jq keep going after it hits an error in the input file? Can jq handle broken JSON?
+**𝑸**: Is there a way to have jq keep going after it hits an error in the input file? Can jq handle broken JSON?  NDJSON with comments?
 
 **A**: Yes, though in general, preprocessing (e.g. using hjson or any-json) would be preferable.  Also, there are more options if you have jq 1.5.
 
@@ -834,6 +834,13 @@ iterate(inputs?) | length
 Here is another example using `iterate/1`, showing how you can also get some information about the location of the non-JSON:
 ``` 
 iterate(try (inputs | [., "length is \(length)"]) catch "Failed at \(input_line_number)" )
+```
+
+If you have NDJSON (newline-delimited JSON) with additional single-line comments, you could filter out the comments using:
+```
+jq -Rn '
+  def iterate(f): def r: f | (., r); r;
+  iterate(try (inputs|fromjson) catch infinite) | select(isinfinite|not)'
 ```
 
 Note that **when `inputs` is used to read a file, jq should normally be invoked with the -n command-line option**.
