@@ -1122,7 +1122,9 @@ the [jq Language Description](https://github.com/jqlang/jq/wiki/jq-Language-Desc
 ### Language Bindings
 **𝑸**: What language bindings are available for Rust?
 
-**A**: https://crates.io/crates/jq-rs
+**A**: 
+* https://crates.io/crates/jq-rs 
+* https://github.com/ynqa/j9
 
 **𝑸**: What language bindings are available for Java?
 
