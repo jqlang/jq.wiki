@@ -2,13 +2,12 @@ This wiki provides supplementary documentation about jq.
 
 If you want to learn to use jq, please head to the [jq home page](http://jqlang.github.io/jq).
 There you will find an overview, a tutorial, and a [manual](https://jqlang.github.io/jq/manual/).
-Here you will find a different manual, the [jq Language Description](jq-Language-Description)
-that we hope to eventually replace the [original manual](https://jqlang.github.io/jq/manual/) with.
+Here you will find supplementary documentation, notably the [jq Language Description](jq-Language-Description),
+which provides a more technical introduction to jq than the manual.
 
-The supplementary documentation on this wiki is currently structured as the
-_Sidebar_ menu (shown at the bottom in small screens) presents. For newcomers
-the following pages are a good start point:
-
+The documentation on this wiki is currently structured as the
+_Sidebar_ menu (shown at the bottom in small screens) presents. Newcomers
+may find the following especially helpful:
 
 * [FAQ](./FAQ)
 * [Install jq](./Installation)
