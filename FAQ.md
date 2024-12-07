@@ -1678,3 +1678,11 @@ and/or:
 pip install hjson
 python -m hjson.tool -j file.hjson # convert to JSON
 ```
+
+### jsonic
+
+jsonic provides a command-line tool for converting non-strict JSON to JSON. In brief:
+```
+npm install jsonic
+```
+See [https://jsonic.senecajs.org/guide/getting-started.html]
