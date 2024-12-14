@@ -211,7 +211,7 @@ adapted to evaluate the recognized arithmetic expressions.
 
 The strategy will be to pass along an object {"remainder":_, "result":_} as with
 the previous example, except that when a parenthesized subexpression is encountered, the result will
-be augemented by an array.  Thus the def of `Value` above will be modified to:
+be augmented by an array.  Thus the def of `Value` above will be modified to:
 
     def Value: parseNumber( "[0-9]+" ) // (consume("[(]") | box(Expr) | consume("[)["));
 
