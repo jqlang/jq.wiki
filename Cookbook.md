@@ -21,6 +21,7 @@ For delicacies too choice for the manual.
 * [Include or import a module and call its functions](#include-or-import-a-module-and-call-its-functions)
 * [Remove adjacent matching elements from a list](#remove-adjacent-matching-elements-from-a-list)
 * [Parse ncdu output](#parse-ncdu-output-wip)
+* [JSONL ↔︎ JSON conversion](#jsonl-%EF%B8%8E-json-conversion)
 
 ## Using `bag` to implement a sort-free version of `unique`
 
@@ -1089,3 +1090,17 @@ Yields:
 ````
 
 TODO: work on this more (but feel free to add to it if you know more than me! :) )
+
+## JSONL ↔︎ JSON conversion
+
+Copied from @sloanlance's gist, [jq: JSONL ↔︎ JSON conversion](https://gist.github.com/sloanlance/c3bf746b6396f60d321f5535e1ced892).
+
+* ### JSONL → JSON
+    ```sh
+    jq -s '.' input.jsonl > output.json
+    ```
+
+* ### JSON → JSONL
+    ```sh
+    jq -c '.[]' input.json > output.jsonl
+    ```
