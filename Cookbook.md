@@ -1093,7 +1093,7 @@ TODO: work on this more (but feel free to add to it if you know more than me! :)
 
 ## JSONL ↔︎ JSON conversion
 
-Copied from @sloanlance's gist, [jq: JSONL ↔︎ JSON conversion](https://gist.github.com/sloanlance/c3bf746b6396f60d321f5535e1ced892).
+Copied from [@sloanlance](https://github.com/sloanlance)'s gist, [jq: JSONL ↔︎ JSON conversion](https://gist.github.com/sloanlance/c3bf746b6396f60d321f5535e1ced892).
 
 * ### JSONL → JSON
     ```sh
