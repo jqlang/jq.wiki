@@ -569,6 +569,7 @@ Order: from highest precedence to lowest.
 | `or` | left | boolean &ldquo;or&rdquo; |
 | `=` <code>&#124;=</code> `+=` `-=` `*=` `/=` `%=` `//=` | nonassoc | assign; update |
 | `//` | right | coerces `null`, `false` and `empty` to an alternative value |
+| `as` | right | variable binding (in 1.8.0, previously higher than prefix negation) |
 | `,` | left | concatenate/alternate two filters |
 | <code>&#124;</code> | right | compose/sequence two filters |
 | `(...)` | &nbsp; | scope delimiter and grouping operator |
