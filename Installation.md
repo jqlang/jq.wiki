@@ -6,7 +6,7 @@ The asdf "version manager" ("one version manager to rule them all" - https://asd
 
 See also https://repology.org/metapackage/jq/versions
 
-Below are some "recipes", such as using Homebrew, or building from source.
+Below are some "recipes", such as using Homebrew, or building from source. 
 
 ****Note:**** If `make` fails because of ruby or python, try running `configure` with the `--disable-docs` command-line option.
 
