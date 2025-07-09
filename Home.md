@@ -1,5 +1,9 @@
 This wiki provides supplementary documentation about jq. 
 
+<strong>Note:</strong> jq version 1.8.0 introduced a potentially serious performance issue [#3345](https://github.com/jqlang/jq/issues/3345).  The issue was addressed in the subsequent release, [1.8.1](https://github.com/jqlang/jq/blob/master/NEWS.md#181). 
+
+<p>
+
 If you want to learn to use jq, please head to the [jq home page](http://jqlang.github.io/jq).
 There you will find an overview, a tutorial, and a [manual](https://jqlang.github.io/jq/manual/).
 Here you will find supplementary documentation, notably the [jq Language Description](jq-Language-Description),
