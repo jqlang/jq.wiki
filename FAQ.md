@@ -656,36 +656,58 @@ def ascii_upcase:
   explode | map( if 97 <= . and . <= 122 then . - 32  else . end) | implode;
 ```
 
-**𝑸**:  Can I use jq in the shebang line? Can a jq script be turned into an executable command? 
+**𝑸**: Can I use jq in the shebang line? Can a jq script be turned into an executable command? 
 
 **A**: Yes, if your operating system supports them.
 
-The trick to using jq in the shebang line is NOT to specify an argument for the -f option.  
+**Important**: Most Unix-like systems have a limitation where the shebang line can only contain one argument after the interpreter. This means `#!/usr/bin/env jq -Mf` often doesn't work as expected because the system treats `"jq -Mf"` as a single program name rather than a program with an argument.
 
-For jq>1.4, a suitable shebang line for a script that read from stdin would be:
+**Recommended approach (most portable):**
 
-    #!/usr/bin/env jq -Mf
-     
-For earlier versions of jq, you may be able to use a shebang line such as:
+For jq>1.5, use the `exec` wrapper method which works reliably across different systems:
 
-    #!/usr/local/bin/jq -n -M -f
-
-As of December 2015, jq>1.5 also supports creating jq executables using `exec` as illustrated by the following:
- 
     #!/bin/sh --
-    # this next line is ignored by jq, which otherwise does not continue comments \
-    exec jq -nef "$0" "$@"
+    # \
+    exec jq -Mf "$0" "$@"
     # jq code follows
-    true
+    .your | .filter | .here
 
 (Notice the trailing `\` at the end of the second line.)
 
-In both cases (that is, with `jq` on the shebang line, or using `exec jq`), arguments can be passed in to the script using the `--arg NAME VALUE` option.  For example, if the script was in a file named "shebang" in the current directory, you could type:
+This works because:
+- The shell executes the script initially
+- The `\` makes the shell treat the `exec` line as part of the comment
+- `exec` replaces the shell with jq
+- jq treats `# \` as a comment and ignores it
+- `"$0"` passes the script filename to jq's `-f` option
+- `"$@"` forwards any command-line arguments
 
-    ./shebang --arg x 123
+**Alternative approaches:**
+
+On some systems (particularly Linux with GNU coreutils), you can use:
+
+    #!/usr/bin/env -S jq -Mf
+
+The `-S` flag tells `env` to split arguments, but this isn't portable to all Unix systems (notably macOS before recent versions).
+
+For earlier versions of jq (pre-1.5), if you have jq installed in a standard location, you may be able to use:
+
+    #!/usr/local/bin/jq -n -M -f
+
+This works only if the full path is used (not via `env`) and your system's kernel supports multiple shebang arguments.
+
+**Passing arguments:**
+
+In all cases, arguments can be passed to the script using the `--arg NAME VALUE` option. For example, if the script is in a file named "filter.jq" in the current directory:
+
+    ./filter.jq --arg x 123
 
 Then the value of `$x` in the jq program would be the string "123".
 
+**Note about `-n` vs reading stdin:**
+
+- Use `-Mf` (as shown above) for filters that read from stdin
+- Use `-nMf` or `-nef` if your script doesn't need stdin input (generates output independently)
 **𝑸**: How can I modify some or all of the keys in a JSON entity, no matter how deeply nested? How can I rename keys programmatically?
 
 **A**: If your jq has `walk/1` as a builtin, then it can be used as described below; otherwise, you can simply include its definition (available on this page or, for example, from https://github.com/jqlang/jq/blob/master/src/builtin.jq) in your jq script.
