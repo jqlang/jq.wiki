@@ -198,13 +198,13 @@ and that fillin.jq contains the following jq program for instantiating templates
 # recognized as such in key names.
 reduce paths as $p (.;
   getpath($p) as $v
-  | if $v|type == "string" and $dict[$v] then setpath($p; $dict[$v]) else . end)
+  | if $v|type == "string" and $dict[0][$v] then setpath($p; $dict[0][$v]) else . end)
 ```
 
 Then the invocation:
 
 ```shell
-jq --argfile dict dictionary.json -f fillin.jq template.json
+jq --slurpfile dict dictionary.json -f fillin.jq template.json
 ```
 produces:
 
