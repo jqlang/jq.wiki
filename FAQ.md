@@ -708,6 +708,8 @@ Then the value of `$x` in the jq program would be the string "123".
 
 - Use `-Mf` (as shown above) for filters that read from stdin
 - Use `-nMf` or `-nef` if your script doesn't need stdin input (generates output independently)
+
+
 **𝑸**: How can I modify some or all of the keys in a JSON entity, no matter how deeply nested? How can I rename keys programmatically?
 
 **A**: If your jq has `walk/1` as a builtin, then it can be used as described below; otherwise, you can simply include its definition (available on this page or, for example, from https://github.com/jqlang/jq/blob/master/src/builtin.jq) in your jq script.
