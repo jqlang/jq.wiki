@@ -2,26 +2,26 @@ For delicacies too choice for the manual.
 
 ## TOC
 * [Using `bag` to implement a sort-free version of `unique`](#using-bag-to-implement-a-sort-free-version-of-unique)
-* [[Find the maximal elements of an array or stream](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#find-the-maximal-elements-of-an-array-or-stream)](#find-the-maximal-elements-of-an-array-or-stream)
-* [[Using jq as a template engine](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#using-jq-as-a-template-engine)](#using-jq-as-a-template-engine)
-* [[Emit the ids of JSON objects in a Riak database](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#emit-the-ids-of-json-objects-in-a-riak-database)](#emit-the-ids-of-json-objects-in-a-riak-database)
-* [[Filter objects based on the contents of a key](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#filter-objects-based-on-the-contents-of-a-key)](#filter-objects-based-on-the-contents-of-a-key)
-* [[Filter objects based on tags in an array](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#filter-objects-based-on-tags-in-an-array)](#filter-objects-based-on-tags-in-an-array)
-* [[Find the most recent object in an S3 bucket](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#find-the-most-recent-object-in-an-s3-bucket)](#find-the-most-recent-object-in-an-s3-bucket)
-* [[Sort by numeric values extracted from text](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#sort-by-numeric-values-extracted-from-text)](#sort-by-numeric-values-extracted-from-text)
-* [[Add an element to an object array](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#add-an-element-to-an-object-array)](#add-an-element-to-an-object-array)
-* [[Zip column headers with their rows](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#zip-column-headers-with-their-rows)](#zip-column-headers-with-their-rows)
-* [[Delete elements from objects recursively](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#delete-elements-from-objects-recursively)](#delete-elements-from-objects-recursively)
-* [[Extract Specific Data for While Loop in Shell Script](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#extract-specific-data-for-while-loop-in-shell-script)](#extract-specific-data-for-while-loop-in-shell-script)
-* [[Extract data and set shell variables](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#extract-data-and-set-shell-variables)](#extract-data-and-set-shell-variables)
-* [[Convert a CSV file with Headers to JSON](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#convert-a-csv-file-with-headers-to-json)](#convert-a-csv-file-with-headers-to-json)
-* [[Processing a large number of lines or JSON entities](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#processing-a-large-number-of-lines-or-json-entities)](#processing-a-large-number-of-lines-or-json-entities)
-* [[Processing huge JSON texts](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#processing-huge-json-texts)](#processing-huge-json-texts)
-* [[List keys used in any object in a list](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#list-keys-used-in-any-object-in-a-list)](#list-keys-used-in-any-object-in-a-list)
-* [[Include or import a module and call its functions](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#include-or-import-a-module-and-call-its-functions)](#include-or-import-a-module-and-call-its-functions)
-* [[Remove adjacent matching elements from a list](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#remove-adjacent-matching-elements-from-a-list)](#remove-adjacent-matching-elements-from-a-list)
-* [[Parse ncdu output](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#parse-ncdu-output-wip)](#parse-ncdu-output-wip)
-* [[JSONL ↔︎ JSON conversion](https://claude.ai/chat/aa8ee575-55e9-40c1-abde-20725799cee8#jsonl-%EF%B8%8E-json-conversion)](#jsonl-%EF%B8%8E-json-conversion)
+* [Find the maximal elements of an array or stream](#find-the-maximal-elements-of-an-array-or-stream)
+* [Using jq as a template engine](#using-jq-as-a-template-engine)
+* [Emit the ids of JSON objects in a Riak database](#emit-the-ids-of-json-objects-in-a-riak-database)
+* [Filter objects based on the contents of a key](#filter-objects-based-on-the-contents-of-a-key)
+* [Filter objects based on tags in an array](#filter-objects-based-on-tags-in-an-array)
+* [Find the most recent object in an S3 bucket](#find-the-most-recent-object-in-an-s3-bucket)
+* [Sort by numeric values extracted from text](#sort-by-numeric-values-extracted-from-text)
+* [Add an element to an object array](#add-an-element-to-an-object-array)
+* [Zip column headers with their rows](#zip-column-headers-with-their-rows)
+* [Delete elements from objects recursively](#delete-elements-from-objects-recursively)
+* [Extract Specific Data for While Loop in Shell Script](#extract-specific-data-for-while-loop-in-shell-script)
+* [Extract data and set shell variables](#extract-data-and-set-shell-variables)
+* [Convert a CSV file with Headers to JSON](#convert-a-csv-file-with-headers-to-json)
+* [Processing a large number of lines or JSON entities](#processing-a-large-number-of-lines-or-json-entities)
+* [Processing huge JSON texts](#processing-huge-json-texts)
+* [List keys used in any object in a list](#list-keys-used-in-any-object-in-a-list)
+* [Include or import a module and call its functions](#include-or-import-a-module-and-call-its-functions)
+* [Remove adjacent matching elements from a list](#remove-adjacent-matching-elements-from-a-list)
+* [Parse ncdu output](#parse-ncdu-output-wip)
+* [JSONL ↔︎ JSON conversion](#jsonl-%EF%B8%8E-json-conversion)
 
 ## Using `bag` to implement a sort-free version of `unique`
 
@@ -453,7 +453,7 @@ Then we put it all together: wrapping it on a filter is left as an exercise for 
                       "value": $row[.key]}) )
 ```
 
-_(This recipe is from [[#623](https://github.com/jqlang/jq/issues/623)](https://github.com/jqlang/jq/issues/623).)_
+_(This recipe is from [#623](https://github.com/jqlang/jq/issues/623).)_
 
 ## Delete elements from objects recursively
 
@@ -509,11 +509,11 @@ If, instead of blacklisting `foo`, you'd rather whitelist `name` and `children`,
 recurse(.children[]) |= {name, children}
 ```
 
-_(This recipe is from [[#263](https://github.com/jqlang/jq/issues/263)](https://github.com/jqlang/jq/issues/263).)_
+_(This recipe is from [#263](https://github.com/jqlang/jq/issues/263).)_
 
 ## Extract Specific Data for While Loop in Shell Script
 
-Thanks to @pkoppstein and @wtlangford in Issue [[#663](https://github.com/jqlang/jq/issues/663)](https://github.com/jqlang/jq/issues/663), I (@RickCogley) was able to finalize a shell script to pull descriptive metadata from a database of ours, which has a REST interface. 
+Thanks to @pkoppstein and @wtlangford in Issue [#663](https://github.com/jqlang/jq/issues/663), I (@RickCogley) was able to finalize a shell script to pull descriptive metadata from a database of ours, which has a REST interface. 
 
 This cookbook entry makes use of `curl`, `while read` loops, and of course `jq` in a bash shell script. Once the JSON metadata files are output, they can be `git push`ed to a git repo, and diffed to see how the database settings change over time. 
 
@@ -649,7 +649,7 @@ There are several freely available tools for converting CSV files to JSON.  For 
 
 For trivially simple CSV files, however, the jq invocation `jq -R 'split(",")'` can be used to convert each line to a JSON array.  If the trivially simple CSV file has a row of headers, then as shown below, jq can also be used to produce a stream or array of objects using the header values as keys.
 
-In this recipe, therefore, we will assume that either the CSV is trivially simple or that a suitable tool for performing the basic row-by-row conversion to JSON arrays is available.  One such tool is [[any-json](https://www.npmjs.com/package/any-json)](https://www.npmjs.com/package/any-json).
+In this recipe, therefore, we will assume that either the CSV is trivially simple or that a suitable tool for performing the basic row-by-row conversion to JSON arrays is available.  One such tool is [any-json](https://www.npmjs.com/package/any-json).
 
 The following jq program expects as input an array, the first element of which is to be interpreted as a row of headers, and the other elements of which are to be interpreted as rows.
 
@@ -684,7 +684,7 @@ $ any-json input.csv | jq -f csv2json-helper.jq
 
 ## Processing a large number of lines or JSON entities
 
-Using jq 1.4 to process a file consisting of a large number of JSON entities or lines of raw text can be very challenging if any kind of reduction step is necessary, as the `--slurp` option requires the input to be stored in memory.  One way to circumvent the limitations of jq 1.4 in this respect would be to break up the input file into smaller pieces, process them separately (perhaps in parallel), and then combine the results.  Examples and utilities for parallel processing using jq can be found in [[jq-hopkok's parallelism folder](https://github.com/joelpurra/jq-hopkok/tree/master/src/parallelism)](https://github.com/joelpurra/jq-hopkok/tree/master/src/parallelism).  
+Using jq 1.4 to process a file consisting of a large number of JSON entities or lines of raw text can be very challenging if any kind of reduction step is necessary, as the `--slurp` option requires the input to be stored in memory.  One way to circumvent the limitations of jq 1.4 in this respect would be to break up the input file into smaller pieces, process them separately (perhaps in parallel), and then combine the results.  Examples and utilities for parallel processing using jq can be found in [jq-hopkok's parallelism folder](https://github.com/joelpurra/jq-hopkok/tree/master/src/parallelism).  
 
 The introduction of the `inputs` builtin in jq 1.5 allows files to be read in efficiently on an entity-by-entity or line-by-line basis.  That is, the entire file no longer need be read in using the "`slurp`" option.
 
@@ -775,8 +775,8 @@ sense to use such a tool to extract the relevant portions of a large
 blob, or to break it up into smaller pieces, for subsequent processing
 by jq.
 
-In particular, [[jstream](https://github.com/bcicen/jstream)](https://github.com/bcicen/jstream) and
-[[jm](https://github.com/pkoppstein/jm)](https://github.com/pkoppstein/jm) both work very nicely in
+In particular, [jstream](https://github.com/bcicen/jstream) and
+[jm](https://github.com/pkoppstein/jm) both work very nicely in
 conjunction with jq, especially when dealing with ginormous files.
 When used in this way, they are both very easy to use.
 
@@ -884,7 +884,7 @@ jm -s
 {"b":[3,4]} 
 ```
 
-For further information about the streaming parser, see the jq Manual and the [[FAQ](https://claude.ai/jqlang/jq/wiki/FAQ#streaming-json-parser)](https:/jqlang/jq/wiki/FAQ#streaming-json-parser).
+For further information about the streaming parser, see the jq Manual and the [FAQ](https:/jqlang/jq/wiki/FAQ#streaming-json-parser).
 
 ## List keys used in any object in a list
 
@@ -998,9 +998,9 @@ For storing this metadata of a file tree, JSON is an excellent choice--The Jq ma
        {"name": "/home/stephen/jq", "children": []}]}]}]}
 ````
 
-The good news is that there is already a widely available tool that can generate JSON trees like this: [[ncdu](https://dev.yorhel.nl/ncdu)](https://dev.yorhel.nl/ncdu). A single invocation incocation of `ncdu -eo fd02.json /mnt/fdrive02` Will make a comprehensive (albeit potentially large) listing of the entirety of said drive (complete with extended attributes!) that can then be browsed without access to the drive via `ncdu -ef fd02.json`.
+The good news is that there is already a widely available tool that can generate JSON trees like this: [ncdu](https://dev.yorhel.nl/ncdu). A single invocation incocation of `ncdu -eo fd02.json /mnt/fdrive02` Will make a comprehensive (albeit potentially large) listing of the entirety of said drive (complete with extended attributes!) that can then be browsed without access to the drive via `ncdu -ef fd02.json`.
 
-The bad news is that [[the format](https://dev.yorhel.nl/ncdu/jsonfmt)](https://dev.yorhel.nl/ncdu/jsonfmt), while efficient, seems hard to parse. There is no easy way to discern files from folders (from what I can tell): files are objects, yet so is metadata. It makes for a challenge, for sure. I asked someone proficient in Jq for help on the ##linux IRC channel and got this:
+The bad news is that [the format](https://dev.yorhel.nl/ncdu/jsonfmt), while efficient, seems hard to parse. There is no easy way to discern files from folders (from what I can tell): files are objects, yet so is metadata. It makes for a challenge, for sure. I asked someone proficient in Jq for help on the ##linux IRC channel and got this:
 
 `jq 'walk(if type == "array" then . else (if type == "object" then {name: .name?} else (if type == "string" then . else null end) end) end) | walk(select(.?))'`
 
@@ -1011,7 +1011,7 @@ Currently I use ncdu's json files very simply with things like `cat fd.json | gr
 * Search for file names based on a regex and return JSON results containing full paths.
 * Query files based on other metadata (like `size < 8MIB`) or filter existing search results.
 * Systematically add other metadata for other purposes (I _think_ ncdu would happily ignore unknown fields anyway). For example, a `hash` field could be used to locate identical files, either within the same ncdu file or across multiple ones.
-* Add binary metadata as, for example, [[z85](https://rfc.zeromq.org/spec/32/)](https://rfc.zeromq.org/spec/32/)-encoded lowres PNGs for image previews. Possibly excessive but cool.
+* Add binary metadata as, for example, [z85](https://rfc.zeromq.org/spec/32/)-encoded lowres PNGs for image previews. Possibly excessive but cool.
 
 After some tinkering and 'borrowing' snippets from elsewhere, I now have this:
 
@@ -1093,7 +1093,7 @@ TODO: work on this more (but feel free to add to it if you know more than me! :)
 
 ## JSONL ↔︎ JSON conversion
 
-Copied from [[@sloanlance](https://github.com/sloanlance)](https://github.com/sloanlance)'s gist, [[jq: JSONL ↔︎ JSON conversion](https://gist.github.com/sloanlance/c3bf746b6396f60d321f5535e1ced892)](https://gist.github.com/sloanlance/c3bf746b6396f60d321f5535e1ced892).
+Copied from [@sloanlance](https://github.com/sloanlance)'s gist, [jq: JSONL ↔︎ JSON conversion](https://gist.github.com/sloanlance/c3bf746b6396f60d321f5535e1ced892).
 
 * ### JSONL → JSON
     ```sh
