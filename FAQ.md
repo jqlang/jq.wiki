@@ -1313,7 +1313,7 @@ In the following:
 
 **𝑸**: Is there a NEWS or Changelog file that documents when a particular feature was released?
 
-**A**: https://github.com/jqlang/jq/blob/master/NEWS
+**A**: https://github.com/jqlang/jq/blob/master/NEWS.md
 
 See also https://github.com/jqlang/jq/releases
 
