@@ -455,6 +455,43 @@ Then we put it all together: wrapping it on a filter is left as an exercise for 
 
 _(This recipe is from [#623](https://github.com/jqlang/jq/issues/623).)_
 
+### Improvements
+
+Note that context-switching from `$row` to `$headers` in the `map`
+expression may be avoided.  We can index into `$headers` directly since
+`$row` and `$headers` share common indices. This eliminates the need to
+bind `.` to a symbol.
+
+```jq
+(.columnHeaders | map(.name)) as $headers
+    | .rows
+    | map(with_entries({
+        key: $headers[.key],
+        value
+    }))
+```
+
+An error-handling variant of the program would check that all rows have
+the same number of columns and that this number corresponds to the
+number of column headers.
+
+```jq
+(.columnHeaders | map(.name)) as $headers |
+($headers | length) as $number_of_columns |
+if all(.rows[]; length == $number_of_columns) then
+   .rows | map(with_entries({
+       key: $headers[.key],
+       value
+     }))
+ else
+   error("column-row length mismatch")
+ end
+```
+
+To test this with the given input, the reader may try adding a third
+member to only one of the rows, e.g., by prepending `.rows[0] += [42] |
+` to the beginning of the filter.
+
 ## Delete elements from objects recursively
 
 A straightforward and general way to delete key/value pairs from all objects, no matter where they occur, is to use `walk/1`. (If your jq does not have `walk/1`, then you can copy its definition from https://github.com/jqlang/jq/blob/master/src/builtin.jq)
