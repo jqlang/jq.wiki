@@ -1237,6 +1237,7 @@ and enter a jq query such as:
 * https://github.com/fiatjaf/ijq -  interactive jq, a REPL with `def` and `include` support
 * https://github.com/ljos/jq-mode - emacs major mode that also provides interactive editing of JSON files.
 * https://tio.run#jq - “Try it online”
+* https://jsonquery.dev - a browser playground (and a desktop app) that runs jaq, a jq-compatible implementation rather than jq itself; queries can be shared as links
 
 **𝑸**: Is there an alternative implementation of jq?  What are the differences between jq and gojq?
 
