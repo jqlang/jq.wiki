@@ -54,7 +54,7 @@ See [*1] for alternative ways to include this module.
 
 #### "testzip.jq"
     def zip(headers):
-      . headers as $headers
+      headers as $headers
       | [$headers, .] | transpose | map({(.[0]): .[1]}) | add ;
 
     def testzip(n):
